@@ -1,0 +1,9 @@
+# Never commit credentials or local runtime files
+.env
+*.local.json
+config.py
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
