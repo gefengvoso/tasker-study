@@ -1,0 +1,24 @@
+# Render Blueprint for the Tasker API (plan step 3).
+# Render -> New -> Blueprint -> pick this repo. Secrets marked sync:false are
+# entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: tasker-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass   # deploy main only after "API tests" passes
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: CORS_ORIGIN
+        value: https://tasker-study.gefengvoso.workers.dev,http://localhost:8080

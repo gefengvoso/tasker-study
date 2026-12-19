@@ -10,3 +10,5 @@ server
 tests
 bi
 *.md
+render.yaml
+.github

@@ -23,6 +23,7 @@ supabase/
   05_procedures.sql          Stored Procedures (writes, CALL) + query functions (reads) used by the API server
   06_app_users.sql           app_users table (bcrypt hashes) + login lookup for our own JWT login
   07_bi_views.sql            v_bi_* reporting views for Power BI
+server/                      REST API (Node + Express + JWT) over the Stored Procedures, see server/README.md
 index.html                   the web app (sanitized copy: placeholders instead of the real Supabase URL/key)
 manifest.json, Docs/           app manifest and logo/icon images used by index.html
 ```
