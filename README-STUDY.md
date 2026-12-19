@@ -7,6 +7,11 @@ addresses, customers or business data). No Claude account and no Outlook account
 **Status:** database scripts executed on the `tasker-study` Supabase project; login and the dummy data
 verified in the running app.
 
+## Live site
+
+https://tasker-study.gefengvoso.workers.dev/ (Cloudflare Workers, static assets). Every push to `main`
+is built and deployed automatically by Cloudflare Workers Builds.
+
 ## Repo layout
 
 ```
