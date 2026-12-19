@@ -1,0 +1,11 @@
+// Cloudflare Workers config for the static study site (index.html at the repo root).
+// Production: every push to main runs `wrangler deploy`.
+// Pull requests: Workers Builds runs `wrangler preview`, which needs the `previews` block below.
+{
+  "name": "tasker-study",
+  "compatibility_date": "2026-12-19",
+  "assets": {
+    "directory": "./"
+  },
+  "previews": {}
+}
