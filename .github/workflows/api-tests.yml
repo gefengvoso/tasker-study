@@ -1,0 +1,48 @@
+name: API tests
+
+# Runs the server's integration tests against a throwaway Postgres that is
+# built from supabase/01-07 (the shared Supabase project is never touched).
+on:
+  pull_request:
+    paths: ['server/**', 'supabase/**', '.github/workflows/api-tests.yml']
+  push:
+    branches: [main]
+    paths: ['server/**', 'supabase/**', '.github/workflows/api-tests.yml']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGPASSWORD: postgres
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+      DATABASE_SSL: 'false'
+      JWT_SECRET: ci-test-secret
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Load the database scripts
+        run: |
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c "CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN;"
+          for f in 01_schema 02_seed_lookups 03_seed_dummy_data 05_procedures 06_app_users 07_bi_views; do
+            psql -h localhost -U postgres -v ON_ERROR_STOP=1 -q -f supabase/$f.sql
+          done
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+
+      - name: Install and test
+        working-directory: server
+        run: |
+          npm ci
+          npm test
