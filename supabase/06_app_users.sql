@@ -94,6 +94,9 @@ END $$;
 REVOKE ALL ON FUNCTION  sp_get_user_by_email(text) FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON PROCEDURE sp_record_login(int)       FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON PROCEDURE sp_create_app_user(int, text, text, text, text) FROM PUBLIC, anon, authenticated;
+ALTER FUNCTION  sp_get_user_by_email(text) SET search_path = public;
+ALTER PROCEDURE sp_record_login(int)       SET search_path = public;
+ALTER PROCEDURE sp_create_app_user(int, text, text, text, text) SET search_path = public;
 
 -- ================================================================
 -- Create the demo user (run once in the SQL Editor, do NOT commit the password).

@@ -365,7 +365,7 @@ CREATE OR REPLACE PROCEDURE sp_add_time_report(
   p_start_time       text,           -- 'HH:MM'
   p_end_time         text,           -- 'HH:MM'
   p_task_id          text DEFAULT NULL,
-  p_subtask_id       text DEFAULT NULL,   -- Subtasks."Subtask_ID" (e.g. T-001-S01)
+  p_subtask_id       text DEFAULT NULL,   -- Subtasks."Subtask_ID" (e.g. T-017)
   p_description      text DEFAULT NULL,
   p_end_date         date DEFAULT NULL    -- for reports that pass midnight
 ) LANGUAGE plpgsql AS $$
@@ -948,6 +948,10 @@ BEGIN
        AND (p.proname LIKE 'sp\_%' OR p.proname LIKE 'fn\_%')
   LOOP
     EXECUTE format('REVOKE ALL ON %s %s FROM PUBLIC, anon, authenticated',
+                   CASE WHEN r.prokind = 'p' THEN 'PROCEDURE' ELSE 'FUNCTION' END, r.sig);
+    -- Pin the search_path so a caller cannot redirect table names
+    -- (Supabase advisor 0011 function_search_path_mutable).
+    EXECUTE format('ALTER %s %s SET search_path = public',
                    CASE WHEN r.prokind = 'p' THEN 'PROCEDURE' ELSE 'FUNCTION' END, r.sig);
   END LOOP;
 END $$;
