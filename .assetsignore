@@ -1,0 +1,12 @@
+# Files in the repo that must NOT be served by the static site
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+node_modules
+.wrangler
+supabase
+server
+tests
+bi
+*.md
