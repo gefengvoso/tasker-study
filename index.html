@@ -6,8 +6,8 @@
   <title>Tasker</title>
   <link rel="icon" href="Docs/logo without brand name.png" type="image/png" />
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#1F4E79" />
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#004dbd" />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4"></script>
@@ -18,30 +18,30 @@
       theme: {
         extend: {
           colors: {
-            "error": "#ba1a1a", "on-surface": "#1b1c1c", "surface-variant": "#e4e2e1",
-            "primary": "#005c9b", "surface-container-high": "#eae8e7",
-            "surface-container-low": "#f5f3f3", "error-container": "#ffdad6",
-            "secondary-container": "#a2cdff", "surface-container-lowest": "#ffffff",
-            "surface-container": "#f0eded", "on-primary": "#ffffff", "secondary": "#35618d",
-            "surface-tint": "#0b61a1", "primary-fixed": "#d1e4ff", "outline": "#717781",
-            "background": "#ffffff", "surface-bright": "#ffffff",
-            "on-surface-variant": "#414750", "primary-container": "#2e75b6",
-            "surface": "#ffffff", "on-error": "#ffffff", "inverse-surface": "#303030",
-            "outline-variant": "#c1c7d2", "surface-dim": "#dcd9d9", "on-secondary": "#ffffff",
-            "on-background": "#1b1c1c", "surface-container-highest": "#e4e2e1"
+            "error": "#be123c", "on-surface": "#0f172a", "surface-variant": "#e2e8f0",
+            "primary": "#004dbd", "surface-container-high": "#eef2f7",
+            "surface-container-low": "#f8fafc", "error-container": "#ffe4e6",
+            "secondary-container": "#ccfbf1", "surface-container-lowest": "#ffffff",
+            "surface-container": "#f1f5f9", "on-primary": "#ffffff", "secondary": "#149986",
+            "surface-tint": "#004dbd", "primary-fixed": "#dbe7ff", "outline": "#64748b",
+            "background": "#f8fafc", "surface-bright": "#ffffff",
+            "on-surface-variant": "#475569", "primary-container": "#2072d0",
+            "surface": "#ffffff", "on-error": "#ffffff", "inverse-surface": "#0b1528",
+            "outline-variant": "#cbd5e1", "surface-dim": "#e2e8f0", "on-secondary": "#ffffff",
+            "on-background": "#0f172a", "surface-container-highest": "#e2e8f0"
           },
           borderRadius: { DEFAULT: "4px", lg: "8px", xl: "12px", full: "9999px" },
-          fontFamily: { heebo: ["Heebo", "sans-serif"], body: ["Inter", "sans-serif"] }
+          fontFamily: { heebo: ["Heebo", "sans-serif"], body: ["Heebo", "Inter", "sans-serif"], mono: ["JetBrains Mono", "Heebo", "monospace"] }
         }
       }
     }
   </script>
   <style>
     .material-symbols-outlined { font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; display:inline-block; vertical-align:middle; }
-    body { font-family:'Inter','Heebo',sans-serif; }
+    body { font-family:'Heebo','Inter',sans-serif; }
     .custom-scrollbar::-webkit-scrollbar { width:4px; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:20px; }
-    .expanded-frame { border:2px solid #005c9b; box-shadow:0 10px 25px -5px rgba(0,92,155,0.1); }
+    .expanded-frame { border:2px solid #004dbd; box-shadow:0 10px 25px -5px rgba(0,77,189,0.1); }
     .tooltip-container { position:relative; }
     .tooltip-text { visibility:hidden; background:#333; color:#fff; text-align:center; border-radius:4px;
       padding:4px 8px; position:absolute; z-index:100; bottom:125%; left:50%; transform:translateX(-50%);
@@ -51,20 +51,24 @@
       padding-right:0.75rem !important;
       background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E") !important;
       background-repeat:no-repeat !important; background-size:1.5em 1.5em !important; }
-    #sidebar { transition:width 0.3s ease; width:72px; }
-    #sidebar:hover, #sidebar.pinned { width:240px; }
+    #sidebar { transition:width 0.3s ease, box-shadow .3s ease; width:72px; }
+    /* Unpinned + hovered: opens over the main window (main keeps its 72px margin) */
+    #sidebar.hover-open:not(.pinned) { box-shadow:-8px 0 24px rgba(15,23,42,.12); }
+    #sidebar.pinned .pin-icon .material-symbols-outlined { font-variation-settings:"FILL" 1; color:#149986; }
+    #sidebar:not(.pinned) .pin-icon .material-symbols-outlined { transform:rotate(45deg); }
+    #sidebar.hover-open, #sidebar.pinned { width:256px; }
     #sidebar .nav-text { opacity:0; transition:opacity 0.2s ease; white-space:nowrap; display:none; }
-    #sidebar:hover .nav-text, #sidebar.pinned .nav-text { opacity:1; display:inline; }
+    #sidebar.hover-open .nav-text, #sidebar.pinned .nav-text { opacity:1; display:inline; }
     #sidebar .logo-text, #sidebar .pin-icon { display:none; }
-    #sidebar:hover .logo-text, #sidebar.pinned .logo-text,
-    #sidebar:hover .pin-icon,  #sidebar.pinned .pin-icon { display:block; }
+    #sidebar.hover-open .logo-text, #sidebar.pinned .logo-text,
+    #sidebar.hover-open .pin-icon,  #sidebar.pinned .pin-icon { display:block; }
     #sidebar .logo-icon { display:block; }
-    #sidebar:hover .logo-icon, #sidebar.pinned .logo-icon { display:none; }
+    #sidebar.hover-open .logo-icon, #sidebar.pinned .logo-icon { display:none; }
     main { transition:margin-right 0.3s ease; margin-right:72px; }
-    #sidebar.pinned ~ main { margin-right:240px; }
+    #sidebar.pinned ~ main { margin-right:256px; }
     .tab-btn { border-bottom:2px solid transparent; color:#414750; padding-bottom:12px; font-size:14px; cursor:pointer; transition:color 0.15s; }
     .tab-btn:hover { color:#1b1c1c; }
-    .tab-btn.active { border-bottom-color:#005c9b; color:#005c9b; font-weight:700; }
+    .tab-btn.active { border-bottom-color:#004dbd; color:#004dbd; font-weight:700; }
     /* Thread grouping */
     .thread-group-row { border-right:3px solid #7c3aed !important; }
     .thread-group-first { border-top:1px dashed #ddd4fe; }
@@ -78,7 +82,7 @@
     .rte-area:focus { box-shadow:0 0 0 2px #bfdbfe; }
     .rte-area ul { list-style:disc; padding-right:1.5em; margin:0.25em 0; }
     .rte-area ol { list-style:decimal; padding-right:1.5em; margin:0.25em 0; }
-    .rte-area a { color:#005c9b; text-decoration:underline; }
+    .rte-area a { color:#004dbd; text-decoration:underline; }
     .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
       background:#1e293b; color:#fff; padding:10px 20px; border-radius:8px;
       font-size:13px; z-index:9999; opacity:0; transition:opacity 0.3s; pointer-events:none; }
@@ -93,13 +97,13 @@
     #tasks-table-wrap:not(.hidden) { display:flex; flex-direction:column; flex:1; overflow:hidden; }
     .tasks-row { transition:background 0.1s; }
     .tasks-row:hover .row-edit-btn { display:flex !important; }
-    .tasks-row.expanded { border-right:3px solid #005c9b; background:#eff6ff !important; }
+    .tasks-row.expanded { border-right:3px solid #004dbd; background:#eff6ff !important; }
     .tasks-row.even-row { background:#f9fafb; }
     .tasks-row.even-row:hover { background:#f1f5f9; }
     .tasks-row:not(.even-row):hover { background:#f8fafc; }
     .tasks-header-cell.drag-over { background:#dbeafe; }
     .col-dragging { opacity:0.4; }
-    .tasks-row.task-drop-target { outline:2px dashed #005c9b; outline-offset:-2px; background:#dbeafe !important; }
+    .tasks-row.task-drop-target { outline:2px dashed #004dbd; outline-offset:-2px; background:#dbeafe !important; }
     .tasks-row.dragging-task { opacity:0.45; cursor:grabbing; }
     .bubble-human  { background:#dbeafe; border-radius:12px 12px 4px 12px; }
     .bubble-system { background:#f1f5f9; border:1px solid #e2e8f0; border-radius:8px; }
@@ -115,7 +119,7 @@
     #screen-gantt:not(.hidden) { display:flex; flex-direction:column; height:calc(100vh - 64px); overflow:hidden; }
     .gantt-zoom-btn { padding:4px 10px; border-radius:6px; font-size:12px; font-weight:600; cursor:pointer; color:#414750; background:transparent; border:none; transition:background 0.15s,color 0.15s; white-space:nowrap; }
     .gantt-zoom-btn:hover { background:#e2e8f0; }
-    .gantt-zoom-active { background:#005c9b !important; color:#fff !important; }
+    .gantt-zoom-active { background:#004dbd !important; color:#fff !important; }
     .gantt-top-cell { position:absolute; height:100%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#414750; border-left:1px solid #d1d9e6; white-space:nowrap; overflow:hidden; padding:0 6px; box-sizing:border-box; }
     .gantt-bot-cell { position:absolute; height:100%; display:flex; align-items:flex-end; justify-content:center; font-size:11px; color:#414750; border-left:1px solid #e2e8f0; padding-bottom:8px; box-sizing:border-box; white-space:nowrap; overflow:hidden; user-select:none; }
     .gantt-bot-cell-year { font-size:13px; font-weight:700; align-items:center; padding-bottom:0; }
@@ -149,16 +153,100 @@
       #gantt-timeline-body-scroll, #gantt-grid-rows { overflow:visible !important; height:auto !important; max-height:none !important; }
     }
   </style>
+<style id="tasker-design">
+/* ═══ Tasker design system (Figma) ═══ */
+body { background:#f8fafc; }
+#sidebar { background:#fff; border-left:1px solid #e2e8f0; }
+#sidebar .nav-link { display:flex; align-items:center; gap:12px; margin:2px 10px; padding:9px 14px; border-radius:12px; color:#475569; cursor:pointer; transition:background .15s,color .15s; }
+#sidebar .nav-link:hover { background:#f1f5f9; color:#0f172a; }
+#sidebar .nav-link.active { background:#149986; color:#fff; box-shadow:0 4px 14px rgba(20,153,134,.35); }
+#sidebar .nav-link .material-symbols-outlined { font-size:20px; }
+#sidebar .nav-group { height:30px; padding:10px 24px 0; font-size:11px; font-weight:700; color:#149986; white-space:nowrap; overflow:hidden; }
+#sidebar:not(.hover-open):not(.pinned) .nav-group { height:9px; padding:0; margin:4px 16px; font-size:0; border-bottom:1px solid #e2e8f0; }
+header.app-header { background:#fff; border-bottom:1px solid #e2e8f0; }
+#search-input { background:#f1f5f9; border:1px solid #e2e8f0; }
+.page-title { font-family:'Sora','Heebo',sans-serif; font-size:30px !important; line-height:1.2; font-weight:800 !important; letter-spacing:-.01em;
+  background:linear-gradient(to left,#149986,#2072d0 55%,#004dbd); -webkit-background-clip:text; background-clip:text; color:transparent !important; width:fit-content; }
+.page-sub { font-size:14px; color:#475569; margin-top:4px; }
+/* Compact top: hides page titles/subtitles and tightens the space above the content on every screen */
+/* Per-screen collapse: hides everything above the main view (titles, toolbars, filters, summary cards) */
+body.top-collapsed .pg-top { display:none !important; }
+.pg-top-toggle { display:flex; justify-content:center; flex-shrink:0; height:0; position:relative; z-index:30; }
+.pg-top-toggle button { position:absolute; top:0; display:flex; align-items:center; gap:4px; padding:1px 12px 3px; font-size:11px; font-weight:600;
+  color:#475569; background:#fff; border:1px solid #e2e8f0; border-top:0; border-radius:0 0 10px 10px; box-shadow:0 2px 4px rgba(0,0,0,.06); }
+.pg-top-toggle button:hover { color:#004dbd; background:#f8fafc; }
+.pg-top-toggle .material-symbols-outlined { font-size:16px; }
+body.top-collapsed .screen-content > div.p-8 { padding-top:28px; }
+body.top-collapsed #settings-wrap, body.top-collapsed #screen-my-hours > div { padding-top:28px; }
+/* cards, inputs, buttons */
+#table-container, #proj-table-wrap, #tasks-table-wrap > div { border:1px solid #e2e8f0 !important; border-radius:12px !important; box-shadow:0 1px 2px rgba(0,0,0,.05) !important; }
+input:not([type=checkbox]):not([type=radio]), select, textarea { border-color:#e2e8f0; border-radius:8px; }
+input[type=checkbox] { border-radius:4px; color:#004dbd; border-color:#cbd5e1; }
+button.bg-surface-container-high { background:#fff; border:1px solid #e2e8f0; border-radius:8px; }
+button.bg-surface-container-high:hover { background:#f1f5f9; }
+.bg-primary.rounded-full, button.bg-primary { border-radius:8px; }
+/* tables */
+#tasks-header, #tasks-header > div { background:#fff !important; }
+.tasks-header-cell { font-size:12px !important; text-transform:none !important; letter-spacing:0 !important; color:#334155; }
+.tasks-row { min-height:54px; border-bottom:1px solid #f1f5f9; }
+.tasks-row.even-row { background:#fff; }
+.tasks-row:hover, .tasks-row.even-row:hover, .tasks-row:not(.even-row):hover { background:#f8fafc; }
+.tasks-row.expanded { background:#f1f6ff !important; }
+#tasks-body .rounded-full.text-\[10px\], #table-body .rounded-full { font-size:11px; }
+#table-container > div:first-child, #proj-table-header { background:#fff; font-size:12px; text-transform:none; letter-spacing:0; color:#334155; padding-top:14px; padding-bottom:14px; }
+/* status / priority pills with dot */
+.pill-dot { display:inline-flex !important; align-items:center; gap:5px; border:1px solid currentColor; border-color:color-mix(in srgb,currentColor 22%,transparent); border-radius:9999px; padding:2px 10px; }
+.pill-dot::before { content:''; width:6px; height:6px; border-radius:9999px; background:currentColor; flex-shrink:0; }
+/* tabs */
+.tab-btn.active { border-bottom-color:#004dbd; color:#004dbd; }
+.status-pill { display:inline-flex; align-items:center; gap:6px; padding:2px 10px; border-radius:9999px; font-size:11px; font-weight:600; white-space:nowrap; color:#334155;
+  background:color-mix(in srgb,var(--c) 18%,#fff); border:1px solid color-mix(in srgb,var(--c) 55%,#e2e8f0); }
+.status-pill::before { content:''; width:7px; height:7px; border-radius:9999px; background:color-mix(in srgb,var(--c) 70%,#334155); }
+#gantt-toolbar > .page-title { width:100%; }
+#gantt-toolbar > .flex-1 { flex-basis:100%; }
+#gantt-toolbar select { width:auto; min-width:130px; }
+#gantt-toolbar input[type=date] { width:140px; }
+#saved-views-btn { background:#fff; border:1px solid #e2e8f0; }
+.seg { display:inline-flex; gap:4px; padding:4px; background:#eef2f7; border-radius:12px; }
+.seg > button { border:0 !important; border-radius:8px !important; }
+.seg > button.border-primary { background:#fff !important; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+/* review queue */
+#table-container { border-top:3px solid transparent !important; background:linear-gradient(#fff,#fff) padding-box, linear-gradient(to left,#2072d0,#149986,#004dbd) border-box; }
+/* summary & settings cards */
+#screen-summary .rounded-xl, #screen-settings .rounded-xl, #screen-my-hours .rounded-xl { border-color:#e2e8f0; box-shadow:0 1px 2px rgba(0,0,0,.05); }
+#mh-balance-cards > div { border-right:4px solid #004dbd; }
+#mh-balance-cards > div:nth-child(2) { border-right-color:#149986; }
+#mh-balance-cards > div:nth-child(3) { border-right-color:#0b1528; }
+/* settings tabs & cards */
+.settings-tabs { display:flex; flex-wrap:wrap; gap:6px; padding:8px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; margin-bottom:20px; }
+.settings-tabs button { display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-size:13px; font-weight:600; color:#475569; }
+.settings-tabs button:hover { background:#f1f5f9; }
+.settings-tabs button.active { background:#e8efff; color:#004dbd; }
+.settings-tabs .material-symbols-outlined { font-size:18px; }
+@media print { .group-tabs { display:none !important; } }
+.settings-card { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:22px; box-shadow:0 1px 2px rgba(0,0,0,.05); }
+.settings-ico { display:inline-flex !important; align-items:center; justify-content:center; width:40px; height:40px; border-radius:10px; background:#e8efff; color:#004dbd; font-size:20px !important; }
+/* hour reports (RTL): keep signed numbers left-to-right */
+#hr-table-wrap td { text-overflow:ellipsis; }
+#hr-table-wrap > table > tbody > tr:not([id^=hrex]) > td:not(:first-child) { direction:ltr; }
+/* gantt */
+.gantt-zoom-active { background:#fff !important; color:#004dbd !important; box-shadow:0 1px 3px rgba(0,0,0,.1); }
+/* modals */
+.fixed.inset-0 > .bg-white.rounded-2xl, .fixed.inset-0 > .bg-white.rounded-xl, #gantt-modal { border-top:3px solid #004dbd; border-radius:12px; }
+@media print { #sidebar { display:none !important; } }
+</style>
 </head>
-<body class="bg-white text-on-surface">
+<body class="bg-background text-on-surface">
 
 <!-- ── LOGIN SCREEN ─────────────────────────────────────────────────────────── -->
-<div id="screen-login" class="fixed inset-0 bg-[#1F4E79] flex items-center justify-center z-[200]">
-  <div class="bg-white rounded-2xl shadow-2xl p-10 w-full max-w-sm font-heebo">
-    <div class="flex flex-col items-center mb-8">
-      <img src="Docs/Tasker Logo.png" alt="Tasker" class="w-32 mb-2" />
-      <h1 class="text-xl font-bold text-on-surface">Tasker</h1>
-      <p class="text-sm text-on-surface-variant mt-1">התחבר כדי להמשיך</p>
+<div id="screen-login" class="fixed inset-0 bg-background flex items-center justify-center z-[200] overflow-y-auto">
+  <div class="bg-white shadow-2xl w-full max-w-lg font-heebo overflow-hidden">
+    <div style="height:4px;background:linear-gradient(to left,#2072d0,#2dd4bf,#004dbd)"></div>
+    <div class="px-10 py-12">
+    <div class="flex flex-col items-center mb-8 text-center">
+      <img src="Docs/Tasker Logo.png" alt="Tasker" class="w-60 mb-6" />
+      <h1 class="page-title">לנהל משימות מהר.</h1>
+      <p class="page-sub">בינה מלאכותית שמניעה את זרימת העבודה שלך קדימה</p>
     </div>
     <div class="space-y-4 text-right">
       <div>
@@ -179,85 +267,56 @@
       class="mt-6 w-full bg-primary text-white rounded-lg py-2.5 text-sm font-semibold hover:bg-primary/90 active:scale-[0.98] transition-all">
       התחבר
     </button>
+    </div>
   </div>
 </div>
 
 <!-- ── SIDEBAR ──────────────────────────────────────────────────────────────── -->
-<aside id="sidebar" class="fixed right-0 top-0 h-screen bg-[#1F4E79] flex flex-col py-6 font-heebo text-sm font-medium tracking-tight z-50 overflow-hidden">
-  <div class="px-4 mb-10 flex items-center justify-between">
+<aside id="sidebar" class="pinned fixed right-0 top-0 h-screen flex flex-col font-heebo text-sm font-medium z-50 overflow-hidden">
+  <div class="px-4 h-16 shrink-0 flex items-center justify-between border-b border-slate-200">
     <div class="flex items-center gap-3">
-      <!-- Collapsed: show just the icon (right crop of logo) -->
-      <img src="Docs/Tasker Logo.png" alt="T" class="logo-icon w-10 h-10 object-cover object-right brightness-0 invert rounded-lg shrink-0" />
-      <!-- Expanded: show full logo -->
-      <img src="Docs/Tasker Logo.png" alt="Tasker" class="logo-text h-7 brightness-0 invert" />
+      <img src="Docs/logo without brand name.png" alt="T" class="logo-icon w-9 h-9 object-contain shrink-0" />
+      <img src="Docs/Tasker Logo.png" alt="Tasker" class="logo-text h-11" />
     </div>
-    <button class="pin-icon text-blue-200/60 hover:text-white transition-colors" onclick="document.getElementById('sidebar').classList.toggle('pinned')">
+    <button class="pin-icon text-slate-400 hover:text-primary transition-colors" title="בטל נעיצה: התפריט יתכווץ לסמלים בלבד" onclick="toggleSidebarPin()">
       <span class="material-symbols-outlined text-lg">push_pin</span>
     </button>
   </div>
-  <nav class="flex-1 space-y-1">
-    <a data-screen="review" class="nav-link flex items-center gap-3 bg-blue-600 text-white rounded-r-none rounded-l-2xl pr-6 py-3 mr-0 ml-2 cursor-pointer" onclick="showScreen('review')">
-      <span class="material-symbols-outlined shrink-0">move_to_inbox</span>
-      <span class="nav-text">תור סקירה</span>
-    </a>
-    <a data-screen="tasks" class="nav-link flex items-center gap-3 text-blue-100/70 hover:text-white pr-6 py-3 hover:bg-blue-800/50 transition-colors cursor-pointer" onclick="showScreen('tasks')">
-      <span class="material-symbols-outlined shrink-0">assignment</span>
+  <nav class="flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar py-1">
+    <a data-screen="g-tasks" class="nav-link active" onclick="showScreen('g-tasks')">
+      <span class="material-symbols-outlined shrink-0">assignment_turned_in</span>
       <span class="nav-text">משימות</span>
     </a>
-    <a data-screen="journey" class="nav-link flex items-center gap-3 text-blue-100/70 hover:text-white pr-6 py-3 hover:bg-blue-800/50 transition-colors cursor-pointer" onclick="showScreen('journey')">
-      <span class="material-symbols-outlined shrink-0">timeline</span>
-      <span class="nav-text">מסע שיחה</span>
+    <a data-screen="g-reports" class="nav-link" onclick="showScreen('g-reports')">
+      <span class="material-symbols-outlined shrink-0">assessment</span>
+      <span class="nav-text">דוחות</span>
     </a>
-    <a data-screen="stats" class="nav-link flex items-center gap-3 text-blue-100/70 hover:text-white pr-6 py-3 hover:bg-blue-800/50 transition-colors cursor-pointer" onclick="showScreen('stats')">
-      <span class="material-symbols-outlined shrink-0">bar_chart</span>
-      <span class="nav-text">סטטיסטיקות</span>
-    </a>
-    <a data-screen="projects" class="nav-link flex items-center gap-3 text-blue-100/70 hover:text-white pr-6 py-3 hover:bg-blue-800/50 transition-colors cursor-pointer" onclick="showScreen('projects')">
-      <span class="material-symbols-outlined shrink-0">account_tree</span>
-      <span class="nav-text">פרויקטים</span>
-    </a>
-    <a data-screen="summary" class="nav-link flex items-center gap-3 text-blue-100/70 hover:text-white pr-6 py-3 hover:bg-blue-800/50 transition-colors cursor-pointer" onclick="showScreen('summary')">
-      <span class="material-symbols-outlined shrink-0">summarize</span>
-      <span class="nav-text">תקציר מנהלים</span>
-    </a>
-    <a data-screen="my-hours" class="nav-link flex items-center gap-3 text-blue-100/70 hover:text-white pr-6 py-3 hover:bg-blue-800/50 transition-colors cursor-pointer" onclick="showScreen('my-hours')">
-      <span class="material-symbols-outlined shrink-0">schedule</span>
-      <span class="nav-text">שעות שלי</span>
-    </a>
-    <a data-screen="hour-reports" class="nav-link flex items-center gap-3 text-blue-100/70 hover:text-white pr-6 py-3 hover:bg-blue-800/50 transition-colors cursor-pointer" onclick="showScreen('hour-reports')">
-      <span class="material-symbols-outlined shrink-0">timer</span>
-      <span class="nav-text">דיווח שעות</span>
-    </a>
-    <a data-screen="holidays" class="nav-link flex items-center gap-3 text-blue-100/70 hover:text-white pr-6 py-3 hover:bg-blue-800/50 transition-colors cursor-pointer" onclick="showScreen('holidays')">
-      <span class="material-symbols-outlined shrink-0">event</span>
-      <span class="nav-text">חגים ואירועים</span>
-    </a>
-    <a data-screen="gantt" class="nav-link flex items-center gap-3 text-blue-100/70 hover:text-white pr-6 py-3 hover:bg-blue-800/50 transition-colors cursor-pointer" onclick="showScreen('gantt')">
-      <span class="material-symbols-outlined shrink-0">view_timeline</span>
-      <span class="nav-text">גאנט</span>
-    </a>
-    <a data-screen="settings" class="nav-link flex items-center gap-3 text-blue-100/70 hover:text-white pr-6 py-3 hover:bg-blue-800/50 transition-colors cursor-pointer" onclick="showScreen('settings')">
+    <div class="mx-4 my-2 border-t border-slate-200"></div>
+    <a data-screen="settings" class="nav-link" onclick="showScreen('settings')">
       <span class="material-symbols-outlined shrink-0">settings</span>
       <span class="nav-text">הגדרות</span>
     </a>
   </nav>
-  <div class="mt-auto px-2">
-    <div class="w-full flex items-center gap-3 text-blue-100/70 pr-4 py-3">
-      <span class="material-symbols-outlined shrink-0">sync</span>
+  <div class="mt-auto shrink-0 bg-slate-50 border-t border-slate-200 px-2">
+    <div class="w-full flex items-center gap-3 text-slate-500 pr-4 py-3">
+      <span class="material-symbols-outlined shrink-0 text-lg text-secondary">sync</span>
       <span class="nav-text text-xs" id="last-sync-label">טוען...</span>
     </div>
   </div>
 </aside>
 
 <!-- ── MAIN ──────────────────────────────────────────────────────────────────── -->
-<main class="min-h-screen bg-white">
+<main class="min-h-screen bg-background">
 
   <!-- Top Header -->
-  <header class="h-16 bg-white border-b border-slate-200/50 flex justify-between items-center px-8 sticky top-0 z-40">
-    <div class="flex items-center gap-4 flex-1">
-      <div class="relative max-w-md w-full">
+  <header class="app-header h-16 flex justify-between items-center px-8 sticky top-0 z-40">
+    <div class="flex items-center gap-4 flex-1 min-w-0">
+      <!-- Sub-tabs of the current menu (replaces page titles) -->
+      <div id="hdr-tabs" class="flex items-center min-w-0"></div>
+      <!-- Header search removed from the UI (kept hidden so existing code that reads it keeps working) -->
+      <div class="relative max-w-md w-full hidden">
         <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
-        <input id="search-input" class="w-full bg-surface-container-low border-none rounded-full pr-10 pl-4 py-2 text-sm focus:ring-2 focus:ring-primary-container transition-all" placeholder="חיפוש מהיר..." type="text" oninput="renderTable()" />
+        <input id="search-input" class="w-full bg-surface-container-low border-none rounded-full pr-10 pl-4 py-2 text-sm focus:ring-2 focus:ring-primary-container transition-all" placeholder="חיפוש בשיחות ומיילים... (Enter)" type="text" oninput="renderTable()" onkeydown="if(event.key==='Enter')openJourneySearch(this)" />
       </div>
     </div>
     <div class="flex items-center gap-6">
@@ -277,13 +336,13 @@
   </header>
 
   <!-- ── SCREEN: REVIEW QUEUE ────────────────────────────────────────────────── -->
-  <div id="screen-review" class="screen-content">
+  <div id="screen-review" class="screen-content hidden">
   <div class="p-8 max-w-7xl mx-auto">
 
     <!-- Page Header -->
-    <div class="flex justify-between items-end mb-8">
+    <div class="pg-top flex justify-between items-end mb-8">
       <div>
-        <h2 class="text-2xl font-bold text-on-surface tracking-tight mb-1">תור סקירה</h2>
+        <h2 class="page-title">טיוטות</h2>
         <p class="text-on-surface-variant" id="draft-subtitle">טוען...</p>
       </div>
       <div class="flex gap-3">
@@ -297,7 +356,7 @@
     </div>
 
     <!-- Stats Bar -->
-    <div class="h-[52px] bg-white rounded-xl shadow-sm mb-6 flex items-center justify-between px-6 border border-outline-variant/10">
+    <div class="pg-top h-[52px] bg-white rounded-xl shadow-sm mb-6 flex items-center justify-between px-6 border border-outline-variant/10">
       <div class="flex items-center gap-3 text-primary font-medium">
         <span class="material-symbols-outlined">content_paste</span>
         <span class="text-sm" id="stats-count">טוען...</span>
@@ -341,9 +400,9 @@
   <div id="screen-tasks" class="screen-content hidden">
 
     <!-- Sub-header: title + saved views + new task -->
-    <div class="h-14 bg-white border-b border-outline-variant/20 flex items-center justify-between px-8">
+    <div class="pg-top py-4 flex items-center justify-between px-6">
       <div class="flex items-center gap-4">
-        <h2 class="text-xl font-bold text-on-surface tracking-tight">משימות</h2>
+        <div><h2 class="page-title">לוח המשימות</h2><p class="page-sub">כל המשימות, העדכונים והפעולות במקום אחד</p></div>
         <div class="relative" id="saved-views-container">
           <button id="saved-views-btn"
             class="flex items-center gap-1.5 px-4 py-1.5 bg-surface-container-low rounded-lg text-sm font-medium text-on-surface-variant hover:bg-surface-container transition-colors"
@@ -377,7 +436,7 @@
           <span class="material-symbols-outlined text-[18px]">refresh</span>ריענון
         </button>
         <button onclick="openNewTaskModal()"
-          class="px-4 py-1.5 bg-primary text-white rounded-lg text-sm font-bold flex items-center gap-1.5 shadow-sm hover:bg-blue-700 transition-colors">
+          class="px-4 py-1.5 bg-primary text-white rounded-lg text-sm font-bold flex items-center gap-1.5 shadow-sm hover:bg-primary/90 transition-colors">
           <span class="material-symbols-outlined text-[18px]">add_task</span>משימה חדשה
         </button>
       </div>
@@ -385,33 +444,35 @@
 
     <!-- Filter Bar -->
     <div id="tasks-filter-bar"
-      class="h-[52px] bg-white border-b border-outline-variant/20 flex items-center px-8 gap-2 overflow-x-auto"
-      <!-- filter buttons injected by JS -->
-      <div class="mr-auto flex items-center gap-1.5 pl-2 shrink-0">
-        <div class="w-px h-6 bg-outline-variant/20 mx-1"></div>
-        <span class="text-[11px] font-bold text-on-surface-variant whitespace-nowrap">קיבוץ לפי:</span>
+      class="pg-top min-h-[52px] bg-white border border-slate-200 rounded-xl mx-6 shadow-sm flex flex-wrap shrink-0 items-center px-3 py-2 gap-2">
+      <!-- filter buttons injected by JS; the bar wraps to a second row instead of scrolling sideways -->
+      <span class="fbar-keep flex items-center gap-1 text-xs font-bold text-on-surface-variant whitespace-nowrap"><span class="material-symbols-outlined text-[18px]">filter_alt</span>סינון:</span>
+      <div class="mr-auto flex flex-wrap items-center gap-1.5 shrink-0 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1">
+        <span class="material-symbols-outlined text-[18px] text-on-surface-variant">account_tree</span>
+        <span class="text-xs font-bold text-on-surface-variant whitespace-nowrap">קיבוץ:</span>
         <select id="groupby-l1" onchange="TS.groupBy.level1=this.value;TS.collapsed.l1.clear();applyAndRender()"
           class="text-xs border border-outline-variant/30 rounded-lg px-2 py-1.5 focus:ring-1 focus:ring-primary appearance-none bg-white text-on-surface-variant" style="max-width:110px"></select>
-        <button onclick="collapseAll(1)" title="קפל קבוצות" class="w-6 h-6 flex items-center justify-center text-on-surface-variant/50 hover:text-primary hover:bg-primary/10 rounded transition-colors">
-          <span class="material-symbols-outlined text-[15px]">unfold_less</span>
+        <button onclick="collapseAll(1)" title="קפל את כל הקבוצות" class="w-7 h-7 flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-primary/10 rounded-md transition-colors">
+          <span class="material-symbols-outlined text-[20px]">indeterminate_check_box</span>
         </button>
-        <button onclick="expandAll(1)" title="פתח קבוצות" class="w-6 h-6 flex items-center justify-center text-on-surface-variant/50 hover:text-primary hover:bg-primary/10 rounded transition-colors">
-          <span class="material-symbols-outlined text-[15px]">unfold_more</span>
+        <button onclick="expandAll(1)" title="פתח את כל הקבוצות" class="w-7 h-7 flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-primary/10 rounded-md transition-colors">
+          <span class="material-symbols-outlined text-[20px]">add_box</span>
         </button>
+        <span class="material-symbols-outlined text-[16px] text-on-surface-variant/60">chevron_left</span>
         <select id="groupby-l2" onchange="TS.groupBy.level2=this.value;TS.collapsed.l2.clear();applyAndRender()"
           class="text-xs border border-outline-variant/30 rounded-lg px-2 py-1.5 focus:ring-1 focus:ring-primary appearance-none bg-white text-on-surface-variant" style="max-width:110px"></select>
-        <button onclick="collapseAll(2)" title="קפל קבוצות" class="w-6 h-6 flex items-center justify-center text-on-surface-variant/50 hover:text-primary hover:bg-primary/10 rounded transition-colors">
-          <span class="material-symbols-outlined text-[15px]">unfold_less</span>
+        <button onclick="collapseAll(2)" title="קפל את כל תתי-הקבוצות" class="w-7 h-7 flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-primary/10 rounded-md transition-colors">
+          <span class="material-symbols-outlined text-[20px]">indeterminate_check_box</span>
         </button>
-        <button onclick="expandAll(2)" title="פתח קבוצות" class="w-6 h-6 flex items-center justify-center text-on-surface-variant/50 hover:text-primary hover:bg-primary/10 rounded transition-colors">
-          <span class="material-symbols-outlined text-[15px]">unfold_more</span>
+        <button onclick="expandAll(2)" title="פתח את כל תתי-הקבוצות" class="w-7 h-7 flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-primary/10 rounded-md transition-colors">
+          <span class="material-symbols-outlined text-[20px]">add_box</span>
         </button>
       </div>
     </div>
 
     <!-- Active Chips Bar -->
     <div id="tasks-chips-bar"
-      class="hidden bg-neutral-50 border-b border-outline-variant/10 flex items-center gap-2 px-8 py-2 flex-wrap min-h-[36px]">
+      class="pg-top hidden bg-neutral-50 border-b border-outline-variant/10 flex items-center gap-2 px-8 py-2 flex-wrap min-h-[36px]">
       <div id="tasks-chips" class="flex flex-wrap gap-2"></div>
       <button onclick="clearAllTasksFilters()"
         class="mr-auto text-xs text-error font-medium hover:text-red-700 transition-colors">נקה הכל</button>
@@ -511,14 +572,497 @@
   </div><!-- /screen-journey -->
 
   <!-- ── SCREEN: STATISTICS ──────────────────────────────────────────────────── -->
-  <div id="screen-stats" class="screen-content hidden">
-  <div class="p-8 max-w-7xl mx-auto">
+  
+
+  <!-- ══════════════════════════════════════════════════════════════════════════════ -->
+  <!-- SUMMARY SCREEN                                                                -->
+  <!-- ══════════════════════════════════════════════════════════════════════════════ -->
+  <div id="screen-summary" class="screen-content hidden">
+  <div class="p-8 max-w-[1400px] mx-auto">
+
+    <!-- Page Header -->
+    <div class="pg-top flex justify-between items-end mb-6">
+      <div>
+        <h2 class="page-title">תקציר מנהלים</h2>
+        <p class="page-desc text-on-surface-variant text-sm">הגדר פילטרים, צור תקציר וייצא לWord / PDF</p>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="pg-top seg mb-6">
+      <button id="sum-tab-ondemand" onclick="switchSummaryTab('ondemand')"
+        class="px-5 py-2.5 text-sm font-medium rounded-t-lg border-b-2 border-primary text-primary bg-primary/5 transition-colors">
+        תקציר חד-פעמי
+      </button>
+      <button id="sum-tab-scheduled" onclick="switchSummaryTab('scheduled')"
+        class="px-5 py-2.5 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors">
+        דוח יומי מתוזמן
+      </button>
+    </div>
+
+    <!-- ── ON-DEMAND TAB ──────────────────────────────────────────────────────── -->
+    <div id="sum-panel-ondemand" class="flex flex-row-reverse gap-6">
+
+      <!-- Left: Settings Panel -->
+      <div class="w-80 shrink-0 space-y-4">
+
+        <!-- Template -->
+        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-4">
+          <h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-3">תבנית</h3>
+          <select id="sum-template-select" onchange="loadSummaryTemplate()"
+            class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 mb-3 focus:ring-2 focus:ring-primary outline-none appearance-none bg-white">
+            <option value="">— הגדרות חדשות —</option>
+          </select>
+          <div class="flex gap-2">
+            <input id="sum-template-name" type="text" placeholder="שם התבנית..."
+              class="flex-1 border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none" />
+            <button onclick="saveSummaryTemplate()"
+              class="px-3 py-2 bg-primary/10 text-primary text-sm rounded-lg hover:bg-primary/20 transition-colors font-medium whitespace-nowrap">שמור</button>
+          </div>
+          <button id="sum-delete-template-btn" onclick="deleteSummaryTemplate()"
+            class="hidden mt-2 w-full text-xs text-error hover:bg-error-container/20 rounded-lg py-1.5 transition-colors">
+            מחק תבנית זו
+          </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-4">
+          <h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-3">פילטרים</h3>
+          <div class="space-y-3">
+
+            <!-- Projects -->
+            <div>
+              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">פרויקטים</label>
+              <select id="sum-project-filter" onchange="onSumProjectFilterChange()"
+                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none appearance-none bg-white">
+                <option value="all">כל הפרויקטים</option>
+                <option value="active">פעילים בלבד</option>
+                <option value="selected">בחירה ידנית</option>
+              </select>
+              <div id="sum-project-multi" class="hidden mt-2 max-h-36 overflow-y-auto border border-outline-variant/20 rounded-lg p-2 space-y-1 text-sm" id="sum-project-multi"></div>
+            </div>
+
+            <!-- Status exclusion -->
+            <div>
+              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">הסתר סטטוסים</label>
+              <div id="sum-status-exclusion" class="max-h-32 overflow-y-auto border border-outline-variant/20 rounded-lg p-2 space-y-1 text-sm"></div>
+            </div>
+
+            <!-- Last updated -->
+            <div>
+              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">עודכן לאחרונה</label>
+              <select id="sum-days-filter"
+                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none appearance-none bg-white">
+                <option value="">ללא הגבלה</option>
+                <option value="7">7 ימים אחרונים</option>
+                <option value="30">30 ימים אחרונים</option>
+                <option value="90">90 ימים אחרונים</option>
+              </select>
+            </div>
+
+            <!-- Priority -->
+            <div>
+              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">עדיפות</label>
+              <div id="sum-priority-filter" class="border border-outline-variant/20 rounded-lg p-2 space-y-1 text-sm"></div>
+            </div>
+
+            <!-- Owner -->
+            <div>
+              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">בעלים</label>
+              <input id="sum-owner-filter" type="text" placeholder="כתובת מייל (אופציונלי)"
+                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none" />
+            </div>
+
+            <!-- Toggles -->
+            <div class="space-y-2 pt-1">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="sum-include-subtasks" checked class="rounded text-primary" />
+                <span class="text-sm text-on-surface">כלול תת-משימות</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="sum-include-updates" checked class="rounded text-primary" />
+                <span class="text-sm text-on-surface">כלול עדכונים</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="sum-overdue-only" class="rounded text-primary" />
+                <span class="text-sm text-on-surface">חריגות מועד בלבד</span>
+              </label>
+            </div>
+
+            <!-- Field visibility -->
+            <div class="pt-1">
+              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">שדות לכלול בדוח</label>
+              <div class="space-y-1">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="sum-show-status" checked class="rounded text-primary" />
+                  <span class="text-sm text-on-surface">סטטוס</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="sum-show-priority" checked class="rounded text-primary" />
+                  <span class="text-sm text-on-surface">עדיפות</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="sum-show-due-date" checked class="rounded text-primary" />
+                  <span class="text-sm text-on-surface">תאריך יעד</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="sum-show-owner" checked class="rounded text-primary" />
+                  <span class="text-sm text-on-surface">בעלים</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="sum-show-task-id" class="rounded text-primary" />
+                  <span class="text-sm text-on-surface">מזהה משימה</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="sum-show-thread-id" class="rounded text-primary" />
+                  <span class="text-sm text-on-surface">מזהה שיחה (Thread ID)</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="sum-show-email-subject" class="rounded text-primary" />
+                  <span class="text-sm text-on-surface">נושא המייל</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="sum-show-estimated" class="rounded text-primary" />
+                  <span class="text-sm text-on-surface">אומדן (ימים)</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="sum-show-actual" class="rounded text-primary" />
+                  <span class="text-sm text-on-surface">בפועל (ימים)</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" id="sum-show-variance" class="rounded text-primary" />
+                  <span class="text-sm text-on-surface">סטייה</span>
+                </label>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Output Format -->
+        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-4">
+          <h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-3">פורמט פלט</h3>
+          <div class="space-y-2">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="sum-format" value="table" checked class="text-primary" />
+              <span class="text-sm text-on-surface">טבלה</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="sum-format" value="text" class="text-primary" />
+              <span class="text-sm text-on-surface">כתוב (bullet points)</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="radio" name="sum-format" value="ai" class="text-primary" />
+              <span class="text-sm text-on-surface">נרטיב AI <span class="text-xs text-on-surface-variant">(Claude)</span></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Report Header -->
+        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-4">
+          <h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-3">כותרת דוח</h3>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">כותרת</label>
+              <input id="sum-report-title" type="text" value="תקציר מנהלים"
+                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">שם חברה</label>
+              <input id="sum-company-name" type="text" placeholder="שם החברה / לקוח"
+                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Generate Button -->
+        <button onclick="generateSummary()"
+          class="w-full py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 transition-colors shadow-sm flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-lg">auto_awesome</span>
+          צור תקציר
+        </button>
+
+      </div><!-- /left panel -->
+
+      <!-- Right: Preview Panel -->
+      <div class="flex-1 min-w-0">
+        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm h-full flex flex-col">
+
+          <!-- Preview Header -->
+          <div class="flex items-center justify-between px-5 py-3.5 border-b border-outline-variant/10">
+            <span class="text-sm font-bold text-on-surface">תצוגה מקדימה</span>
+            <div id="sum-export-btns" class="hidden flex gap-2">
+              <button onclick="exportSummaryWord()"
+                class="px-4 py-1.5 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-primary/90 transition-colors flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base">description</span> Word
+              </button>
+              <button onclick="exportSummaryPDF()"
+                class="px-4 py-1.5 bg-red-600 text-white text-sm font-medium rounded-lg hover:bg-red-700 transition-colors flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base">picture_as_pdf</span> PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Loading state -->
+          <div id="sum-preview-loading" class="hidden flex-1 flex items-center justify-center">
+            <div class="text-center text-on-surface-variant">
+              <span class="material-symbols-outlined text-5xl mb-3 block" style="animation:spin 1s linear infinite">refresh</span>
+              <p id="sum-loading-text">מייצר תקציר...</p>
+            </div>
+          </div>
+
+          <!-- Empty state -->
+          <div id="sum-preview-empty" class="flex-1 flex items-center justify-center">
+            <div class="text-center text-on-surface-variant">
+              <span class="material-symbols-outlined text-6xl mb-3 block text-primary/20">summarize</span>
+              <p class="font-medium">הגדר פילטרים ולחץ "צור תקציר"</p>
+              <p class="text-sm mt-1">התקציר יופיע כאן וניתן יהיה לערוך אותו לפני ייצוא</p>
+            </div>
+          </div>
+
+          <!-- Editable Content -->
+          <div id="sum-preview-content" class="hidden flex-1 overflow-y-auto p-6">
+            <div id="sum-editable"
+              contenteditable="true"
+              dir="rtl"
+              class="outline-none min-h-full text-sm text-on-surface leading-relaxed focus:ring-2 focus:ring-primary/30 rounded-lg p-1"
+              style="font-family:'Calibri',sans-serif"></div>
+          </div>
+
+        </div>
+      </div><!-- /right panel -->
+
+    </div><!-- /ondemand panel -->
+
+    <!-- ── SCHEDULED TAB ──────────────────────────────────────────────────────── -->
+    <div id="sum-panel-scheduled" class="hidden max-w-2xl">
+
+      <div class="space-y-4">
+
+        <!-- Base Template -->
+        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-5">
+          <h3 class="text-sm font-bold text-on-surface mb-4">תבנית בסיס</h3>
+          <div>
+            <label class="block text-xs font-bold text-on-surface-variant mb-1.5">בחר תבנית לדוח</label>
+            <select id="sched-template-select"
+              class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none appearance-none bg-white">
+              <option value="">— בחר תבנית —</option>
+            </select>
+            <p class="text-xs text-on-surface-variant mt-1.5">הדוח ישתמש בפילטרים ובפורמט שנשמרו בתבנית</p>
+          </div>
+        </div>
+
+        <!-- Schedule -->
+        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-5">
+          <h3 class="text-sm font-bold text-on-surface mb-4">לוח זמנים</h3>
+          <div class="grid grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">תדירות</label>
+              <select id="sched-frequency" onchange="onSchedFrequencyChange()"
+                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none appearance-none bg-white">
+                <option value="daily">יומי</option>
+                <option value="weekly">שבועי</option>
+                <option value="monthly">חודשי</option>
+              </select>
+            </div>
+            <div id="sched-day-wrap">
+              <label class="block text-xs font-bold text-on-surface-variant mb-1.5" id="sched-day-label">יום בשבוע</label>
+              <select id="sched-day"
+                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none appearance-none bg-white">
+                <option value="0">ראשון</option>
+                <option value="1">שני</option>
+                <option value="2">שלישי</option>
+                <option value="3">רביעי</option>
+                <option value="4">חמישי</option>
+                <option value="5">שישי</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">שעת שליחה</label>
+              <input id="sched-time" type="time" value="08:00"
+                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none" />
+            </div>
+          </div>
+          <p class="text-xs text-on-surface-variant mt-3">הדוח יכלול שינויים מאז שליחת הדוח הקודם</p>
+        </div>
+
+        <!-- Email Settings -->
+        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-5">
+          <h3 class="text-sm font-bold text-on-surface mb-4">הגדרות מייל</h3>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">נמענים</label>
+              <textarea id="sched-recipients" rows="3" dir="ltr"
+                placeholder="one@example.com&#10;two@example.com"
+                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none resize-none font-mono"></textarea>
+              <p class="text-xs text-on-surface-variant mt-1">כתובת אחת בכל שורה</p>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">נושא המייל</label>
+              <input id="sched-subject" type="text" placeholder="דוח ניהול — {{date}}"
+                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none" />
+              <p class="text-xs text-on-surface-variant mt-1">ניתן להשתמש ב-{{date}} לתאריך אוטומטי</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex gap-3">
+          <button onclick="saveScheduledReport()"
+            class="flex-1 py-3 bg-primary text-white font-bold rounded-xl hover:bg-primary/90 transition-colors shadow-sm flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-lg">save</span>
+            שמור הגדרות דוח
+          </button>
+          <button onclick="sendScheduledReportNow()"
+            class="px-5 py-3 border border-primary text-primary font-bold rounded-xl hover:bg-primary/5 transition-colors flex items-center gap-2">
+            <span class="material-symbols-outlined text-lg">send</span>
+            שלח עכשיו לבדיקה
+          </button>
+        </div>
+
+        <!-- Status -->
+        <div id="sched-status-wrap" class="hidden bg-surface-container-low rounded-xl p-4 text-sm">
+          <div class="flex items-center gap-2 text-on-surface-variant">
+            <span class="material-symbols-outlined text-base">schedule</span>
+            <span id="sched-status-text">—</span>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /scheduled panel -->
+
+  </div>
+  </div><!-- /screen-summary -->
+
+  <!-- ── SCREEN: MY HOURS ───────────────────────────────────────────────────── -->
+  <div id="screen-my-hours" class="screen-content hidden" style="height:calc(100vh - 64px);overflow-y:auto">
+    <div class="px-8 py-6 max-w-5xl mx-auto">
+      <div class="pg-top flex items-center justify-between mb-6">
+        <div><h1 class="page-title">שעות שלי</h1><p class="page-sub">מאזן יומי, שבועי וחודשי</p></div>
+        <div class="flex items-center gap-2">
+          <button onclick="mhNavDay(-1)" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+          </button>
+          <div class="flex items-center gap-1.5 text-sm text-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px]">today</span>
+            <span id="mh-today-label"></span>
+            <span id="mh-relative-label" class="px-1.5 py-0.5 rounded text-[11px] font-medium bg-primary/10 text-primary hidden"></span>
+          </div>
+          <button onclick="mhNavDay(1)" id="mh-next-btn" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface disabled:opacity-30 disabled:cursor-default">
+            <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+          </button>
+        </div>
+      </div>
+      <!-- Balance Cards -->
+      <div class="pg-top grid grid-cols-3 gap-4 mb-6" id="mh-balance-cards">
+        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-5 text-center">
+          <div class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">יומי</div>
+          <div class="text-3xl font-bold mb-1" id="mh-daily-balance">—</div>
+          <div class="text-xs text-on-surface-variant" id="mh-daily-detail">טוען...</div>
+        </div>
+        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-5 text-center">
+          <div class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">שבועי</div>
+          <div class="text-3xl font-bold mb-1" id="mh-weekly-balance">—</div>
+          <div class="text-xs text-on-surface-variant" id="mh-weekly-detail">טוען...</div>
+        </div>
+        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-5 text-center">
+          <div class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">חודשי</div>
+          <div class="text-3xl font-bold mb-1" id="mh-monthly-balance">—</div>
+          <div class="text-xs text-on-surface-variant" id="mh-monthly-detail">טוען...</div>
+        </div>
+      </div>
+      <!-- Today's Activity Table -->
+      <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm">
+        <div class="px-5 py-3 border-b border-outline-variant/10 flex items-center justify-between">
+          <div class="font-bold text-sm text-on-surface" id="mh-activity-label">פעילות היום</div>
+          <button onclick="whtOpenLogModal(null, null)"
+            class="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary/90">
+            <span class="material-symbols-outlined text-[14px]">add</span>דיווח שעות
+          </button>
+        </div>
+        <div id="mh-today-table" class="overflow-x-auto">
+          <div class="p-8 text-center text-on-surface-variant text-sm">טוען...</div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /screen-my-hours -->
+
+  <!-- ── SCREEN: HOUR REPORTS ───────────────────────────────────────────────── -->
+  <div id="screen-hour-reports" class="screen-content hidden" style="height:calc(100vh - 64px); display:flex; flex-direction:column; overflow:hidden;">
+    <!-- Filter bar -->
+    <div class="pg-top flex items-center justify-between px-6 pt-5 pb-1 flex-shrink-0">
+      <div><h1 class="page-title">דיווחי שעות</h1><p class="page-sub">שעות בפועל מול תקן לפי פרויקט ויום</p></div>
+      <div class="flex items-center gap-4">
+        <div>
+          <div class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">טווח</div>
+          <select id="hr-preset-sel" class="border border-outline-variant/30 rounded text-xs px-2 py-1.5 focus:ring-1 focus:ring-primary outline-none appearance-none bg-white cursor-pointer" onchange="hrSetPreset(this.value)">
+            <option value="today">היום</option>
+            <option value="yesterday">אתמול</option>
+            <option value="this-week">שבוע זה</option>
+            <option value="last-week">שבוע שעבר</option>
+            <option value="this-month" selected>חודש נוכחי</option>
+            <option value="last-month">חודש שעבר</option>
+            <option value="custom">מותאם</option>
+          </select>
+        </div>
+        <div id="hr-custom-range" class="hidden flex gap-2 items-center">
+          <input id="hr-from" type="date" onchange="hrLoadReports()" class="border border-outline-variant/30 rounded text-xs px-2 py-1.5 focus:ring-1 focus:ring-primary outline-none"/>
+          <span class="text-xs text-on-surface-variant">—</span>
+          <input id="hr-to" type="date" onchange="hrLoadReports()" class="border border-outline-variant/30 rounded text-xs px-2 py-1.5 focus:ring-1 focus:ring-primary outline-none"/>
+        </div>
+        <div>
+          <div class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">פרויקט</div>
+          <select id="hr-project-filter" onchange="hrLoadReports()" class="border border-outline-variant/30 rounded text-xs px-2 py-1.5 focus:ring-1 focus:ring-primary outline-none appearance-none bg-white cursor-pointer">
+            <option value="all">כל הפרויקטים</option>
+            <option value="with-hours" selected>פרויקטים עם שעות</option>
+          </select>
+        </div>
+        <button onclick="hrLoadReports()" class="px-4 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90 transition-colors">הצג</button>
+      </div>
+    </div>
+    <!-- Scrollable table area -->
+    <div id="hr-table-wrap" class="flex-1 overflow-auto bg-white mx-6 my-4 rounded-xl border border-slate-200 shadow-sm">
+      <div class="p-10 text-center text-on-surface-variant text-sm">טוען...</div>
+    </div>
+  </div><!-- /screen-hour-reports -->
+
+  
+
+  <!-- ── SCREEN: SETTINGS ──────────────────────────────────────────────────── -->
+  <div id="screen-settings" class="screen-content hidden" style="height:calc(100vh - 64px);overflow-y:auto">
+    <div id="settings-wrap" class="px-8 py-6 max-w-5xl mx-auto">
+      <h1 class="pg-top page-title">ההגדרות האישיות שלי</h1>
+      <p class="pg-top page-sub mb-5">כללי סינון המיילים, נתוני השימוש במערכת ופרויקטים</p>
+      <div class="settings-tabs" role="tablist">
+        <button id="set-tab-ignore" class="active" onclick="switchSettingsTab('ignore')"><span class="material-symbols-outlined">block</span>כתובות וכללי התעלמות</button>
+        <button id="set-tab-stats" onclick="switchSettingsTab('stats')"><span class="material-symbols-outlined">bar_chart</span>סטטיסטיקות</button>
+        <button id="set-tab-projects" onclick="switchSettingsTab('projects')"><span class="material-symbols-outlined">account_tree</span>פרויקטים</button>
+      </div>
+      <div class="settings-card">
+      <div id="set-panel-ignore">
+      <div class="flex items-center justify-between mb-1">
+        <div class="flex items-center gap-3"><span class="settings-ico material-symbols-outlined">block</span><h2 class="text-lg font-bold text-on-surface">כללי התעלמות ממיילים</h2></div>
+        <button onclick="ignAddGroup()"
+          class="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">
+          <span class="material-symbols-outlined text-[16px]">add</span>הוסף קבוצת תנאים
+        </button>
+      </div>
+      <p class="text-sm text-on-surface-variant mb-5">מיילים שתואמים לאחת מקבוצות התנאים הבאות ידולגו לפני עיבוד ע"י Claude — לא תיווצר עבורם משימה.</p>
+      <div id="ignore-rules-wrap">
+        <div class="p-8 text-center text-on-surface-variant text-sm bg-white rounded-xl border border-outline-variant/20">טוען...</div>
+      </div>
+      </div><!-- /set-panel-ignore -->
+<div id="screen-stats" class="hidden">
+  <div>
 
     <!-- Page Header -->
     <div class="flex flex-wrap justify-between items-end gap-4 mb-8">
       <div>
-        <h2 class="text-2xl font-bold text-on-surface tracking-tight mb-1">סטטיסטיקות</h2>
-        <p class="text-on-surface-variant text-sm">שימוש ועלות Claude API</p>
+        <div class="flex items-center gap-3">
+          <span class="settings-ico material-symbols-outlined">bar_chart</span>
+          <div><h2 class="text-lg font-bold text-on-surface">סטטיסטיקות</h2>
+          <p class="text-on-surface-variant text-xs">שימוש ועלות Claude API</p></div>
+        </div>
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <!-- Period Toggle -->
@@ -773,24 +1317,21 @@
     </div><!-- /stats-content -->
   </div>
   </div><!-- /screen-stats -->
-
-  <!-- ══════════════════════════════════════════════════════════════════════════════ -->
-  <!-- PROJECTS SCREEN                                                               -->
-  <!-- ══════════════════════════════════════════════════════════════════════════════ -->
-  <div id="screen-projects" class="screen-content hidden">
-  <div class="p-8 max-w-7xl mx-auto">
+      </div><!-- /settings-card -->
+      <div id="screen-projects" class="hidden">
+  <div>
 
     <!-- Page Header -->
-    <div class="flex justify-between items-end mb-8">
+    <div class="flex justify-between items-end mb-5">
       <div>
-        <h2 class="text-2xl font-bold text-on-surface tracking-tight mb-1">פרויקטים</h2>
+        <h2 class="page-title">פרויקטים</h2>
         <p class="text-on-surface-variant text-sm" id="proj-subtitle">טוען...</p>
       </div>
       <div class="flex gap-3">
         <button onclick="loadProjectsScreen()" class="px-5 py-2.5 bg-surface-container-high text-on-surface-variant rounded-full font-medium text-sm flex items-center gap-2 hover:bg-surface-container-highest transition-colors">
           <span class="material-symbols-outlined text-lg">refresh</span> ריענון
         </button>
-        <button onclick="openProjectModal()" class="px-5 py-2.5 bg-primary text-white rounded-full font-medium text-sm flex items-center gap-2 hover:bg-blue-700 transition-colors shadow-sm">
+        <button onclick="openProjectModal()" class="px-5 py-2.5 bg-primary text-white rounded-full font-medium text-sm flex items-center gap-2 hover:bg-primary/90 transition-colors shadow-sm">
           <span class="material-symbols-outlined text-lg">add</span> פרויקט חדש
         </button>
       </div>
@@ -848,494 +1389,6 @@
 
   </div>
   </div><!-- /screen-projects -->
-
-  <!-- ══════════════════════════════════════════════════════════════════════════════ -->
-  <!-- SUMMARY SCREEN                                                                -->
-  <!-- ══════════════════════════════════════════════════════════════════════════════ -->
-  <div id="screen-summary" class="screen-content hidden">
-  <div class="p-8 max-w-[1400px] mx-auto">
-
-    <!-- Page Header -->
-    <div class="flex justify-between items-end mb-6">
-      <div>
-        <h2 class="text-2xl font-bold text-on-surface tracking-tight mb-1">תקציר מנהלים</h2>
-        <p class="text-on-surface-variant text-sm">הגדר פילטרים, צור תקציר וייצא לWord / PDF</p>
-      </div>
-    </div>
-
-    <!-- Tabs -->
-    <div class="flex gap-1 mb-6 border-b border-outline-variant/20">
-      <button id="sum-tab-ondemand" onclick="switchSummaryTab('ondemand')"
-        class="px-5 py-2.5 text-sm font-medium rounded-t-lg border-b-2 border-primary text-primary bg-primary/5 transition-colors">
-        תקציר חד-פעמי
-      </button>
-      <button id="sum-tab-scheduled" onclick="switchSummaryTab('scheduled')"
-        class="px-5 py-2.5 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors">
-        דוח יומי מתוזמן
-      </button>
-    </div>
-
-    <!-- ── ON-DEMAND TAB ──────────────────────────────────────────────────────── -->
-    <div id="sum-panel-ondemand" class="flex gap-6">
-
-      <!-- Left: Settings Panel -->
-      <div class="w-80 shrink-0 space-y-4">
-
-        <!-- Template -->
-        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-4">
-          <h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-3">תבנית</h3>
-          <select id="sum-template-select" onchange="loadSummaryTemplate()"
-            class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 mb-3 focus:ring-2 focus:ring-primary outline-none appearance-none bg-white">
-            <option value="">— הגדרות חדשות —</option>
-          </select>
-          <div class="flex gap-2">
-            <input id="sum-template-name" type="text" placeholder="שם התבנית..."
-              class="flex-1 border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none" />
-            <button onclick="saveSummaryTemplate()"
-              class="px-3 py-2 bg-primary/10 text-primary text-sm rounded-lg hover:bg-primary/20 transition-colors font-medium whitespace-nowrap">שמור</button>
-          </div>
-          <button id="sum-delete-template-btn" onclick="deleteSummaryTemplate()"
-            class="hidden mt-2 w-full text-xs text-error hover:bg-error-container/20 rounded-lg py-1.5 transition-colors">
-            מחק תבנית זו
-          </button>
-        </div>
-
-        <!-- Filters -->
-        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-4">
-          <h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-3">פילטרים</h3>
-          <div class="space-y-3">
-
-            <!-- Projects -->
-            <div>
-              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">פרויקטים</label>
-              <select id="sum-project-filter" onchange="onSumProjectFilterChange()"
-                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none appearance-none bg-white">
-                <option value="all">כל הפרויקטים</option>
-                <option value="active">פעילים בלבד</option>
-                <option value="selected">בחירה ידנית</option>
-              </select>
-              <div id="sum-project-multi" class="hidden mt-2 max-h-36 overflow-y-auto border border-outline-variant/20 rounded-lg p-2 space-y-1 text-sm" id="sum-project-multi"></div>
-            </div>
-
-            <!-- Status exclusion -->
-            <div>
-              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">הסתר סטטוסים</label>
-              <div id="sum-status-exclusion" class="max-h-32 overflow-y-auto border border-outline-variant/20 rounded-lg p-2 space-y-1 text-sm"></div>
-            </div>
-
-            <!-- Last updated -->
-            <div>
-              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">עודכן לאחרונה</label>
-              <select id="sum-days-filter"
-                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none appearance-none bg-white">
-                <option value="">ללא הגבלה</option>
-                <option value="7">7 ימים אחרונים</option>
-                <option value="30">30 ימים אחרונים</option>
-                <option value="90">90 ימים אחרונים</option>
-              </select>
-            </div>
-
-            <!-- Priority -->
-            <div>
-              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">עדיפות</label>
-              <div id="sum-priority-filter" class="border border-outline-variant/20 rounded-lg p-2 space-y-1 text-sm"></div>
-            </div>
-
-            <!-- Owner -->
-            <div>
-              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">בעלים</label>
-              <input id="sum-owner-filter" type="text" placeholder="כתובת מייל (אופציונלי)"
-                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none" />
-            </div>
-
-            <!-- Toggles -->
-            <div class="space-y-2 pt-1">
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" id="sum-include-subtasks" checked class="rounded text-primary" />
-                <span class="text-sm text-on-surface">כלול תת-משימות</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" id="sum-include-updates" checked class="rounded text-primary" />
-                <span class="text-sm text-on-surface">כלול עדכונים</span>
-              </label>
-              <label class="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" id="sum-overdue-only" class="rounded text-primary" />
-                <span class="text-sm text-on-surface">חריגות מועד בלבד</span>
-              </label>
-            </div>
-
-            <!-- Field visibility -->
-            <div class="pt-1">
-              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">שדות לכלול בדוח</label>
-              <div class="space-y-1">
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" id="sum-show-status" checked class="rounded text-primary" />
-                  <span class="text-sm text-on-surface">סטטוס</span>
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" id="sum-show-priority" checked class="rounded text-primary" />
-                  <span class="text-sm text-on-surface">עדיפות</span>
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" id="sum-show-due-date" checked class="rounded text-primary" />
-                  <span class="text-sm text-on-surface">תאריך יעד</span>
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" id="sum-show-owner" checked class="rounded text-primary" />
-                  <span class="text-sm text-on-surface">בעלים</span>
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" id="sum-show-task-id" class="rounded text-primary" />
-                  <span class="text-sm text-on-surface">מזהה משימה</span>
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" id="sum-show-thread-id" class="rounded text-primary" />
-                  <span class="text-sm text-on-surface">מזהה שיחה (Thread ID)</span>
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" id="sum-show-email-subject" class="rounded text-primary" />
-                  <span class="text-sm text-on-surface">נושא המייל</span>
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" id="sum-show-estimated" class="rounded text-primary" />
-                  <span class="text-sm text-on-surface">אומדן (ימים)</span>
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" id="sum-show-actual" class="rounded text-primary" />
-                  <span class="text-sm text-on-surface">בפועל (ימים)</span>
-                </label>
-                <label class="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" id="sum-show-variance" class="rounded text-primary" />
-                  <span class="text-sm text-on-surface">סטייה</span>
-                </label>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Output Format -->
-        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-4">
-          <h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-3">פורמט פלט</h3>
-          <div class="space-y-2">
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="radio" name="sum-format" value="table" checked class="text-primary" />
-              <span class="text-sm text-on-surface">טבלה</span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="radio" name="sum-format" value="text" class="text-primary" />
-              <span class="text-sm text-on-surface">כתוב (bullet points)</span>
-            </label>
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="radio" name="sum-format" value="ai" class="text-primary" />
-              <span class="text-sm text-on-surface">נרטיב AI <span class="text-xs text-on-surface-variant">(Claude)</span></span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Report Header -->
-        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-4">
-          <h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-3">כותרת דוח</h3>
-          <div class="space-y-3">
-            <div>
-              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">כותרת</label>
-              <input id="sum-report-title" type="text" value="תקציר מנהלים"
-                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">שם חברה</label>
-              <input id="sum-company-name" type="text" placeholder="שם החברה / לקוח"
-                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Generate Button -->
-        <button onclick="generateSummary()"
-          class="w-full py-3 bg-primary text-white font-bold rounded-xl hover:bg-blue-700 transition-colors shadow-sm flex items-center justify-center gap-2">
-          <span class="material-symbols-outlined text-lg">auto_awesome</span>
-          צור תקציר
-        </button>
-
-      </div><!-- /left panel -->
-
-      <!-- Right: Preview Panel -->
-      <div class="flex-1 min-w-0">
-        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm h-full flex flex-col">
-
-          <!-- Preview Header -->
-          <div class="flex items-center justify-between px-5 py-3.5 border-b border-outline-variant/10">
-            <span class="text-sm font-bold text-on-surface">תצוגה מקדימה</span>
-            <div id="sum-export-btns" class="hidden flex gap-2">
-              <button onclick="exportSummaryWord()"
-                class="px-4 py-1.5 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-1.5">
-                <span class="material-symbols-outlined text-base">description</span> Word
-              </button>
-              <button onclick="exportSummaryPDF()"
-                class="px-4 py-1.5 bg-red-600 text-white text-sm font-medium rounded-lg hover:bg-red-700 transition-colors flex items-center gap-1.5">
-                <span class="material-symbols-outlined text-base">picture_as_pdf</span> PDF
-              </button>
-            </div>
-          </div>
-
-          <!-- Loading state -->
-          <div id="sum-preview-loading" class="hidden flex-1 flex items-center justify-center">
-            <div class="text-center text-on-surface-variant">
-              <span class="material-symbols-outlined text-5xl mb-3 block" style="animation:spin 1s linear infinite">refresh</span>
-              <p id="sum-loading-text">מייצר תקציר...</p>
-            </div>
-          </div>
-
-          <!-- Empty state -->
-          <div id="sum-preview-empty" class="flex-1 flex items-center justify-center">
-            <div class="text-center text-on-surface-variant">
-              <span class="material-symbols-outlined text-6xl mb-3 block text-primary/20">summarize</span>
-              <p class="font-medium">הגדר פילטרים ולחץ "צור תקציר"</p>
-              <p class="text-sm mt-1">התקציר יופיע כאן וניתן יהיה לערוך אותו לפני ייצוא</p>
-            </div>
-          </div>
-
-          <!-- Editable Content -->
-          <div id="sum-preview-content" class="hidden flex-1 overflow-y-auto p-6">
-            <div id="sum-editable"
-              contenteditable="true"
-              dir="rtl"
-              class="outline-none min-h-full text-sm text-on-surface leading-relaxed focus:ring-2 focus:ring-primary/30 rounded-lg p-1"
-              style="font-family:'Calibri',sans-serif"></div>
-          </div>
-
-        </div>
-      </div><!-- /right panel -->
-
-    </div><!-- /ondemand panel -->
-
-    <!-- ── SCHEDULED TAB ──────────────────────────────────────────────────────── -->
-    <div id="sum-panel-scheduled" class="hidden max-w-2xl">
-
-      <div class="space-y-4">
-
-        <!-- Base Template -->
-        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-5">
-          <h3 class="text-sm font-bold text-on-surface mb-4">תבנית בסיס</h3>
-          <div>
-            <label class="block text-xs font-bold text-on-surface-variant mb-1.5">בחר תבנית לדוח</label>
-            <select id="sched-template-select"
-              class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none appearance-none bg-white">
-              <option value="">— בחר תבנית —</option>
-            </select>
-            <p class="text-xs text-on-surface-variant mt-1.5">הדוח ישתמש בפילטרים ובפורמט שנשמרו בתבנית</p>
-          </div>
-        </div>
-
-        <!-- Schedule -->
-        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-5">
-          <h3 class="text-sm font-bold text-on-surface mb-4">לוח זמנים</h3>
-          <div class="grid grid-cols-3 gap-4">
-            <div>
-              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">תדירות</label>
-              <select id="sched-frequency" onchange="onSchedFrequencyChange()"
-                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none appearance-none bg-white">
-                <option value="daily">יומי</option>
-                <option value="weekly">שבועי</option>
-                <option value="monthly">חודשי</option>
-              </select>
-            </div>
-            <div id="sched-day-wrap">
-              <label class="block text-xs font-bold text-on-surface-variant mb-1.5" id="sched-day-label">יום בשבוע</label>
-              <select id="sched-day"
-                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none appearance-none bg-white">
-                <option value="0">ראשון</option>
-                <option value="1">שני</option>
-                <option value="2">שלישי</option>
-                <option value="3">רביעי</option>
-                <option value="4">חמישי</option>
-                <option value="5">שישי</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">שעת שליחה</label>
-              <input id="sched-time" type="time" value="08:00"
-                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none" />
-            </div>
-          </div>
-          <p class="text-xs text-on-surface-variant mt-3">הדוח יכלול שינויים מאז שליחת הדוח הקודם</p>
-        </div>
-
-        <!-- Email Settings -->
-        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-5">
-          <h3 class="text-sm font-bold text-on-surface mb-4">הגדרות מייל</h3>
-          <div class="space-y-4">
-            <div>
-              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">נמענים</label>
-              <textarea id="sched-recipients" rows="3" dir="ltr"
-                placeholder="one@example.com&#10;two@example.com"
-                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none resize-none font-mono"></textarea>
-              <p class="text-xs text-on-surface-variant mt-1">כתובת אחת בכל שורה</p>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-on-surface-variant mb-1.5">נושא המייל</label>
-              <input id="sched-subject" type="text" placeholder="דוח ניהול — {{date}}"
-                class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none" />
-              <p class="text-xs text-on-surface-variant mt-1">ניתן להשתמש ב-{{date}} לתאריך אוטומטי</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Actions -->
-        <div class="flex gap-3">
-          <button onclick="saveScheduledReport()"
-            class="flex-1 py-3 bg-primary text-white font-bold rounded-xl hover:bg-blue-700 transition-colors shadow-sm flex items-center justify-center gap-2">
-            <span class="material-symbols-outlined text-lg">save</span>
-            שמור הגדרות דוח
-          </button>
-          <button onclick="sendScheduledReportNow()"
-            class="px-5 py-3 border border-primary text-primary font-bold rounded-xl hover:bg-primary/5 transition-colors flex items-center gap-2">
-            <span class="material-symbols-outlined text-lg">send</span>
-            שלח עכשיו לבדיקה
-          </button>
-        </div>
-
-        <!-- Status -->
-        <div id="sched-status-wrap" class="hidden bg-surface-container-low rounded-xl p-4 text-sm">
-          <div class="flex items-center gap-2 text-on-surface-variant">
-            <span class="material-symbols-outlined text-base">schedule</span>
-            <span id="sched-status-text">—</span>
-          </div>
-        </div>
-
-      </div>
-    </div><!-- /scheduled panel -->
-
-  </div>
-  </div><!-- /screen-summary -->
-
-  <!-- ── SCREEN: MY HOURS ───────────────────────────────────────────────────── -->
-  <div id="screen-my-hours" class="screen-content hidden" style="height:calc(100vh - 64px);overflow-y:auto">
-    <div class="px-8 py-6 max-w-5xl mx-auto">
-      <div class="flex items-center justify-between mb-6">
-        <h1 class="text-2xl font-bold text-on-surface">שעות שלי</h1>
-        <div class="flex items-center gap-2">
-          <button onclick="mhNavDay(-1)" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface">
-            <span class="material-symbols-outlined text-[20px]">chevron_right</span>
-          </button>
-          <div class="flex items-center gap-1.5 text-sm text-on-surface-variant">
-            <span class="material-symbols-outlined text-[16px]">today</span>
-            <span id="mh-today-label"></span>
-            <span id="mh-relative-label" class="px-1.5 py-0.5 rounded text-[11px] font-medium bg-primary/10 text-primary hidden"></span>
-          </div>
-          <button onclick="mhNavDay(1)" id="mh-next-btn" class="p-1 rounded hover:bg-surface-container text-on-surface-variant hover:text-on-surface disabled:opacity-30 disabled:cursor-default">
-            <span class="material-symbols-outlined text-[20px]">chevron_left</span>
-          </button>
-        </div>
-      </div>
-      <!-- Balance Cards -->
-      <div class="grid grid-cols-3 gap-4 mb-6" id="mh-balance-cards">
-        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-5 text-center">
-          <div class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">יומי</div>
-          <div class="text-3xl font-bold mb-1" id="mh-daily-balance">—</div>
-          <div class="text-xs text-on-surface-variant" id="mh-daily-detail">טוען...</div>
-        </div>
-        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-5 text-center">
-          <div class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">שבועי</div>
-          <div class="text-3xl font-bold mb-1" id="mh-weekly-balance">—</div>
-          <div class="text-xs text-on-surface-variant" id="mh-weekly-detail">טוען...</div>
-        </div>
-        <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm p-5 text-center">
-          <div class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">חודשי</div>
-          <div class="text-3xl font-bold mb-1" id="mh-monthly-balance">—</div>
-          <div class="text-xs text-on-surface-variant" id="mh-monthly-detail">טוען...</div>
-        </div>
-      </div>
-      <!-- Today's Activity Table -->
-      <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm">
-        <div class="px-5 py-3 border-b border-outline-variant/10 flex items-center justify-between">
-          <div class="font-bold text-sm text-on-surface" id="mh-activity-label">פעילות היום</div>
-          <button onclick="whtOpenLogModal(null, null)"
-            class="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-blue-700">
-            <span class="material-symbols-outlined text-[14px]">add</span>דיווח שעות
-          </button>
-        </div>
-        <div id="mh-today-table" class="overflow-x-auto">
-          <div class="p-8 text-center text-on-surface-variant text-sm">טוען...</div>
-        </div>
-      </div>
-    </div>
-  </div><!-- /screen-my-hours -->
-
-  <!-- ── SCREEN: HOUR REPORTS ───────────────────────────────────────────────── -->
-  <div id="screen-hour-reports" class="screen-content hidden" style="height:calc(100vh - 64px); display:flex; flex-direction:column; overflow:hidden;">
-    <!-- Filter bar -->
-    <div class="flex items-center justify-between px-6 py-3 bg-white border-b border-outline-variant/20 shadow-sm flex-shrink-0">
-      <h1 class="text-xl font-bold text-on-surface flex items-center gap-2">
-        <span class="material-symbols-outlined text-2xl text-primary">bar_chart</span>
-        דוח שעות
-      </h1>
-      <div class="flex items-center gap-4">
-        <div>
-          <div class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">טווח</div>
-          <select id="hr-preset-sel" class="border border-outline-variant/30 rounded text-xs px-2 py-1.5 focus:ring-1 focus:ring-primary outline-none appearance-none bg-white cursor-pointer" onchange="hrSetPreset(this.value)">
-            <option value="today">היום</option>
-            <option value="yesterday">אתמול</option>
-            <option value="this-week">שבוע זה</option>
-            <option value="last-week">שבוע שעבר</option>
-            <option value="this-month" selected>חודש נוכחי</option>
-            <option value="last-month">חודש שעבר</option>
-            <option value="custom">מותאם</option>
-          </select>
-        </div>
-        <div id="hr-custom-range" class="hidden flex gap-2 items-center">
-          <input id="hr-from" type="date" onchange="hrLoadReports()" class="border border-outline-variant/30 rounded text-xs px-2 py-1.5 focus:ring-1 focus:ring-primary outline-none"/>
-          <span class="text-xs text-on-surface-variant">—</span>
-          <input id="hr-to" type="date" onchange="hrLoadReports()" class="border border-outline-variant/30 rounded text-xs px-2 py-1.5 focus:ring-1 focus:ring-primary outline-none"/>
-        </div>
-        <div>
-          <div class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1">פרויקט</div>
-          <select id="hr-project-filter" onchange="hrLoadReports()" class="border border-outline-variant/30 rounded text-xs px-2 py-1.5 focus:ring-1 focus:ring-primary outline-none appearance-none bg-white cursor-pointer">
-            <option value="all">כל הפרויקטים</option>
-            <option value="with-hours" selected>פרויקטים עם שעות</option>
-          </select>
-        </div>
-        <button onclick="hrLoadReports()" class="px-4 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-blue-700 transition-colors">הצג</button>
-      </div>
-    </div>
-    <!-- Scrollable table area -->
-    <div id="hr-table-wrap" class="flex-1 overflow-auto bg-white">
-      <div class="p-10 text-center text-on-surface-variant text-sm">טוען...</div>
-    </div>
-  </div><!-- /screen-hour-reports -->
-
-  <!-- ── SCREEN: HOLIDAYS ───────────────────────────────────────────────────── -->
-  <div id="screen-holidays" class="screen-content hidden" style="height:calc(100vh - 64px);overflow-y:auto">
-    <div class="px-8 py-6 max-w-3xl mx-auto">
-      <div class="flex items-center justify-between mb-5">
-        <h1 class="text-2xl font-bold text-on-surface">חגים ואירועים</h1>
-        <button onclick="whtOpenHolidayModal(null)"
-          class="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-white text-sm font-bold rounded-lg hover:bg-blue-700">
-          <span class="material-symbols-outlined text-[16px]">add</span>הוסף חג
-        </button>
-      </div>
-      <div class="bg-white rounded-xl border border-outline-variant/20 shadow-sm">
-        <div id="holidays-table-wrap" class="overflow-x-auto">
-          <div class="p-8 text-center text-on-surface-variant text-sm">טוען...</div>
-        </div>
-      </div>
-    </div>
-  </div><!-- /screen-holidays -->
-
-  <!-- ── SCREEN: SETTINGS ──────────────────────────────────────────────────── -->
-  <div id="screen-settings" class="screen-content hidden" style="height:calc(100vh - 64px);overflow-y:auto">
-    <div class="px-8 py-6 max-w-3xl mx-auto">
-      <div class="flex items-center justify-between mb-1">
-        <h1 class="text-2xl font-bold text-on-surface">כללי התעלמות ממיילים</h1>
-        <button onclick="ignAddGroup()"
-          class="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-white text-sm font-bold rounded-lg hover:bg-blue-700">
-          <span class="material-symbols-outlined text-[16px]">add</span>הוסף קבוצת תנאים
-        </button>
-      </div>
-      <p class="text-sm text-on-surface-variant mb-5">מיילים שתואמים לאחת מקבוצות התנאים הבאות ידולגו לפני עיבוד ע"י Claude — לא תיווצר עבורם משימה.</p>
-      <div id="ignore-rules-wrap">
-        <div class="p-8 text-center text-on-surface-variant text-sm bg-white rounded-xl border border-outline-variant/20">טוען...</div>
-      </div>
     </div>
   </div><!-- /screen-settings -->
 
@@ -1343,8 +1396,8 @@
   <div id="screen-gantt" class="screen-content hidden">
 
     <!-- Sub-header toolbar -->
-    <div id="gantt-toolbar" class="bg-white border-b border-outline-variant/20 flex flex-wrap items-center gap-3 px-6 py-3" style="flex-shrink:0">
-      <h2 class="text-xl font-bold text-on-surface tracking-tight shrink-0">גאנט פרויקטים</h2>
+    <div id="gantt-toolbar" class="pg-top bg-white border-b border-outline-variant/20 flex flex-wrap items-center gap-3 px-6 py-3" style="flex-shrink:0">
+      <h2 class="page-title" style="font-size:24px !important">גאנט פרויקטים</h2>
 
       <div class="flex items-center gap-2 flex-wrap flex-1">
         <select id="gantt-filter-proj" onchange="ganttApplyFilters()"
@@ -1401,6 +1454,10 @@
         </button>
         <div class="w-px h-5 bg-outline-variant/30 mx-0.5"></div>
       </div>
+      <button onclick="openHolidaysPopup()" title="ניהול חגים ואירועים"
+        class="h-8 px-3 flex items-center gap-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-secondary text-xs font-bold shrink-0">
+        <span class="material-symbols-outlined" style="font-size:16px">event</span>חגים ואירועים
+      </button>
       <button onclick="ganttScrollToToday()" title="עבור להיום"
         class="h-8 px-3 flex items-center gap-1.5 rounded-lg border border-outline-variant/40 text-xs font-semibold text-primary hover:bg-primary/5 transition-colors shrink-0">
         <span class="material-symbols-outlined" style="font-size:15px">today</span>
@@ -1485,6 +1542,25 @@
 
 </main>
 
+<!-- ── HOLIDAYS POPUP (opened from the Gantt toolbar) ──────────────────────── -->
+<div id="holidays-popup" class="hidden fixed inset-0 bg-black/40 z-[8000] flex items-center justify-center p-4" onclick="if(event.target===this)closeHolidaysPopup()">
+  <div class="bg-white rounded-xl shadow-2xl w-full max-w-3xl max-h-[85vh] flex flex-col" role="dialog" aria-modal="true" aria-labelledby="holidays-popup-title" dir="rtl">
+    <div class="flex items-center gap-3 px-5 py-4 border-b border-slate-200">
+      <span class="settings-ico material-symbols-outlined">event</span>
+      <h3 id="holidays-popup-title" class="font-bold text-on-surface text-lg flex-1">חגים ואירועים</h3>
+      <button onclick="whtOpenHolidayModal(null)" class="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">
+        <span class="material-symbols-outlined text-[16px]">add</span>הוסף חג
+      </button>
+      <button onclick="closeHolidaysPopup()" title="סגור" class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100">
+        <span class="material-symbols-outlined text-[20px]">close</span>
+      </button>
+    </div>
+    <div id="holidays-table-wrap" class="overflow-auto">
+      <div class="p-8 text-center text-on-surface-variant text-sm">טוען...</div>
+    </div>
+  </div>
+</div>
+
 <!-- ── LOG TIME MODAL ────────────────────────────────────────────────────────── -->
 <div id="wht-log-modal" class="hidden fixed inset-0 bg-black/40 z-[9001] flex items-center justify-center" onclick="if(event.target===this)whtCloseLogModal()">
   <div class="bg-white rounded-xl shadow-xl p-6 w-[460px]" dir="rtl">
@@ -1547,7 +1623,7 @@
     </div>
     <div class="flex gap-3 justify-end mt-5 pt-4 border-t border-outline-variant/10">
       <button onclick="whtCloseLogModal()" class="px-5 py-2 border border-outline-variant text-on-surface text-sm rounded-lg hover:bg-surface-container-low">ביטול</button>
-      <button onclick="whtSaveLogEntry()" class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-blue-700">שמור דיווח</button>
+      <button onclick="whtSaveLogEntry()" class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">שמור דיווח</button>
     </div>
   </div>
 </div>
@@ -1556,7 +1632,7 @@
 <div id="tcp-modal" class="hidden fixed inset-0 bg-black/40 z-[9200] flex items-center justify-center" onclick="if(event.target===this)tcpClose()">
   <div class="bg-white rounded-3xl shadow-2xl overflow-hidden" style="width:320px" dir="ltr">
     <!-- Header -->
-    <div class="px-6 py-5" style="background:#005c9b">
+    <div class="px-6 py-5" style="background:#004dbd">
       <div class="text-white/70 text-xs font-medium mb-2 uppercase tracking-wider">Enter time</div>
       <div class="flex items-center gap-1">
         <button id="tcp-h-seg" type="button" onclick="tcpSetMode('hour')"
@@ -1574,8 +1650,8 @@
     </div>
     <!-- Footer -->
     <div class="flex justify-end gap-1 px-5 pb-5">
-      <button type="button" onclick="tcpClose()" class="px-5 py-2 font-medium text-sm rounded-lg hover:bg-surface-container" style="color:#005c9b">ביטול</button>
-      <button type="button" onclick="tcpConfirm()" class="px-5 py-2 font-medium text-sm rounded-lg hover:bg-surface-container" style="color:#005c9b">אישור</button>
+      <button type="button" onclick="tcpClose()" class="px-5 py-2 font-medium text-sm rounded-lg hover:bg-surface-container" style="color:#004dbd">ביטול</button>
+      <button type="button" onclick="tcpConfirm()" class="px-5 py-2 font-medium text-sm rounded-lg hover:bg-surface-container" style="color:#004dbd">אישור</button>
     </div>
   </div>
 </div>
@@ -1606,7 +1682,7 @@
     </div>
     <div class="flex gap-3 justify-end mt-5 pt-4 border-t border-outline-variant/10">
       <button onclick="whtCloseHolidayModal()" class="px-5 py-2 border border-outline-variant text-on-surface text-sm rounded-lg hover:bg-surface-container-low">ביטול</button>
-      <button onclick="whtSaveHoliday()" class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-blue-700">שמור</button>
+      <button onclick="whtSaveHoliday()" class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">שמור</button>
     </div>
   </div>
 </div>
@@ -1694,7 +1770,7 @@
       </button>
       <div class="flex gap-3 mr-auto">
         <button onclick="closeProjectModal()" class="px-5 py-2 border border-outline-variant text-on-surface text-sm rounded-lg hover:bg-surface-container-low">ביטול</button>
-        <button onclick="saveProject()" class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-blue-700">שמור</button>
+        <button onclick="saveProject()" class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">שמור</button>
       </div>
     </div>
   </div>
@@ -1750,7 +1826,7 @@
     </div>
     <div class="flex gap-3 justify-end mt-5 pt-4 border-t border-outline-variant/10">
       <button onclick="closeCreateSubtaskModal()" class="px-5 py-2 border border-outline-variant text-on-surface text-sm rounded-lg hover:bg-surface-container-low">ביטול</button>
-      <button onclick="createSubtask()" class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-blue-700">צור תת-משימה</button>
+      <button onclick="createSubtask()" class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">צור תת-משימה</button>
     </div>
   </div>
 </div>
@@ -1760,6 +1836,7 @@
 
 <!-- ── FILTER DROPDOWN PANEL (shared, repositioned by JS) ─────────────────────── -->
 <div id="fdp" class="hidden fixed z-[500] bg-white rounded-xl shadow-xl border border-outline-variant/20" style="min-width:220px;max-width:300px">
+  <div id="fdp-title" class="px-3 pt-2.5 pb-1 text-xs font-bold text-on-surface-variant"></div>
   <div id="fdp-search-wrap" class="p-2 border-b border-outline-variant/10">
     <input id="fdp-search" type="text" placeholder="חיפוש..."
       class="w-full border border-outline-variant/20 rounded-lg text-sm px-3 py-1.5 focus:ring-2 focus:ring-primary outline-none" />
@@ -1809,7 +1886,7 @@
       <button onclick="closeSaveViewDialog()"
         class="px-5 py-2 border border-outline-variant text-on-surface text-sm rounded-lg hover:bg-surface-container-low">ביטול</button>
       <button onclick="doSaveView()"
-        class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-blue-700">שמור</button>
+        class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">שמור</button>
     </div>
   </div>
 </div>
@@ -1838,7 +1915,7 @@
       <button onclick="closeAddUpdate()"
         class="px-5 py-2 border border-outline-variant text-on-surface text-sm rounded-lg hover:bg-surface-container-low">ביטול</button>
       <button id="add-update-save-btn" onclick="saveUpdateDispatch()"
-        class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-blue-700">שמור עדכון</button>
+        class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">שמור עדכון</button>
     </div>
   </div>
 </div>
@@ -1898,7 +1975,7 @@
       <button onclick="closeNewTaskModal()"
         class="px-5 py-2 border border-outline-variant text-on-surface text-sm rounded-lg hover:bg-surface-container-low">ביטול</button>
       <button onclick="createNewTask()"
-        class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-blue-700">צור משימה</button>
+        class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">צור משימה</button>
     </div>
   </div>
 </div>
@@ -1928,7 +2005,7 @@
       <button onclick="closeTaskMoveDialog()"
         class="px-5 py-2 border border-outline-variant text-on-surface text-sm rounded-lg hover:bg-surface-container-low">ביטול</button>
       <button onclick="confirmTaskMove()"
-        class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-blue-700">אישור</button>
+        class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">אישור</button>
     </div>
   </div>
 </div>
@@ -1978,6 +2055,7 @@ async function init() {
     await loadDrafts()
     console.log('[init] loadDrafts done')
     _initialized = true
+    showScreen('tasks')   // default landing screen: all tasks
   } catch(e) {
     console.error('[init] error:', e)
     showToast('שגיאה בטעינת הנתונים: ' + (e?.message || String(e)))
@@ -2310,7 +2388,7 @@ function buildTaskForm(task) {
           <button onclick="saveTask('${tid}')"
             class="px-6 py-2 bg-surface-container-high text-on-surface font-bold text-sm rounded-lg hover:bg-surface-container-highest transition-colors">שמור שינויים</button>
           <button onclick="approveTask('${tid}')"
-            class="px-6 py-2 bg-primary text-white font-bold text-sm rounded-lg shadow-sm hover:bg-blue-700 transition-colors">✓ אשר משימה</button>
+            class="px-6 py-2 bg-primary text-white font-bold text-sm rounded-lg shadow-sm hover:bg-primary/90 transition-colors">✓ אשר משימה</button>
         </div>
       </div>
     </div>
@@ -2345,7 +2423,7 @@ function buildEmailView(task, email) {
         <button onclick="toggleExpand('${tid}',null)"
           class="px-6 py-2 border border-outline-variant text-on-surface font-bold text-sm rounded-lg hover:bg-surface-container-low">סגור</button>
         <button onclick="approveTask('${tid}')"
-          class="px-6 py-2 bg-primary text-white font-bold text-sm rounded-lg shadow-sm hover:bg-blue-700">✓ אשר משימה</button>
+          class="px-6 py-2 bg-primary text-white font-bold text-sm rounded-lg shadow-sm hover:bg-primary/90">✓ אשר משימה</button>
       </div>
     </div>
   `
@@ -2630,9 +2708,9 @@ function typeLabel(t) {
   return { NEW_TASK:'משימה חדשה', SUBTASK:'תת-משימה', STATUS_UPDATE:'עדכון סטטוס', COMMENT:'הערה' }[t] || t
 }
 function priorityColor(name) {
-  return { critical:'bg-red-100 text-red-800', high:'bg-red-50 text-red-700',
-           medium:'bg-amber-50 text-amber-700', low:'bg-blue-50 text-blue-700' }[name?.toLowerCase()]
-         || 'bg-slate-50 text-slate-600'
+  return 'pill-dot ' + ({ critical:'bg-rose-50 text-rose-700', high:'bg-amber-50 text-amber-700',
+           medium:'bg-cyan-50 text-cyan-800', low:'bg-slate-100 text-slate-600' }[name?.toLowerCase()]
+         || 'bg-slate-50 text-slate-600')
 }
 
 // Keyboard shortcuts
@@ -2713,25 +2791,108 @@ document.getElementById('rte-img-input').addEventListener('change', function() {
 // ════════════════════════════════════════════════════════════════════════════════
 // SCREEN MANAGEMENT
 // ════════════════════════════════════════════════════════════════════════════════
+function openJourneySearch(input) {
+  document.getElementById('jn-search').value = input.value.trim()
+  input.value = ''
+  renderTable()
+  showScreen('journey')
+  if (JN.loaded) jnFilterThreads()   // first visit: loadJourneyScreen() applies the filter itself
+}
+
+// ── Sidebar: pinned = always open beside the main window; unpinned = icons only, opens over the window on hover ──
+function setSidebarPinned(on) {
+  const sb = document.getElementById('sidebar')
+  sb.classList.toggle('pinned', on)
+  const b = sb.querySelector('.pin-icon')
+  if (b) b.title = on ? 'בטל נעיצה: התפריט יתכווץ לסמלים בלבד' : 'נעץ את התפריט פתוח לצד החלון'
+}
+function toggleSidebarPin() {
+  const sb = document.getElementById('sidebar')
+  const on = !sb.classList.contains('pinned')
+  setSidebarPinned(on)
+  // Unpinning collapses at once, even though the mouse is still over the menu; it reopens on the next hover
+  if (!on) { sb.classList.remove('hover-open'); sb._holdClosed = true }
+  try { localStorage.setItem('tasker_sidebar_pinned', on ? '1' : '0') } catch(e) {}
+}
+;(() => {
+  const sb = document.getElementById('sidebar')
+  const close = () => sb.classList.remove('hover-open')
+  sb.addEventListener('mouseenter', () => { if (!sb._holdClosed) sb.classList.add('hover-open') })
+  sb.addEventListener('mouseleave', () => { sb._holdClosed = false; close() })
+  // The sidebar touches the window edge: leaving the window there does not always end CSS :hover, so close explicitly
+  document.documentElement.addEventListener('mouseleave', close)
+  window.addEventListener('blur', close)
+  // Choosing a screen from the collapsed menu closes it again
+  sb.addEventListener('click', e => { if (e.target.closest('.nav-link') && !sb.classList.contains('pinned')) close() })
+  let pinned = true
+  try { pinned = localStorage.getItem('tasker_sidebar_pinned') !== '0' } catch(e) {}
+  setSidebarPinned(pinned)
+})()
+
+// Sidebar menus that hold several screens as tabs. Clicking the menu opens its first (default) tab.
+const NAV_GROUPS = {
+  'g-tasks':   [['tasks','assignment_turned_in','כל המשימות'], ['review','check_circle','טיוטות'], ['my-hours','schedule','שעות שלי']],
+  'g-reports': [['summary','summarize','תקציר מנהלים'], ['gantt','view_timeline','גאנט'], ['hour-reports','timer','דיווחי שעות']],
+}
+const groupOf = screen => Object.keys(NAV_GROUPS).find(g => NAV_GROUPS[g].some(t => t[0] === screen))
+// Sub-tabs of the active menu are shown in the top header, in place of page titles.
+function renderHeaderTabs(screen) {
+  const slot = document.getElementById('hdr-tabs')
+  if (!slot) return
+  const setTabs = document.querySelector('#screen-settings .settings-tabs, #hdr-tabs .settings-tabs:not(.group-tabs)')
+  if (setTabs && setTabs.parentElement !== slot) slot.appendChild(setTabs)   // settings tabs live in the header too
+  slot.querySelectorAll('.group-tabs, .hdr-label').forEach(el => el.remove())
+  if (setTabs) setTabs.classList.toggle('hidden', screen !== 'settings')
+  const g = groupOf(screen)
+  if (g) {
+    const bar = document.createElement('div')
+    bar.className = 'settings-tabs group-tabs'
+    bar.setAttribute('role', 'tablist')
+    bar.innerHTML = NAV_GROUPS[g].map(([s, icon, label]) =>
+      `<button class="${s === screen ? 'active' : ''}" onclick="showScreen('${s}')"><span class="material-symbols-outlined">${icon}</span>${label}</button>`).join('')
+    slot.appendChild(bar)
+  } else if (screen === 'journey') {
+    const lbl = document.createElement('span'); lbl.className = 'hdr-label'; lbl.textContent = 'מסע שיחה'
+    slot.appendChild(lbl)
+  }
+}
+// Collapse/expand the top part of every screen (titles + spacing). Remembered in this browser.
+const TOP_TOGGLE_SCREENS = ['tasks','review','my-hours','summary','gantt','hour-reports','settings']
+function applyTopCollapsed(on) {
+  document.body.classList.toggle('top-collapsed', on)
+  document.querySelectorAll('.pg-top-toggle button').forEach(b => {
+    b.innerHTML = on ? '<span class="material-symbols-outlined">expand_more</span>הצג סרגלים' : '<span class="material-symbols-outlined">expand_less</span>כווץ'
+    b.title = on ? 'הצג שוב את הכותרת, הסינונים והסרגלים' : 'הסתר את כל מה שמעל התצוגה המרכזית'
+  })
+}
+function toggleTopCollapsed() {
+  const on = !document.body.classList.contains('top-collapsed')
+  applyTopCollapsed(on)
+  try { localStorage.setItem('tasker_top_collapsed', on ? '1' : '0') } catch(e) {}
+}
+TOP_TOGGLE_SCREENS.forEach(s => {
+  const el = document.getElementById('screen-' + s); if (!el) return
+  const t = document.createElement('div'); t.className = 'pg-top-toggle'
+  t.innerHTML = '<button type="button"></button>'
+  t.firstChild.addEventListener('click', toggleTopCollapsed)
+  el.prepend(t)
+})
+try { applyTopCollapsed(localStorage.getItem('tasker_top_collapsed') === '1') } catch(e) { applyTopCollapsed(false) }
 function showScreen(name) {
+  if (NAV_GROUPS[name]) name = NAV_GROUPS[name][0][0]
+  if (name === 'projects') { _settingsTab = 'projects'; name = 'settings' }   // projects now live as a tab in settings
   document.querySelectorAll('.screen-content').forEach(el => el.classList.add('hidden'))
   document.getElementById('screen-' + name).classList.remove('hidden')
   document.querySelectorAll('.nav-link').forEach(el => {
-    const active = el.dataset.screen === name
-    el.classList.toggle('bg-blue-600',    active)
-    el.classList.toggle('text-white',     active)
-    el.classList.toggle('rounded-l-2xl',  active)
-    el.classList.toggle('ml-2',           active)
-    el.classList.toggle('text-blue-100/70', !active)
+    const active = el.dataset.screen === name || el.dataset.screen === groupOf(name)
+    el.classList.toggle('active', active)
   })
+  renderHeaderTabs(name)
   if (name === 'tasks'        && !TS.loaded)   loadTasksScreen()
   if (name === 'journey'      && !JN.loaded)   loadJourneyScreen()
-  if (name === 'stats'        && !STATS.loaded) loadStatsScreen()
-  if (name === 'projects')                     loadProjectsScreen()
   if (name === 'summary')                      loadSummaryScreen()
   if (name === 'my-hours')                     loadMyHoursScreen()
   if (name === 'hour-reports')                 loadHourReportsScreen()
-  if (name === 'holidays')                     loadHolidaysScreen()
   if (name === 'gantt'   && !GANTT.loaded)     loadGanttScreen()
   if (name === 'settings')                     loadSettingsScreen()
 }
@@ -3045,12 +3206,12 @@ const FILTER_DEFS = [
 ]
 
 const TASK_COL_DEFS = [
-  { id:'id',              label:'מזהה',         width:'90px'              },
-  { id:'subject',         label:'נושא',         width:'minmax(180px,1fr)' },
+  { id:'id',              label:'מזהה',         width:'72px'              },
+  { id:'subject',         label:'נושא',         width:'minmax(300px,1fr)' },
   { id:'project',         label:'פרויקט',       width:'130px'             },
   { id:'status',          label:'סטטוס',        width:'120px'             },
   { id:'priority',        label:'עדיפות',       width:'90px'              },
-  { id:'owner',           label:'בעלים',        width:'120px'             },
+  { id:'owner',           label:'בעלים',        width:'88px'             },
   { id:'subtasks_count',  label:'תת-משימות',    width:'90px'              },
   { id:'due_date',        label:'תאריך יעד',    width:'110px'             },
   { id:'created_at',      label:'תאריך יצירה',  width:'110px'             },
@@ -3315,7 +3476,7 @@ function renderTasksTable(rows) {
   // ── Header ──
   head.innerHTML = ''
   const hRow = document.createElement('div')
-  hRow.style.cssText = `display:grid;grid-template-columns:${gtc};background:rgba(245,243,243,0.85);border-bottom:2px solid #c1c7d2;min-height:42px`
+  hRow.style.cssText = `display:grid;grid-template-columns:${gtc};background:#fff;border-bottom:1px solid #e2e8f0;min-height:42px`
 
   const ah = document.createElement('div')
   ah.className = 'px-3 py-3 flex items-center gap-2 text-[10px] font-bold text-on-surface-variant uppercase tracking-wider'
@@ -3422,7 +3583,7 @@ function buildGroupHeader(label, count, level) {
   const d = document.createElement('div')
   d.className = `flex items-center gap-3 px-6 py-2 border-b border-outline-variant/10 cursor-pointer hover:bg-surface-container-low/60 select-none transition-colors ${level===1?'bg-surface-container-low/80':'bg-surface-container-low/40 pr-12'}`
   d.innerHTML = `
-    <span class="material-symbols-outlined text-[16px] text-on-surface-variant/60 transition-transform" style="transform:rotate(${isCollapsed?'-90deg':'0deg'})">${level===1?'expand_more':'expand_more'}</span>
+    <span class="material-symbols-outlined text-[18px] text-primary" title="${isCollapsed?'פתח קבוצה':'קפל קבוצה'}">${isCollapsed?'add_box':'indeterminate_check_box'}</span>
     <span class="material-symbols-outlined text-[14px] text-primary/60">${level===1?'folder':'subdirectory_arrow_left'}</span>
     <span class="text-[12px] font-bold text-on-surface-variant">${esc(label)}</span>
     <span class="px-1.5 py-0 rounded-full bg-primary/10 text-primary text-[10px] font-bold">${count}</span>`
@@ -3547,8 +3708,7 @@ function buildCellHTML(t, col, isOver, isToday) {
       const s = allStatuses[t.Status_ID]
       if (!s) return '<span class="text-on-surface-variant/50 text-xs">—</span>'
       const sbg = s.Color || '#94a3b8'
-      const sfg = contrastColor(sbg)
-      return `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold whitespace-nowrap" style="background:${sbg};color:${sfg}">${esc(s.Name)}</span>`
+      return `<span class="status-pill" style="--c:${sbg}">${esc(s.Name)}</span>`
     }
     case 'priority': {
       const p = allPriorities[t.Priority]
@@ -3766,7 +3926,7 @@ function buildTTabTask(task) {
           <span class="material-symbols-outlined text-[16px]">add_task</span>צור תת-משימה
         </button>
         <button onclick="saveTTask('${tid}')"
-          class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-blue-700">שמור שינויים</button>
+          class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">שמור שינויים</button>
       </div>
     </div>
 
@@ -3831,7 +3991,7 @@ function buildTTabTask(task) {
       </div>
       <!-- Floating add-update button -->
       <button onclick="openAddUpdate('${tid}')"
-        class="absolute bottom-5 left-5 w-10 h-10 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-700 transition-colors z-10"
+        class="absolute bottom-5 left-5 w-10 h-10 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-primary/90 transition-colors z-10"
         title="הוסף עדכון">
         <span class="material-symbols-outlined text-[20px]">add</span>
       </button>
@@ -4117,7 +4277,7 @@ function buildTTabSubs(task) {
   if (!subs) return '<div class="text-center py-8 text-on-surface-variant text-sm">טוען...</div>'
   if (!subs.length) return `<div class="text-center py-8 text-on-surface-variant"><span class="material-symbols-outlined text-4xl block mb-2">account_tree</span><p class="text-sm">אין תת-משימות</p></div>
   <div class="flex justify-start mt-2">
-    <button class="text-sm text-primary font-medium flex items-center gap-1 hover:text-blue-700" onclick="openCreateSubtaskModal('${esc(task.ID)}')">
+    <button class="text-sm text-primary font-medium flex items-center gap-1 hover:text-primary-container" onclick="openCreateSubtaskModal('${esc(task.ID)}')">
       <span class="material-symbols-outlined text-[16px]">add</span>תת-משימה חדשה
     </button>
   </div>`
@@ -4209,7 +4369,7 @@ function buildTTabSubs(task) {
     </div>${rows}
   </div>
   <div class="flex items-center justify-between mt-3">
-    <button class="text-sm text-primary font-medium flex items-center gap-1 hover:text-blue-700" onclick="openCreateSubtaskModal('${esc(task.ID)}')">
+    <button class="text-sm text-primary font-medium flex items-center gap-1 hover:text-primary-container" onclick="openCreateSubtaskModal('${esc(task.ID)}')">
       <span class="material-symbols-outlined text-[16px]">add</span>תת-משימה חדשה
     </button>
     <button class="text-sm font-medium flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-primary/40 text-primary hover:bg-primary/10 transition-colors"
@@ -4311,7 +4471,7 @@ function buildSubExpandPanel(sub, parentTaskId) {
         <button onclick="toggleSubExpand('${pidEsc}',${sid});event.stopPropagation()"
           class="px-5 py-2 border border-outline-variant text-on-surface text-sm rounded-lg hover:bg-surface-container-low">סגור</button>
         <button onclick="saveSubtask(${sid},'${pidEsc}');event.stopPropagation()"
-          class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-blue-700">שמור שינויים</button>
+          class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">שמור שינויים</button>
       </div>
     </div>
     <!-- Col MIDDLE: Fields -->
@@ -4345,7 +4505,7 @@ function buildSubExpandPanel(sub, parentTaskId) {
       </div>
       <div class="flex-1 overflow-y-auto custom-scrollbar px-5 py-3">${updatesHtml}</div>
       <button onclick="openAddSubUpdate(${sid},'${pidEsc}');event.stopPropagation()"
-        class="absolute bottom-5 left-5 w-10 h-10 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-blue-700 transition-colors z-10"
+        class="absolute bottom-5 left-5 w-10 h-10 bg-primary text-white rounded-full shadow-lg flex items-center justify-center hover:bg-primary/90 transition-colors z-10"
         title="הוסף עדכון">
         <span class="material-symbols-outlined text-[20px]">add</span>
       </button>
@@ -4645,7 +4805,7 @@ function buildTTabEmail(task) {
     ${fld('DATE',       `em-date-${tid}`,   dateVal, true)}
     <div class="mt-auto pt-2">
       <button onclick="saveTTabEmail('${tid}','${emId}')"
-        class="w-full px-4 py-2 bg-primary text-white text-xs font-bold rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-1.5">
+        class="w-full px-4 py-2 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary/90 transition-colors flex items-center justify-center gap-1.5">
         <span class="material-symbols-outlined text-[14px]">save</span>שמור פרטי מייל
       </button>
     </div>
@@ -4696,11 +4856,19 @@ async function saveTTabEmail(tid, emId) {
 // ════════════════════════════════════════════════════════════════════════════════
 // TASKS SCREEN — FILTER BAR
 // ════════════════════════════════════════════════════════════════════════════════
+// Filters are shown as 3 grouped buttons; each opens a short menu of its filters, which opens the filter panel.
+const FILTER_GROUPS = [
+  { id:'who',   label:'לקוח · פרויקט · בעלים', icon:'group',          keys:['customer','project','owner'] },
+  { id:'dates', label:'תאריכים',               icon:'calendar_month', keys:['due_date','created_at','last_updated'] },
+  { id:'state', label:'סטטוס · עדיפות',        icon:'flag',           keys:['status','priority'] },
+]
+const filterHasVal = def => { const f = TS.filters[def.key]; return def.isDate ? !!(f.relative||f.from||f.to) : f.vals.length>0 }
+
 function renderFilterBar() {
   const bar = document.getElementById('tasks-filter-bar')
   if (!bar) return
   // remove old filter buttons only (keep the groupBy section at the end)
-  [...bar.children].forEach(ch => { if (!ch.classList.contains('mr-auto')) ch.remove() })
+  [...bar.children].forEach(ch => { if (!ch.classList.contains('mr-auto') && !ch.classList.contains('fbar-keep')) ch.remove() })
 
   // populate groupBy selects
   const gbOpts = GROUP_BY_FIELDS.map(f=>`<option value="${f.val}">${esc(f.label)}</option>`).join('')
@@ -4708,27 +4876,49 @@ function renderFilterBar() {
   if (l1 && !l1.innerHTML) { l1.innerHTML = gbOpts; l1.value = TS.groupBy.level1 }
   if (l2 && !l2.innerHTML) { l2.innerHTML = gbOpts; l2.value = TS.groupBy.level2 }
 
-  FILTER_DEFS.forEach(def => {
-    const f      = TS.filters[def.key]
-    const hasVal = def.isDate ? !!(f.relative||f.from) : f.vals.length>0
+  FILTER_GROUPS.forEach(g => {
+    const defs   = g.keys.map(k => FILTER_DEFS.find(d => d.key===k)).filter(Boolean)
+    const active = defs.filter(filterHasVal).length
     const btn    = document.createElement('button')
-    let lbl = def.label
-    if (hasVal && !def.isDate) lbl += `: ${f.vals.length} ✕`
-    else if (hasVal)           lbl += ' ✕'
-    btn.className = `h-8 px-3 flex items-center gap-1 rounded-lg text-[13px] font-medium border transition-colors whitespace-nowrap
-      ${hasVal ? 'bg-primary/10 border-primary text-primary' : 'bg-white border-outline-variant/30 text-on-surface-variant hover:border-primary/40'}`
-    btn.innerHTML = `<span>${lbl}</span><span class="material-symbols-outlined text-[15px]">${hasVal?'close':'expand_more'}</span>`
-    btn.addEventListener('click', e => {
-      e.stopPropagation()
-      if (hasVal && e.target.closest('.material-symbols-outlined')?.textContent==='close') {
-        TS.filters[def.key] = def.isDate ? {relative:null,from:null,to:null} : {vals:[],mode:'include'}
-        renderFilterBar(); renderChips(); applyAndRender(); return
-      }
-      openFDP(def, btn)
-    })
-    // insert before the groupBy divider (last child)
+    btn.dataset.fgroup = g.id
+    btn.className = `h-8 px-3 flex items-center gap-1.5 rounded-lg text-[13px] font-medium border transition-colors whitespace-nowrap
+      ${active ? 'bg-primary/10 border-primary text-primary' : 'bg-white border-outline-variant/30 text-on-surface-variant hover:border-primary/40'}`
+    btn.innerHTML = `<span class="material-symbols-outlined text-[16px]">${g.icon}</span><span>${g.label}</span>`
+      + (active ? `<span class="min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-white text-[11px] font-bold flex items-center justify-center">${active}</span>` : '')
+      + `<span class="material-symbols-outlined text-[15px]">expand_more</span>`
+    btn.addEventListener('click', e => { e.stopPropagation(); openFilterGroupMenu(g, btn) })
     bar.insertBefore(btn, bar.lastElementChild)
   })
+}
+
+function closeFilterGroupMenu() { document.getElementById('fgm')?.classList.add('hidden') }
+function openFilterGroupMenu(g, anchorBtn) {
+  let m = document.getElementById('fgm')
+  if (!m) {
+    m = document.createElement('div'); m.id = 'fgm'
+    m.className = 'hidden fixed z-[500] bg-white rounded-xl shadow-xl border border-outline-variant/20 py-1.5'
+    m.style.minWidth = '200px'
+    document.body.appendChild(m)
+  }
+  if (!m.classList.contains('hidden') && m.dataset.g === g.id) { closeFilterGroupMenu(); return }
+  closeFDP()
+  m.dataset.g = g.id
+  const defs = g.keys.map(k => FILTER_DEFS.find(d => d.key===k)).filter(Boolean)
+  m.innerHTML = defs.map(d => {
+    const f = TS.filters[d.key], on = filterHasVal(d)
+    const val = !on ? '' : d.isDate ? (REL_LABELS[f.relative] || 'טווח') : (f.mode==='exclude' ? 'ללא ' : '') + f.vals.length
+    return `<button data-k="${d.key}" class="w-full flex items-center justify-between gap-4 px-4 py-2 text-sm text-right hover:bg-surface-container-low ${on?'text-primary font-bold':'text-on-surface'}">
+      <span>${d.label}</span><span class="flex items-center gap-1 text-xs">${val}<span class="material-symbols-outlined text-[16px] opacity-60">chevron_left</span></span></button>`
+  }).join('')
+  m.querySelectorAll('button').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation()
+    closeFilterGroupMenu()
+    openFDP(FILTER_DEFS.find(d => d.key===b.dataset.k), anchorBtn)
+  }))
+  const rect = anchorBtn.getBoundingClientRect()
+  m.style.top   = (rect.bottom+6)+'px'
+  m.style.right = Math.max(8, window.innerWidth-rect.right)+'px'
+  m.classList.remove('hidden')
 }
 
 let _fdpKey = null
@@ -4742,6 +4932,7 @@ function openFDP(def, anchorBtn) {
 
   if (_fdpKey===def.key && !panel.classList.contains('hidden')) { closeFDP(); return }
   _fdpKey = def.key
+  document.getElementById('fdp-title').textContent = def.label
 
   const rect = anchorBtn.getBoundingClientRect()
   panel.style.top   = (rect.bottom+6)+'px'
@@ -5444,11 +5635,11 @@ function parseDDMMYYYY(s) {
 }
 
 function tStatusColor(cls) {
-  return {draft:'bg-slate-100 text-slate-600',open:'bg-blue-100 text-blue-700',closed:'bg-green-100 text-green-700'}[cls]||'bg-surface-container text-on-surface-variant'
+  return 'pill-dot ' + ({draft:'bg-slate-100 text-slate-600',open:'bg-slate-50 text-blue-700',closed:'bg-emerald-50 text-emerald-700'}[cls]||'bg-surface-container text-on-surface-variant')
 }
 function tInitials(name) { return (name||'').split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?' }
 function avatarBg(seed) {
-  const c=['#005c9b','#7c3aed','#0891b2','#16a34a','#dc2626','#ea580c','#9333ea']
+  const c=['#2563eb','#0d9488','#4f46e5','#059669','#e11d48','#ea580c','#7c3aed']
   let h=0; for(const x of seed||'') h=(h*31+x.charCodeAt(0))&0xffff
   return c[h%c.length]
 }
@@ -5477,6 +5668,7 @@ function relTime(dt) {
 // ── Global click: close panels ────────────────────────────────────────────────
 document.addEventListener('click', e => {
   if (!e.target.closest('#fdp') && !e.target.closest('#tasks-filter-bar')) closeFDP()
+  if (!e.target.closest('#fgm') && !e.target.closest('[data-fgroup]')) closeFilterGroupMenu()
   if (!e.target.closest('#col-manager-panel') && !e.target.closest('#col-mgr-btn')) document.getElementById('col-manager-panel').classList.add('hidden')
   if (!e.target.closest('#saved-views-container')) closeSavedViewsMenu()
   if (!e.target.closest('#inv-picker') && !e.target.closest('[onclick*="openInvPicker"]')) closeInvPicker()
@@ -5685,7 +5877,7 @@ function jnRenderThreadList() {
     return `<div onclick="jnSelectThread('${th.threadId}')"
       class="px-4 py-3 border-b border-outline-variant/10 cursor-pointer transition-colors hover:bg-surface-container-low
              ${isSelected ? 'bg-blue-50 border-r-[3px] border-r-primary' : ''}"
-      style="${isSelected ? 'border-right:3px solid #005c9b' : ''}">
+      style="${isSelected ? 'border-right:3px solid #004dbd' : ''}">
       <div class="flex items-start justify-between gap-2 mb-1">
         <p class="text-sm font-medium text-on-surface leading-tight line-clamp-2 flex-1">${jnEsc(th.subject)}</p>
         <span class="text-[10px] text-on-surface-variant whitespace-nowrap shrink-0 mt-0.5">${dateLabel}</span>
@@ -5927,7 +6119,7 @@ function jnRenderEvent(ev, idx) {
       <div class="text-sm text-on-surface leading-snug">${summary}</div>
       ${hasBody ? `
         <button data-jn-toggle="${id}"
-          class="mt-2 flex items-center gap-1 text-[11px] text-primary hover:text-blue-700 font-medium transition-colors">
+          class="mt-2 flex items-center gap-1 text-[11px] text-primary hover:text-primary-container font-medium transition-colors">
           <span class="material-symbols-outlined jn-chevron text-[14px]">expand_more</span>פרטים נוספים
         </button>
         <div id="jn-body-${id}" style="display:none">${bodyHtml}</div>
@@ -6190,7 +6382,7 @@ function statsRenderCharts() {
   STATS.charts['chart-tokens'] = new Chart(document.getElementById('chart-tokens'), {
     type: 'bar',
     data: { labels, datasets: [
-      { label: 'עובדו', data: procTokens, backgroundColor: '#005c9baa', borderRadius: 3 },
+      { label: 'עובדו', data: procTokens, backgroundColor: '#004dbdaa', borderRadius: 3 },
       { label: 'הוזנחו', data: ignTokens, backgroundColor: '#ef4444aa', borderRadius: 3 },
     ]},
     options: { ...chartDefaults,
@@ -7167,7 +7359,7 @@ function buildTTabHours(task) {
       <td class="px-3 py-2 text-center">
         <div class="flex items-center justify-center gap-1">
           <button onclick="whtOpenEditModal(${r.id});event.stopPropagation()"
-            class="text-primary hover:text-blue-700 p-0.5 rounded hover:bg-blue-50">
+            class="text-primary hover:text-primary-container p-0.5 rounded hover:bg-blue-50">
             <span class="material-symbols-outlined text-[14px]">edit</span>
           </button>
           <button onclick="whtDeleteEntry(${r.id},'${subIdEsc}','${taskEsc}');event.stopPropagation()"
@@ -7190,7 +7382,7 @@ function buildTTabHours(task) {
               class="w-full border border-outline-variant/30 rounded text-xs px-1 py-1 text-center focus:ring-1 focus:ring-primary outline-none"
               onclick="event.stopPropagation()"/>
             <button onclick="whtSaveTaskEstimated('${taskEsc}',document.getElementById('wht-task-est-${taskEsc}').value);event.stopPropagation()"
-              class="w-full py-1 bg-primary text-white text-[9px] font-bold rounded hover:bg-blue-700">שמור</button>
+              class="w-full py-1 bg-primary text-white text-[9px] font-bold rounded hover:bg-primary/90">שמור</button>
           </div>
         </div>
         <div class="bg-white rounded-xl border border-outline-variant/20 p-2 flex flex-col items-center justify-center text-center">
@@ -7208,7 +7400,7 @@ function buildTTabHours(task) {
       <div class="flex justify-between items-center">
         <div class="text-sm font-bold text-on-surface">דיווחי שעות (${allEntries.length})</div>
         <button onclick="whtOpenLogModal(null,'${taskEsc}');event.stopPropagation()"
-          class="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-blue-700">
+          class="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary/90">
           <span class="material-symbols-outlined text-[14px]">add</span>דווח שעות
         </button>
       </div>
@@ -7260,7 +7452,7 @@ function buildSubTabHours(sub, parentTaskId) {
       <td class="px-3 py-2 text-center">
         <div class="flex items-center justify-center gap-1">
           <button onclick="whtOpenEditModal(${r.id});event.stopPropagation()"
-            class="text-primary hover:text-blue-700 p-0.5 rounded hover:bg-blue-50">
+            class="text-primary hover:text-primary-container p-0.5 rounded hover:bg-blue-50">
             <span class="material-symbols-outlined text-[14px]">edit</span>
           </button>
           <button onclick="whtDeleteEntry(${r.id},'${esc(subId)}','${pidEsc}');event.stopPropagation()"
@@ -7283,7 +7475,7 @@ function buildSubTabHours(sub, parentTaskId) {
               class="w-full border border-outline-variant/30 rounded text-xs px-1 py-1 text-center focus:ring-1 focus:ring-primary outline-none"
               onclick="event.stopPropagation()"/>
             <button onclick="whtSaveEstimated('${esc(subId)}','${pidEsc}',document.getElementById('wht-est-${sid}').value);event.stopPropagation()"
-              class="w-full py-1 bg-primary text-white text-[9px] font-bold rounded hover:bg-blue-700">שמור</button>
+              class="w-full py-1 bg-primary text-white text-[9px] font-bold rounded hover:bg-primary/90">שמור</button>
           </div>
         </div>
         <div class="bg-white rounded-xl border border-outline-variant/20 p-2 flex flex-col items-center justify-center text-center">
@@ -7301,7 +7493,7 @@ function buildSubTabHours(sub, parentTaskId) {
       <div class="flex justify-between items-center">
         <div class="text-sm font-bold text-on-surface">דיווחי שעות (${reports.length})</div>
         <button onclick="whtOpenLogModal('${esc(subId)}','${pidEsc}');event.stopPropagation()"
-          class="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-blue-700">
+          class="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary/90">
           <span class="material-symbols-outlined text-[14px]">add</span>דווח שעות
         </button>
       </div>
@@ -7706,7 +7898,7 @@ function renderMhTable(reports) {
       <td class="px-4 py-2.5 text-center">
         <div class="flex items-center justify-center gap-1">
           <button onclick="whtOpenEditModal(${r.id})"
-            class="text-primary hover:text-blue-700"><span class="material-symbols-outlined text-[14px]">edit</span></button>
+            class="text-primary hover:text-primary-container"><span class="material-symbols-outlined text-[14px]">edit</span></button>
           <button onclick="whtDeleteEntry(${r.id},${r.subtask_id?`'${esc(r.subtask_id)}'`:'null'},null).then(()=>{WHT.reportsLoaded=false;loadMyHoursScreen()})"
             class="text-red-400 hover:text-red-600"><span class="material-symbols-outlined text-[14px]">delete</span></button>
         </div>
@@ -7967,7 +8159,7 @@ async function hrLoadReports() {
   const totalBal = cumBal.at(-1)||0
 
   // Column widths (px)
-  const PROJ_W = 220, TOT_W = 76, EST_W = 76, DAY_W = 74
+  const PROJ_W = 300, TOT_W = 76, EST_W = 76, DAY_W = 74
 
   // ── Header row ────────────────────────────────────────────────────────────
   const dayThs = days.map(d => {
@@ -7983,11 +8175,11 @@ async function hrLoadReports() {
   }).join('')
 
   // Distinct shade for the frozen Project/Total/Estimate columns, to set them apart from the date columns
-  const STICKY_BG = '#e2e8f0'
+  const STICKY_BG = '#f8fafc'
   const thead = `<thead style="position:sticky;top:0;z-index:4;"><tr style="background:${STICKY_BG};">
-    <th style="position:sticky;left:0;z-index:5;min-width:${PROJ_W}px;width:${PROJ_W}px;background:${STICKY_BG};" class="px-3 py-2.5 text-right text-[10px] font-bold text-on-surface-variant uppercase tracking-wider border-b border-outline-variant/20">פרויקט</th>
-    <th style="position:sticky;left:${PROJ_W}px;z-index:5;min-width:${TOT_W}px;width:${TOT_W}px;background:${STICKY_BG};" class="px-1 py-2.5 text-center text-[10px] font-bold text-on-surface-variant uppercase tracking-wider border-b border-outline-variant/20">סה"כ</th>
-    <th style="position:sticky;left:${PROJ_W+TOT_W}px;z-index:5;min-width:${EST_W}px;width:${EST_W}px;background:${STICKY_BG};" class="px-1 py-2.5 text-center text-[10px] font-bold text-on-surface-variant uppercase tracking-wider border-b border-l-2 border-outline-variant/30">אומדן</th>
+    <th style="position:sticky;right:0;z-index:5;min-width:${PROJ_W}px;width:${PROJ_W}px;background:${STICKY_BG};" class="px-3 py-2.5 text-right text-[10px] font-bold text-on-surface-variant uppercase tracking-wider border-b border-outline-variant/20">פרויקט</th>
+    <th style="position:sticky;right:${PROJ_W}px;z-index:5;min-width:${TOT_W}px;width:${TOT_W}px;background:${STICKY_BG};" class="px-1 py-2.5 text-center text-[10px] font-bold text-on-surface-variant uppercase tracking-wider border-b border-outline-variant/20">סה"כ</th>
+    <th style="position:sticky;right:${PROJ_W+TOT_W}px;z-index:5;min-width:${EST_W}px;width:${EST_W}px;background:${STICKY_BG};" class="px-1 py-2.5 text-center text-[10px] font-bold text-on-surface-variant uppercase tracking-wider border-b border-l-2 border-outline-variant/30">אומדן</th>
     ${dayThs}
   </tr></thead>`
 
@@ -8012,11 +8204,11 @@ async function hrLoadReports() {
     const cursor   = isSingleDay ? 'cursor:pointer;' : ''
 
     return `<tr class="hover:bg-surface-container-low/20 transition-colors" ${rowClick} style="${cursor}">
-      <td dir="rtl" style="position:sticky;left:0;z-index:2;background:${STICKY_BG};min-width:${PROJ_W}px;width:${PROJ_W}px;" class="px-3 py-2.5 text-sm text-right border-b border-outline-variant/10 whitespace-nowrap overflow-hidden" title="${esc(label)}">
+      <td style="position:sticky;right:0;z-index:2;background:${STICKY_BG};min-width:${PROJ_W}px;width:${PROJ_W}px;" class="px-3 py-2.5 text-sm text-right border-b border-outline-variant/10 whitespace-nowrap overflow-hidden" title="${esc(label)}">
         ${isSingleDay?`<span class="material-symbols-outlined text-[14px] text-on-surface-variant/50 align-middle ml-1" id="${arrowId}">chevron_left</span>`:''}${esc(label)}
       </td>
-      <td style="position:sticky;left:${PROJ_W}px;z-index:2;background:${STICKY_BG};min-width:${TOT_W}px;width:${TOT_W}px;" class="px-1 py-2.5 text-center text-xs font-bold border-b border-outline-variant/10 ${totalH>0?'text-primary':'text-on-surface-variant/30'}">${hrFmtHH(totalH)}</td>
-      <td style="position:sticky;left:${PROJ_W+TOT_W}px;z-index:2;background:${STICKY_BG};min-width:${EST_W}px;width:${EST_W}px;" class="px-1 py-2.5 text-center text-xs font-bold border-b border-l-2 border-outline-variant/30 ${estH>0?'text-on-surface':'text-on-surface-variant/30'}">${hrFmtHH(estH)}</td>
+      <td style="position:sticky;right:${PROJ_W}px;z-index:2;background:${STICKY_BG};min-width:${TOT_W}px;width:${TOT_W}px;" class="px-1 py-2.5 text-center text-xs font-bold border-b border-outline-variant/10 ${totalH>0?'text-primary':'text-on-surface-variant/30'}">${hrFmtHH(totalH)}</td>
+      <td style="position:sticky;right:${PROJ_W+TOT_W}px;z-index:2;background:${STICKY_BG};min-width:${EST_W}px;width:${EST_W}px;" class="px-1 py-2.5 text-center text-xs font-bold border-b border-l-2 border-outline-variant/30 ${estH>0?'text-on-surface':'text-on-surface-variant/30'}">${hrFmtHH(estH)}</td>
       ${dayCells}
     </tr>
     <tr id="${expandId}" class="hidden">
@@ -8061,16 +8253,16 @@ async function hrLoadReports() {
       }
     }
     return `<tr style="background:${SUMM_BG};">
-      <td style="position:sticky;left:0;z-index:2;background:${STICKY_BG};min-width:${PROJ_W}px;width:${PROJ_W}px;" class="px-3 py-2 text-sm font-bold text-on-surface border-b border-outline-variant/20 ${borderTop}">${row.label}</td>
-      <td style="position:sticky;left:${PROJ_W}px;z-index:2;background:${STICKY_BG};min-width:${TOT_W}px;width:${TOT_W}px;" class="px-1 py-2 text-center text-xs border-b border-outline-variant/10 ${borderTop}">${totHtml}</td>
-      <td style="position:sticky;left:${PROJ_W+TOT_W}px;z-index:2;background:${STICKY_BG};min-width:${EST_W}px;width:${EST_W}px;" class="px-1 py-2 text-center text-xs border-b border-l-2 border-outline-variant/30 ${borderTop}"></td>
+      <td style="position:sticky;right:0;z-index:2;background:${STICKY_BG};min-width:${PROJ_W}px;width:${PROJ_W}px;" class="px-3 py-2 text-sm font-bold text-on-surface border-b border-outline-variant/20 ${borderTop}">${row.label}</td>
+      <td style="position:sticky;right:${PROJ_W}px;z-index:2;background:${STICKY_BG};min-width:${TOT_W}px;width:${TOT_W}px;" class="px-1 py-2 text-center text-xs border-b border-outline-variant/10 ${borderTop}">${totHtml}</td>
+      <td style="position:sticky;right:${PROJ_W+TOT_W}px;z-index:2;background:${STICKY_BG};min-width:${EST_W}px;width:${EST_W}px;" class="px-1 py-2 text-center text-xs border-b border-l-2 border-outline-variant/30 ${borderTop}"></td>
       ${dayCells}
     </tr>`
   }).join('')
 
   const minW = PROJ_W + TOT_W + EST_W + days.length * DAY_W
   document.getElementById('hr-table-wrap').innerHTML =
-    `<table style="border-collapse:collapse;direction:ltr;table-layout:fixed;min-width:${minW}px;width:100%;">
+    `<table style="border-collapse:collapse;direction:rtl;table-layout:fixed;min-width:${minW}px;width:100%;">
       ${thead}
       <tbody>${projRows || `<tr><td colspan="${days.length+3}" class="text-center py-10 text-on-surface-variant text-sm">אין נתונים לטווח הנבחר</td></tr>`}</tbody>
       <tfoot>${tfoot}</tfoot>
@@ -8118,7 +8310,7 @@ function hrRenderTaskMatrix(projectCode, from, to, days, today) {
   const totalEstimatedAll = rows.reduce((a,row) => a + row.estH, 0)
 
   const TASK_W = 260, EST_W = 84, TOT_W = 76, DAY_W = 74
-  const STICKY_BG = '#e2e8f0'
+  const STICKY_BG = '#f8fafc'
 
   const dayThs = days.map(d => {
     const isToday = d === today
@@ -8133,9 +8325,9 @@ function hrRenderTaskMatrix(projectCode, from, to, days, today) {
   }).join('')
 
   const thead = `<thead style="position:sticky;top:0;z-index:4;"><tr style="background:${STICKY_BG};">
-    <th style="position:sticky;left:0;z-index:5;min-width:${TASK_W}px;width:${TASK_W}px;background:${STICKY_BG};" class="px-3 py-2.5 text-right text-[10px] font-bold text-on-surface-variant uppercase tracking-wider border-b border-outline-variant/20">משימה</th>
-    <th style="position:sticky;left:${TASK_W}px;z-index:5;min-width:${EST_W}px;width:${EST_W}px;background:${STICKY_BG};" class="px-1 py-2.5 text-center text-[10px] font-bold text-on-surface-variant uppercase tracking-wider border-b border-outline-variant/20">אומדן</th>
-    <th style="position:sticky;left:${TASK_W+EST_W}px;z-index:5;min-width:${TOT_W}px;width:${TOT_W}px;background:${STICKY_BG};" class="px-1 py-2.5 text-center text-[10px] font-bold text-on-surface-variant uppercase tracking-wider border-b border-l-2 border-outline-variant/30">סה"כ</th>
+    <th style="position:sticky;right:0;z-index:5;min-width:${TASK_W}px;width:${TASK_W}px;background:${STICKY_BG};" class="px-3 py-2.5 text-right text-[10px] font-bold text-on-surface-variant uppercase tracking-wider border-b border-outline-variant/20">משימה</th>
+    <th style="position:sticky;right:${TASK_W}px;z-index:5;min-width:${EST_W}px;width:${EST_W}px;background:${STICKY_BG};" class="px-1 py-2.5 text-center text-[10px] font-bold text-on-surface-variant uppercase tracking-wider border-b border-outline-variant/20">אומדן</th>
+    <th style="position:sticky;right:${TASK_W+EST_W}px;z-index:5;min-width:${TOT_W}px;width:${TOT_W}px;background:${STICKY_BG};" class="px-1 py-2.5 text-center text-[10px] font-bold text-on-surface-variant uppercase tracking-wider border-b border-l-2 border-outline-variant/30">סה"כ</th>
     ${dayThs}
   </tr></thead>`
 
@@ -8147,9 +8339,9 @@ function hrRenderTaskMatrix(projectCode, from, to, days, today) {
       return `<td style="min-width:${DAY_W}px;width:${DAY_W}px;${isToday?'background:rgba(239,246,255,0.6);':''}" class="px-1 py-2.5 text-center text-xs border-b border-outline-variant/10 ${h>0?'font-medium text-on-surface':'text-on-surface-variant/40'}">${hrFmtHH(h)}</td>`
     }).join('')
     return `<tr class="hover:bg-surface-container-low/20 transition-colors">
-      <td dir="rtl" style="position:sticky;left:0;z-index:2;background:${STICKY_BG};min-width:${TASK_W}px;width:${TASK_W}px;" class="px-3 py-2.5 text-sm text-right border-b border-outline-variant/10 whitespace-nowrap overflow-hidden" title="${esc(row.label)}">${esc(row.label)}</td>
-      <td style="position:sticky;left:${TASK_W}px;z-index:2;background:${STICKY_BG};min-width:${EST_W}px;width:${EST_W}px;" class="px-1 py-2.5 text-center text-xs border-b border-outline-variant/10 ${row.estH>0?'text-on-surface':'text-on-surface-variant/30'}">${hrFmtHH(row.estH)}</td>
-      <td style="position:sticky;left:${TASK_W+EST_W}px;z-index:2;background:${STICKY_BG};min-width:${TOT_W}px;width:${TOT_W}px;" class="px-1 py-2.5 text-center text-xs font-bold border-b border-l-2 border-outline-variant/30 ${row.totalH>0?'text-primary':'text-on-surface-variant/30'}">${hrFmtHH(row.totalH)}</td>
+      <td style="position:sticky;right:0;z-index:2;background:${STICKY_BG};min-width:${TASK_W}px;width:${TASK_W}px;" class="px-3 py-2.5 text-sm text-right border-b border-outline-variant/10 whitespace-nowrap overflow-hidden" title="${esc(row.label)}">${esc(row.label)}</td>
+      <td style="position:sticky;right:${TASK_W}px;z-index:2;background:${STICKY_BG};min-width:${EST_W}px;width:${EST_W}px;" class="px-1 py-2.5 text-center text-xs border-b border-outline-variant/10 ${row.estH>0?'text-on-surface':'text-on-surface-variant/30'}">${hrFmtHH(row.estH)}</td>
+      <td style="position:sticky;right:${TASK_W+EST_W}px;z-index:2;background:${STICKY_BG};min-width:${TOT_W}px;width:${TOT_W}px;" class="px-1 py-2.5 text-center text-xs font-bold border-b border-l-2 border-outline-variant/30 ${row.totalH>0?'text-primary':'text-on-surface-variant/30'}">${hrFmtHH(row.totalH)}</td>
       ${dayCells}
     </tr>`
   }).join('')
@@ -8168,7 +8360,7 @@ function hrRenderTaskMatrix(projectCode, from, to, days, today) {
         <span class="font-bold text-on-surface">${hrFmtHH(totalEstimatedAll, true)}</span>
       </div>
     </div>
-    <table style="border-collapse:collapse;direction:ltr;table-layout:fixed;min-width:${minW}px;width:100%;">
+    <table style="border-collapse:collapse;direction:rtl;table-layout:fixed;min-width:${minW}px;width:100%;">
       ${thead}
       <tbody>${bodyRows || `<tr><td colspan="${days.length+3}" class="text-center py-10 text-on-surface-variant text-sm">אין משימות עם שעות מדווחות בטווח שנבחר</td></tr>`}</tbody>
     </table>`
@@ -8227,6 +8419,18 @@ function hrToggleExpand(idx, code) {
 }
 
 // ── Holidays Screen ────────────────────────────────────────────────────────────
+function openHolidaysPopup() {
+  document.getElementById('holidays-popup').classList.remove('hidden')
+  loadHolidaysScreen()
+}
+function closeHolidaysPopup() {
+  document.getElementById('holidays-popup').classList.add('hidden')
+}
+document.addEventListener('keydown', e => {
+  // Esc closes the list only when the add/edit holiday dialog is not on top of it
+  if (e.key === 'Escape' && document.getElementById('wht-holiday-modal').classList.contains('hidden')) closeHolidaysPopup()
+})
+
 async function loadHolidaysScreen() {
   await whtLoadReference()
   renderHolidaysTable()
@@ -8245,7 +8449,7 @@ function renderHolidaysTable() {
       <td class="px-5 py-3 text-sm font-medium">${esc(h.name)}</td>
       <td class="px-5 py-3 text-sm text-center">${h.quota_hours} שע'</td>
       <td class="px-5 py-3 text-center">
-        <button onclick="whtOpenHolidayModal(${h.id})" class="text-primary text-xs hover:text-blue-700 font-medium px-2 py-1 rounded hover:bg-primary/10">ערוך</button>
+        <button onclick="whtOpenHolidayModal(${h.id})" class="text-primary text-xs hover:text-primary-container font-medium px-2 py-1 rounded hover:bg-primary/10">ערוך</button>
         <button onclick="whtDeleteHoliday(${h.id})" class="text-red-400 text-xs hover:text-red-600 font-medium px-2 py-1 rounded hover:bg-red-50 mr-1">מחק</button>
       </td>
     </tr>`).join('')
@@ -8372,7 +8576,7 @@ function tcpDrawClock() {
   const svg = document.getElementById('tcp-clock-svg')
   if (!svg) return
   const cx = 128, cy = 128, outerR = 100, innerR = 64
-  const PRIMARY = '#005c9b'
+  const PRIMARY = '#004dbd'
   let html = ''
 
   if (TCP.mode === 'hour') {
@@ -8458,7 +8662,24 @@ const IGN = { rows: [], loaded: false }
 const IGN_FIELD_LABELS = { sender: 'שולח', subject: 'נושא', recipients: 'נמענים' }
 const IGN_MATCH_LABELS = { exact: 'שווה בדיוק ל', contains: 'מכיל', starts_with: 'מתחיל ב', ends_with: 'מסתיים ב' }
 
+let _settingsTab = 'ignore'
+function switchSettingsTab(tab) {
+  _settingsTab = tab
+  document.getElementById('set-panel-ignore').classList.toggle('hidden', tab !== 'ignore')
+  document.getElementById('screen-stats').classList.toggle('hidden', tab !== 'stats')
+  document.getElementById('set-tab-ignore').classList.toggle('active', tab === 'ignore')
+  document.getElementById('set-tab-stats').classList.toggle('active', tab === 'stats')
+  document.getElementById('set-tab-projects').classList.toggle('active', tab === 'projects')
+  document.querySelector('#screen-settings .settings-card').classList.toggle('hidden', tab === 'projects')
+  document.getElementById('screen-projects').classList.toggle('hidden', tab !== 'projects')
+  document.getElementById('settings-wrap').classList.toggle('max-w-5xl', tab !== 'projects')
+  document.getElementById('settings-wrap').classList.toggle('max-w-7xl', tab === 'projects')
+  if (tab === 'projects') loadProjectsScreen()
+  if (tab === 'stats' && !STATS.loaded) loadStatsScreen()   // charts need a visible container
+}
+
 async function loadSettingsScreen() {
+  switchSettingsTab(_settingsTab)
   await loadIgnoredEmailRules()
 }
 
@@ -9422,13 +9643,13 @@ function renderGanttHistoryRows(row) {
     <input type="date" id="gantt-hist-new-start" dir="ltr" style="${inputStyle}"/>
     <span style="font-size:10px;color:#94a3b8;flex-shrink:0">—</span>
     <input type="date" id="gantt-hist-new-end" dir="ltr" style="${inputStyle}"/>
-    <button onclick="ganttSaveNewHistoryRow(this)" style="height:26px;padding:0 8px;background:#005c9b;color:#fff;border:none;border-radius:4px;font-size:11px;font-weight:600;cursor:pointer;flex-shrink:0">הוסף</button>
+    <button onclick="ganttSaveNewHistoryRow(this)" style="height:26px;padding:0 8px;background:#004dbd;color:#fff;border:none;border-radius:4px;font-size:11px;font-weight:600;cursor:pointer;flex-shrink:0">הוסף</button>
     <button onclick="ganttCancelNewHistoryRow()" title="ביטול" style="${iconBtn};color:#717781">
       <span class="material-symbols-outlined" style="font-size:15px">close</span>
     </button>
   </div>`
 
-  const addBtnHtml = `<button id="gantt-hist-add-btn" onclick="ganttShowAddHistoryRow()" style="display:flex;align-items:center;gap:4px;height:26px;padding:0 10px;background:transparent;color:#005c9b;border:1px dashed #7dd3fc;border-radius:4px;font-size:11px;cursor:pointer;margin-top:2px">
+  const addBtnHtml = `<button id="gantt-hist-add-btn" onclick="ganttShowAddHistoryRow()" style="display:flex;align-items:center;gap:4px;height:26px;padding:0 10px;background:transparent;color:#004dbd;border:1px dashed #7dd3fc;border-radius:4px;font-size:11px;cursor:pointer;margin-top:2px">
     <span class="material-symbols-outlined" style="font-size:14px">add</span>הוסף רשומה
   </button>`
 
@@ -9490,7 +9711,7 @@ function ganttShowAddHistoryRow() {
     <input type="date" id="gantt-hist-new-start" dir="ltr" style="${inputStyle}"/>
     <span style="font-size:10px;color:#94a3b8;flex-shrink:0">—</span>
     <input type="date" id="gantt-hist-new-end" dir="ltr" style="${inputStyle}"/>
-    <button onclick="ganttSaveNewHistoryRow(this)" style="height:26px;padding:0 8px;background:#005c9b;color:#fff;border:none;border-radius:4px;font-size:11px;font-weight:600;cursor:pointer;flex-shrink:0">הוסף</button>
+    <button onclick="ganttSaveNewHistoryRow(this)" style="height:26px;padding:0 8px;background:#004dbd;color:#fff;border:none;border-radius:4px;font-size:11px;font-weight:600;cursor:pointer;flex-shrink:0">הוסף</button>
     <button onclick="ganttCancelNewHistoryRow()" title="ביטול" style="${iconBtn};color:#717781">
       <span class="material-symbols-outlined" style="font-size:15px">close</span>
     </button>`
@@ -9732,7 +9953,7 @@ function ganttTaskDragOver(e, el) {
   e.dataTransfer.dropEffect = 'move'
   document.querySelectorAll('[data-gantt-drop]').forEach(r => ganttClearDropStyle(r))
   el.dataset.ganttDrop = '1'
-  el.style.outline = '2px dashed #005c9b'
+  el.style.outline = '2px dashed #004dbd'
   el.style.outlineOffset = '-2px'
   el.style.background = '#dbeafe'
 }
@@ -9870,7 +10091,7 @@ function tcpAttachClockEvents() {
   <div id="gantt-modal">
     <!-- Header -->
     <div style="padding:16px 20px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:10px">
-      <span class="material-symbols-outlined" style="color:#005c9b;font-size:20px;flex-shrink:0">edit_note</span>
+      <span class="material-symbols-outlined" style="color:#004dbd;font-size:20px;flex-shrink:0">edit_note</span>
       <div id="gantt-modal-title" style="flex:1;font-size:15px;font-weight:700;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
       <button onclick="ganttCloseModal()"
         style="width:28px;height:28px;border:none;background:transparent;cursor:pointer;color:#717781;display:flex;align-items:center;justify-content:center;border-radius:6px;flex-shrink:0">
@@ -9913,7 +10134,7 @@ function tcpAttachClockEvents() {
       </div>
       <!-- Rigid end-date toggle -->
       <div id="gantt-modal-rigid-row" style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px">
-        <input type="checkbox" id="gantt-modal-rigid" style="width:16px;height:16px;margin-top:1px;flex-shrink:0;cursor:pointer;accent-color:#005c9b"/>
+        <input type="checkbox" id="gantt-modal-rigid" style="width:16px;height:16px;margin-top:1px;flex-shrink:0;cursor:pointer;accent-color:#004dbd"/>
         <div>
           <label for="gantt-modal-rigid" style="font-size:12px;font-weight:700;color:#1b1c1c;cursor:pointer;display:block;margin-bottom:2px">תאריך סיום קשיח</label>
           <div style="font-size:11px;color:#717781;line-height:1.4">מסומן — תת-משימות לא יכולות לחרוג. מציג מיילסטון בסוף הבר.<br>לא מסומן — תאריך סיום מתעדכן אוטומטית לפי תת-המשימה האחרונה.</div>
@@ -9935,7 +10156,7 @@ function tcpAttachClockEvents() {
     <!-- Footer -->
     <div style="padding:14px 20px;border-top:1px solid #e2e8f0;display:flex;align-items:center;gap:8px">
       <button onclick="ganttModalSave()"
-        style="height:34px;padding:0 18px;background:#005c9b;color:#fff;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer">שמור שינויים</button>
+        style="height:34px;padding:0 18px;background:#004dbd;color:#fff;border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer">שמור שינויים</button>
       <button onclick="ganttCloseModal()"
         style="height:34px;padding:0 12px;background:#f1f5f9;color:#414750;border:1px solid #e2e8f0;border-radius:6px;font-size:13px;cursor:pointer">ביטול</button>
       <span id="gantt-modal-error" style="font-size:11px;color:#dc2626;flex:1"></span>
