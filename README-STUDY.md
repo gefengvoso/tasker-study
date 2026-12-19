@@ -20,6 +20,9 @@ supabase/
   02_seed_lookups.sql        Status, Priority, placeholder Prompt, 1 sample ignore-rule
   03_seed_dummy_data.sql     2 customers, 4 projects, 16 tasks, 18 subtasks, 23 updates, 12 e-mails, Gantt history
   04_reset_dummy_data.sql    optional: wipe data (keeps lookups) so 03 can be re-run
+  05_procedures.sql          Stored Procedures (writes, CALL) + query functions (reads) used by the API server
+  06_app_users.sql           app_users table (bcrypt hashes) + login lookup for our own JWT login
+  07_bi_views.sql            v_bi_* reporting views for Power BI
 index.html                   the web app (sanitized copy: placeholders instead of the real Supabase URL/key)
 manifest.json, Docs/           app manifest and logo/icon images used by index.html
 ```
@@ -42,6 +45,9 @@ Follow *Setup* below: run the three SQL files, add your own login user, paste yo
 2. **SQL Editor** -> run the files **in order**: `01` -> `02` -> `03`. Each is one paste + Run.
    `01` and `02` are safe to run twice. `03` refuses to run if Tasks/Projects already contain rows
    (use `04` first).
+   Then run `05` -> `06` -> `07` (all safe to run twice; they add routines, one table and views,
+   and change no existing data). Create the API login user with
+   `CALL sp_create_app_user(NULL, '<email>', '<password>', 'Demo User', 'admin');`
 3. **Create a login user:** Authentication -> Users -> *Add user* -> e-mail + password,
    tick **Auto Confirm User**. The app signs in with e-mail + password, and every table is
    readable only by the `authenticated` role (same as the work project).
