@@ -22,10 +22,26 @@ Every route calls a Stored Procedure or query function from `supabase/05_procedu
 | DELETE | `/api/tasks/:id` | JWT | `sp_delete_task` | 204 |
 | POST | `/api/time-reports` | JWT | `sp_add_time_report` | `{date, start_time, end_time, task_id \| subtask_id, description}` |
 | GET | `/api/reports/hours` | JWT | `sp_get_hours_summary` | `from`, `to`, `project` |
+| POST | `/api/ingest/email` | `X-Ingest-Key` | `sp_ingest_email` → AI → `sp_create_task_draft` / `sp_add_subtask` / `sp_apply_status_update` / `sp_add_update`, `sp_log_prompt`, `sp_log_api_usage` | Called by `gmail/Code.gs`. See "E-mail intake" |
+| GET | `/api/drafts` | JWT | `sp_get_drafts` | Medium/low-confidence AI results waiting for review |
+| POST | `/api/drafts/:id/approve` | JWT | `sp_approve_draft` | Body: final field values → `{accuracy}` (share of the 5 AI fields kept) |
+| POST | `/api/drafts/:id/reject` | JWT | `sp_reject_draft` | Deletes the draft, logs the rejection |
 
 Errors are JSON `{ error, details? }`: 400 validation (with per-field `details`),
 401 missing/invalid/expired token or wrong login, 404 not found, 409 duplicate.
 Validation runs twice: here (`src/validate.js`) and again inside the procedures.
+
+## E-mail intake (AI, plan step 5)
+
+Gmail → Apps Script (`gmail/Code.gs`, every 5 minutes) → `POST /api/ingest/email` → Gemini → Stored Procedures.
+
+1. `sp_ingest_email` stores the mail; duplicates (same Message-ID) and ignore rules stop here.
+2. `sp_find_task_by_thread` + `sp_get_ai_context` give the model the thread's task, projects, priorities, statuses and open tasks.
+3. The model (`src/ai`, `AI_PROVIDER=gemini` by default, `claude` optional) answers one JSON object: type, confidence, ids, subject, description, due date. Ids it made up are dropped (`src/ai/prompt.js`).
+4. High confidence is applied right away (new open task, subtask, status change or comment). Medium/low confidence becomes a draft for review in "טיוטות", also when the AI pointed at an existing task.
+5. Every call is logged: tokens in `API_Usage_Logs`, the AI answer in `PromptLogs` (accuracy is filled in when a draft is approved). These feed the Power BI views.
+
+Environment: `INGEST_API_KEY` (Render generates it; copy it to the script's properties), `GEMINI_API_KEY` (Google AI Studio), `GEMINI_MODEL` (default `gemini-3.5-flash-lite`).
 
 ## Run locally
 

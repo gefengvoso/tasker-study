@@ -62,4 +62,17 @@ function validateTimeReport(body) {
   return errors;
 }
 
-module.exports = { validateLogin, validateTask, validateStatus, validateTimeReport, isDate, isPosInt };
+// E-mail sent by the Gmail Apps Script to POST /api/ingest/email
+function validateEmail(body) {
+  const errors = [];
+  if (isBlank(body.message_id)) errors.push({ field: 'message_id', message: 'message_id is required' });
+  if (isBlank(body.from)) errors.push({ field: 'from', message: 'from is required' });
+  if (isBlank(body.subject) && isBlank(body.body)) errors.push({ field: 'body', message: 'subject or body is required' });
+  if (!isBlank(body.received_at) && Number.isNaN(Date.parse(body.received_at))) {
+    errors.push({ field: 'received_at', message: 'received_at must be an ISO date-time' });
+  }
+  if (!isBlank(body.body) && String(body.body).length > 200000) errors.push({ field: 'body', message: 'body is too long' });
+  return errors;
+}
+
+module.exports = { validateEmail, validateLogin, validateTask, validateStatus, validateTimeReport, isDate, isPosInt };

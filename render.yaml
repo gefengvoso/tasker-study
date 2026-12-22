@@ -20,5 +20,14 @@ services:
         generateValue: true
       - key: JWT_EXPIRES_IN
         value: 8h
+      # E-mail intake (step 5). Copy INGEST_API_KEY into the Gmail Apps Script properties.
+      - key: INGEST_API_KEY
+        generateValue: true
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
       - key: CORS_ORIGIN
         value: https://tasker-study.gefengvoso.workers.dev,http://localhost:8080
