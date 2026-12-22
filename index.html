@@ -2037,7 +2037,7 @@ const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
 // supabase-js directly. Login signs in to both (hybrid login).
 // Override the server with ?api=<url> (remembered); ?api=reset clears it.
 // ════════════════════════════════════════════════════════════════════════════════
-const API_DEFAULT_URL = 'https://tasker-api.onrender.com'
+const API_DEFAULT_URL = 'https://tasker-api-742o.onrender.com'
 const API_BASE = (() => {
   const qs = new URLSearchParams(location.search).get('api')
   if (qs === 'reset') localStorage.removeItem('tasker_api_base')
