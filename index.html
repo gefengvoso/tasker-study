@@ -251,19 +251,19 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
     <div class="space-y-4 text-right">
       <div>
         <label class="block text-xs font-medium text-on-surface-variant mb-1.5">אימייל</label>
-        <input id="login-email" type="email" dir="ltr"
+        <input id="login-email" data-testid="login-email" type="email" dir="ltr" autocomplete="username"
           class="w-full border border-outline-variant rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all"
           placeholder="your@email.com" />
       </div>
       <div>
         <label class="block text-xs font-medium text-on-surface-variant mb-1.5">סיסמה</label>
-        <input id="login-password" type="password" dir="ltr"
+        <input id="login-password" data-testid="login-password" type="password" dir="ltr" autocomplete="current-password"
           class="w-full border border-outline-variant rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all"
           placeholder="••••••••" />
       </div>
     </div>
-    <p id="login-error" class="text-xs text-error mt-3 text-center hidden"></p>
-    <button id="login-btn" onclick="doLogin()"
+    <p id="login-error" data-testid="login-error" class="text-xs text-error mt-3 text-center hidden"></p>
+    <button id="login-btn" data-testid="login-submit" onclick="doLogin()"
       class="mt-6 w-full bg-primary text-white rounded-lg py-2.5 text-sm font-semibold hover:bg-primary/90 active:scale-[0.98] transition-all">
       התחבר
     </button>
@@ -435,7 +435,7 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
           class="px-4 py-1.5 bg-surface-container-high text-on-surface-variant rounded-lg text-sm font-medium flex items-center gap-1.5 hover:bg-surface-container-highest transition-colors">
           <span class="material-symbols-outlined text-[18px]">refresh</span>ריענון
         </button>
-        <button onclick="openNewTaskModal()"
+        <button onclick="openNewTaskModal()" data-testid="new-task-btn"
           class="px-4 py-1.5 bg-primary text-white rounded-lg text-sm font-bold flex items-center gap-1.5 shadow-sm hover:bg-primary/90 transition-colors">
           <span class="material-symbols-outlined text-[18px]">add_task</span>משימה חדשה
         </button>
@@ -1020,6 +1020,8 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
         <button onclick="hrLoadReports()" class="px-4 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90 transition-colors">הצג</button>
       </div>
     </div>
+    <!-- Summary per project and month, from the API (sp_get_hours_summary) -->
+    <div id="hr-api-summary" data-testid="hours-summary" class="mx-6 mt-3 flex-shrink-0"></div>
     <!-- Scrollable table area -->
     <div id="hr-table-wrap" class="flex-1 overflow-auto bg-white mx-6 my-4 rounded-xl border border-slate-200 shadow-sm">
       <div class="p-10 text-center text-on-surface-variant text-sm">טוען...</div>
@@ -1574,11 +1576,11 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
       <div class="grid grid-cols-2 gap-3">
         <div>
           <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1 block">פרויקט</label>
-          <select id="wht-log-project" onchange="whtOnLogProjectChange()" class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none bg-white appearance-none"></select>
+          <select id="wht-log-project" data-testid="wht-log-project" onchange="whtOnLogProjectChange()" class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none bg-white appearance-none"></select>
         </div>
         <div class="relative">
           <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1 block">משימה <span id="wht-log-subtask-label" class="font-mono text-primary text-[10px]"></span></label>
-          <input id="wht-log-task-search" type="text" autocomplete="off"
+          <input id="wht-log-task-search" data-testid="wht-log-task-search" type="text" autocomplete="off"
             placeholder="חפש לפי נושא, מזהה משימה או שיחה..."
             class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none bg-white"
             oninput="whtFilterTaskOptions(this.value)" onfocus="whtShowTaskOptions()" />
@@ -1590,12 +1592,12 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
       <div class="grid grid-cols-2 gap-3">
         <div>
           <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1 block">תאריך התחלה</label>
-          <input id="wht-log-date" type="date" class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none"/>
+          <input id="wht-log-date" data-testid="wht-log-date" type="date" class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none"/>
         </div>
         <div>
           <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1 block">שעת התחלה</label>
-          <input id="wht-log-start" type="hidden"/>
-          <button type="button" onclick="tcpOpen('wht-log-start')" class="tcp-time-btn">
+          <input id="wht-log-start" data-testid="wht-log-start" type="hidden"/>
+          <button type="button" onclick="tcpOpen('wht-log-start')" class="tcp-time-btn" id="wht-log-start-btn" data-testid="wht-log-start-btn">
             <span id="wht-log-start-disp" class="tcp-placeholder">-- : --</span>
             <span class="material-symbols-outlined text-[18px] text-on-surface-variant">schedule</span>
           </button>
@@ -1604,12 +1606,12 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
       <div class="grid grid-cols-2 gap-3">
         <div>
           <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1 block">תאריך סיום</label>
-          <input id="wht-log-end-date" type="date" class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none"/>
+          <input id="wht-log-end-date" data-testid="wht-log-end-date" type="date" class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none"/>
         </div>
         <div>
           <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1 block">שעת סיום (אופציונלי)</label>
-          <input id="wht-log-end" type="hidden"/>
-          <button type="button" onclick="tcpOpen('wht-log-end')" class="tcp-time-btn">
+          <input id="wht-log-end" data-testid="wht-log-end" type="hidden"/>
+          <button type="button" onclick="tcpOpen('wht-log-end')" class="tcp-time-btn" id="wht-log-end-btn" data-testid="wht-log-end-btn">
             <span id="wht-log-end-disp" class="tcp-placeholder">-- : --</span>
             <span class="material-symbols-outlined text-[18px] text-on-surface-variant">schedule</span>
           </button>
@@ -1617,13 +1619,13 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
       </div>
       <div>
         <label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider mb-1 block">הערות</label>
-        <input id="wht-log-desc" type="text" class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none" placeholder="תיאור קצר..."/>
+        <input id="wht-log-desc" data-testid="wht-log-desc" type="text" class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2 focus:ring-2 focus:ring-primary outline-none" placeholder="תיאור קצר..."/>
       </div>
       <div class="text-sm text-primary font-bold text-center" id="wht-log-preview"></div>
     </div>
     <div class="flex gap-3 justify-end mt-5 pt-4 border-t border-outline-variant/10">
       <button onclick="whtCloseLogModal()" class="px-5 py-2 border border-outline-variant text-on-surface text-sm rounded-lg hover:bg-surface-container-low">ביטול</button>
-      <button onclick="whtSaveLogEntry()" class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">שמור דיווח</button>
+      <button onclick="whtSaveLogEntry()" data-testid="wht-log-save" class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">שמור דיווח</button>
     </div>
   </div>
 </div>
@@ -1927,30 +1929,30 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
     <div class="space-y-4">
       <div>
         <label class="block text-xs font-bold text-on-surface-variant mb-1.5">נושא *</label>
-        <input id="nt-subject" type="text" class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2.5 focus:ring-2 focus:ring-primary outline-none" />
+        <input id="nt-subject" data-testid="nt-subject" type="text" class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2.5 focus:ring-2 focus:ring-primary outline-none" />
       </div>
       <div class="grid grid-cols-2 gap-4">
         <div>
           <label class="block text-xs font-bold text-on-surface-variant mb-1.5">פרויקט</label>
-          <select id="nt-project" onchange="ntProjectChange(this.value)" class="w-full border border-outline-variant/30 rounded-lg text-sm p-2.5 focus:ring-2 focus:ring-primary appearance-none"></select>
+          <select id="nt-project" data-testid="nt-project" onchange="ntProjectChange(this.value)" class="w-full border border-outline-variant/30 rounded-lg text-sm p-2.5 focus:ring-2 focus:ring-primary appearance-none"></select>
         </div>
         <div>
           <label class="block text-xs font-bold text-on-surface-variant mb-1.5">עדיפות</label>
-          <select id="nt-priority" class="w-full border border-outline-variant/30 rounded-lg text-sm p-2.5 focus:ring-2 focus:ring-primary appearance-none"></select>
+          <select id="nt-priority" data-testid="nt-priority" class="w-full border border-outline-variant/30 rounded-lg text-sm p-2.5 focus:ring-2 focus:ring-primary appearance-none"></select>
         </div>
       </div>
       <div class="grid grid-cols-3 gap-4">
         <div>
           <label class="block text-xs font-bold text-on-surface-variant mb-1.5">בעלים</label>
-          <input id="nt-owner" type="text" class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2.5 focus:ring-2 focus:ring-primary outline-none" />
+          <input id="nt-owner" data-testid="nt-owner" type="text" class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2.5 focus:ring-2 focus:ring-primary outline-none" />
         </div>
         <div>
           <label class="block text-xs font-bold text-on-surface-variant mb-1.5">תאריך התחלה</label>
-          <input id="nt-start" type="date" class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2.5 focus:ring-2 focus:ring-primary outline-none" />
+          <input id="nt-start" data-testid="nt-start" type="date" class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2.5 focus:ring-2 focus:ring-primary outline-none" />
         </div>
         <div>
           <label class="block text-xs font-bold text-on-surface-variant mb-1.5">תאריך יעד</label>
-          <input id="nt-due" type="date" class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2.5 focus:ring-2 focus:ring-primary outline-none" />
+          <input id="nt-due" data-testid="nt-due" type="date" class="w-full border border-outline-variant/30 rounded-lg text-sm px-3 py-2.5 focus:ring-2 focus:ring-primary outline-none" />
         </div>
       </div>
       <div>
@@ -1967,14 +1969,14 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
             <button class="rte-btn" data-cmd="createLink" data-prompt="true">🔗</button>
             <button class="rte-btn" data-cmd="unlink">✂</button>
           </div>
-          <div id="nt-desc-rte" class="rte-area" contenteditable="true" style="min-height:100px" placeholder="תיאור המשימה..."></div>
+          <div id="nt-desc-rte" data-testid="nt-desc" class="rte-area" contenteditable="true" style="min-height:100px" placeholder="תיאור המשימה..."></div>
         </div>
       </div>
     </div>
     <div class="flex justify-end gap-3 mt-5 pt-4 border-t border-outline-variant/10">
       <button onclick="closeNewTaskModal()"
         class="px-5 py-2 border border-outline-variant text-on-surface text-sm rounded-lg hover:bg-surface-container-low">ביטול</button>
-      <button onclick="createNewTask()"
+      <button id="nt-submit" onclick="createNewTask()" data-testid="nt-submit"
         class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">צור משימה</button>
     </div>
   </div>
@@ -2015,6 +2017,7 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
 
 <style>
   @keyframes spin { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+  .field-invalid { border-color:#ba1a1a !important; box-shadow:0 0 0 1px #ba1a1a; }
 </style>
 
 <script>
@@ -2026,6 +2029,116 @@ const SUPABASE_ANON_KEY = 'sb_publishable_xjHg3vhVzdQfWf3prhfUNA_Qu5utxZh'      
 
 const { createClient } = supabase
 const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+
+// ════════════════════════════════════════════════════════════════════════════════
+// TASKER REST API (Express server on Render, JWT)
+// The 5 course screens go through the API: login, task list (+ edit/delete),
+// new task, time report and the hours summary. Every other screen keeps using
+// supabase-js directly. Login signs in to both (hybrid login).
+// Override the server with ?api=<url> (remembered); ?api=reset clears it.
+// ════════════════════════════════════════════════════════════════════════════════
+const API_DEFAULT_URL = 'https://tasker-api-742o.onrender.com'
+const API_BASE = (() => {
+  const qs = new URLSearchParams(location.search).get('api')
+  if (qs === 'reset') localStorage.removeItem('tasker_api_base')
+  else if (qs) localStorage.setItem('tasker_api_base', qs)
+  const saved = localStorage.getItem('tasker_api_base')
+  if (saved) return saved.replace(/\/$/, '')
+  if (['localhost', '127.0.0.1'].includes(location.hostname)) return 'http://localhost:3000'
+  return API_DEFAULT_URL
+})()
+const API_TOKEN_KEY = 'tasker_jwt'
+
+function apiToken() {
+  const t = localStorage.getItem(API_TOKEN_KEY)
+  if (!t) return null
+  try {
+    const { exp } = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))
+    if (exp && exp * 1000 < Date.now()) { localStorage.removeItem(API_TOKEN_KEY); return null }
+    return t
+  } catch { localStorage.removeItem(API_TOKEN_KEY); return null }
+}
+
+class ApiError extends Error {
+  constructor(status, body) {
+    super(body?.error || `HTTP ${status}`)
+    this.status  = status
+    this.details = Array.isArray(body?.details) ? body.details : []
+  }
+}
+
+async function api(path, { method = 'GET', body, auth = true } = {}) {
+  const headers = {}
+  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  if (auth) { const t = apiToken(); if (t) headers.Authorization = 'Bearer ' + t }
+  let res
+  try {
+    res = await fetch(API_BASE + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) })
+  } catch {
+    throw new ApiError(0, { error: 'שרת ה-API לא זמין' })
+  }
+  if (res.status === 204) return null
+  const data = await res.json().catch(() => null)
+  if (!res.ok) {
+    if (res.status === 401 && auth) {
+      showToast('פג תוקף ההתחברות, יש להתחבר מחדש')
+      setTimeout(doLogout, 1200)
+    }
+    throw new ApiError(res.status, data)
+  }
+  return data
+}
+
+// ── Inline field errors (client validation + server 400 details) ──────────────
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
+
+function clearFieldErrors(scope = document) {
+  scope.querySelectorAll('.field-err').forEach(e => e.remove())
+  scope.querySelectorAll('.field-invalid').forEach(e => { e.classList.remove('field-invalid'); e.removeAttribute('aria-invalid') })
+}
+
+// inputId: the field; markId: the element to outline (for hidden inputs behind a picker)
+function setFieldError(inputId, msg, markId) {
+  const el = document.getElementById(inputId)
+  if (!el) return
+  const mark = (markId && document.getElementById(markId)) || el
+  mark.classList.add('field-invalid')
+  mark.setAttribute('aria-invalid', 'true')
+  const p = document.createElement('p')
+  p.className = 'field-err text-[11px] text-error mt-1'
+  p.dataset.testid = 'err-' + inputId
+  p.textContent = msg
+  el.parentElement.appendChild(p)
+}
+
+// Show server validation details next to their fields. Returns how many were placed.
+function showServerFieldErrors(err, fieldMap) {
+  let placed = 0
+  ;(err.details || []).forEach(d => {
+    const target = fieldMap[d.field]
+    if (!target) return
+    const [id, markId] = Array.isArray(target) ? target : [target]
+    setFieldError(id, d.message, markId); placed++
+  })
+  return placed
+}
+
+// v_tasks_full row (API) -> the legacy "Tasks" row shape the screens render.
+// Task_ID, Involved_People, Comment and Is_Rigid are not in the view; they come from `extra`.
+function apiTaskToRow(r, extra) {
+  extra = extra || {}
+  return {
+    ID: r.task_id, Task_ID: extra.Task_ID ?? null, Subject: r.subject, Description: r.description,
+    Status_ID: r.status_id, Owner: r.owner || '', Project_ID: r.project_id,
+    Start_Date: r.start_date, Due_Date: r.due_date,
+    Created_At: r.created_at, Completed_At: r.completed_at, Last_Updated: r.last_updated,
+    Priority: r.priority_id, Source: r.source, Involved_People: extra.Involved_People ?? null,
+    Mail_Thread_ID: r.mail_thread_id, Last_Update: r.last_update_text,
+    confidence: r.confidence, notes: r.notes, type: r.ai_type,
+    estimated_hours: r.estimated_hours, Comment: extra.Comment ?? null, Is_Rigid: extra.Is_Rigid ?? false,
+    _subtaskCount: r.subtask_count || 0, _reportedHours: r.reported_hours || 0,
+  }
+}
 
 // ════════════════════════════════════════════════════════════════════════════════
 // STATE
@@ -3281,15 +3394,16 @@ async function loadTasksScreen() {
       allCustomers       = Object.fromEntries((custRes.data||[]).map(c => [c.ID, c]))
       allInvolvedPeople  = invRes.data || []
     }
-    const draftIds = Object.values(allStatuses).filter(s => s.Classification==='draft').map(s => s.ID)
-    let q = db.from('Tasks').select('*').order('Last_Updated', {ascending:false})
-    if (draftIds.length) q = q.not('Status_ID','in',`(${draftIds.join(',')})`)
-    const { data:tasks, error } = await q
-    if (error) throw error
-    TS.data = tasks || []
-    const { data:subCounts } = await db.from('Subtasks').select('Task_ID')
+    // Tasks come from the API (sp_get_tasks: drafts excluded, newest first).
+    // A few columns the view does not carry are merged from Supabase.
+    const [list, extraRes] = await Promise.all([
+      api('/api/tasks'),
+      db.from('Tasks').select('ID,Task_ID,Involved_People,Comment,Is_Rigid'),
+    ])
+    const extra = Object.fromEntries((extraRes.data || []).map(r => [r.ID, r]))
+    TS.data = list.tasks.map(r => apiTaskToRow(r, extra[r.task_id]))
     TS.subtaskCounts = {}
-    ;(subCounts||[]).forEach(s => { TS.subtaskCounts[s.Task_ID] = (TS.subtaskCounts[s.Task_ID]||0)+1 })
+    TS.data.forEach(t => { if (t._subtaskCount) TS.subtaskCounts[t.ID] = t._subtaskCount })
     TS.loaded = true
     await loadSavedViews()
     renderFilterBar()
@@ -3621,6 +3735,7 @@ function buildTaskRow(task, idx, gtc, vis) {
   div.className = `tasks-row items-center border-b border-outline-variant/10 ${isEven?'even-row':''} ${isExp?'expanded':''}`
   div.style.cssText = `display:grid;grid-template-columns:${gtc}`
   div.dataset.taskId = task.ID
+  div.dataset.testid = 'task-row'
 
   // Drag source — use application/task-id to avoid conflicting with column-header drag (text/plain)
   div.draggable = true
@@ -3669,7 +3784,7 @@ function buildTaskRow(task, idx, gtc, vis) {
     <button class="row-edit-btn w-7 h-7 rounded items-center justify-center text-on-surface-variant/50 hover:text-primary hover:bg-primary/10 transition-colors" style="display:none" title="עריכה" data-act="edit">
       <span class="material-symbols-outlined text-[18px]">edit</span>
     </button>
-    <button class="row-edit-btn w-7 h-7 rounded items-center justify-center text-error/60 hover:text-error hover:bg-error/10 transition-colors" style="display:none" title="מחק" data-act="delete">
+    <button class="row-edit-btn w-7 h-7 rounded items-center justify-center text-error/60 hover:text-error hover:bg-error/10 transition-colors" style="display:none" title="מחק" data-act="delete" data-testid="task-delete">
       <span class="material-symbols-outlined text-[18px]">delete</span>
     </button>
     <button class="row-edit-btn w-7 h-7 rounded items-center justify-center text-on-surface-variant/50 hover:text-primary hover:bg-primary/10 transition-colors" style="display:none" title="שכפל משימה" data-act="duplicate">
@@ -3925,7 +4040,7 @@ function buildTTabTask(task) {
           class="px-5 py-2 border border-primary text-primary text-sm font-medium rounded-lg hover:bg-primary/10 flex items-center gap-1.5">
           <span class="material-symbols-outlined text-[16px]">add_task</span>צור תת-משימה
         </button>
-        <button onclick="saveTTask('${tid}')"
+        <button onclick="saveTTask('${tid}')" data-testid="task-save"
           class="px-5 py-2 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">שמור שינויים</button>
       </div>
     </div>
@@ -4005,32 +4120,61 @@ async function saveTTask(tid) {
   const v = id => document.getElementById(id)?.value
   const descEl = document.getElementById(`tt-desc-${tid}`)
   const invDiv = document.getElementById(`tt-inv-${tid}`)
+  const t = TS.data.find(x => x.ID===tid)
   const payload = {
-    Subject:          v(`tt-sub-${tid}`)    || '',
+    Subject:          (v(`tt-sub-${tid}`) || '').trim(),
     Description:      descEl ? descEl.innerHTML : '',
     Owner:            v(`tt-owner-${tid}`)  || '',
     Due_Date:         v(`tt-due-${tid}`)    || null,
     Project_ID:       v(`tt-proj-${tid}`)   ? parseInt(v(`tt-proj-${tid}`))   : null,
     Priority:         v(`tt-prio-${tid}`)   ? parseInt(v(`tt-prio-${tid}`))   : null,
     Status_ID:        v(`tt-status-${tid}`) ? parseInt(v(`tt-status-${tid}`)) : null,
-    Involved_People:  invDiv ? (invDiv.dataset.list || null) : undefined,
-    Last_Updated:     new Date().toISOString(),
   }
-  const { error } = await db.from('Tasks').update(payload).eq('"ID"', tid)
-  if (error) { showToast('שגיאה בשמירה: ' + error.message); return }
-  const t = TS.data.find(x => x.ID===tid)
-  const oldStatusId = t?.Status_ID
-  if (t) Object.assign(t, payload)
-  // Track status change in history (fire-and-forget)
-  if (payload.Status_ID) trackStatusChange(tid, 'task', oldStatusId, payload.Status_ID)
+
+  // Client validation
+  clearFieldErrors()
+  let bad = false
+  if (!payload.Subject)                    { setFieldError(`tt-sub-${tid}`, 'נושא הוא שדה חובה'); bad = true }
+  else if (payload.Subject.length > 200)   { setFieldError(`tt-sub-${tid}`, 'נושא ארוך מ-200 תווים'); bad = true }
+  if (payload.Owner.length > 200)          { setFieldError(`tt-owner-${tid}`, 'שם הבעלים ארוך מדי'); bad = true }
+  if (payload.Due_Date && t?.Start_Date && payload.Due_Date < t.Start_Date) {
+    setFieldError(`tt-due-${tid}`, 'תאריך היעד לפני תאריך ההתחלה'); bad = true
+  }
+  if (bad) return
+
+  // PUT /api/tasks/:id -> sp_update_task (also records the status history)
+  try {
+    await api(`/api/tasks/${encodeURIComponent(tid)}`, { method: 'PUT', body: {
+      subject: payload.Subject, description: payload.Description || null, owner: payload.Owner || null,
+      due_date: payload.Due_Date, project_id: payload.Project_ID,
+      priority_id: payload.Priority, status_id: payload.Status_ID,
+    }})
+  } catch (e) {
+    const placed = showServerFieldErrors(e, {
+      subject: `tt-sub-${tid}`, owner: `tt-owner-${tid}`, due_date: `tt-due-${tid}`,
+      priority_id: `tt-prio-${tid}`, status_id: `tt-status-${tid}`,
+    })
+    if (!placed) showToast('שגיאה בשמירה: ' + e.message)
+    return
+  }
+
+  // Involved people is not part of the API entity; keep saving it directly
+  const inv = invDiv ? (invDiv.dataset.list || null) : undefined
+  if (inv !== undefined && inv !== (t?.Involved_People || null)) {
+    const { error } = await db.from('Tasks').update({ Involved_People: inv }).eq('"ID"', tid)
+    if (error) showToast('שגיאה בשמירת מעורבים: ' + error.message)
+    payload.Involved_People = inv
+  }
+  if (t) Object.assign(t, payload, { Last_Updated: new Date().toISOString() })
   showToast('💾 משימה נשמרה')
   applyAndRender()
 }
 
 async function deleteTTask(tid) {
   if (!confirm(`למחוק את המשימה ${tid}?`)) return
-  const { error } = await db.from('Tasks').delete().eq('"ID"', tid)
-  if (error) { showToast('שגיאה במחיקה: ' + error.message); return }
+  try {
+    await api(`/api/tasks/${encodeURIComponent(tid)}`, { method: 'DELETE' })
+  } catch (e) { showToast('שגיאה במחיקה: ' + e.message); return }
   TS.data = TS.data.filter(t => t.ID !== tid)
   if (TS.expandedId === tid) TS.expandedId = null
   showToast(`🗑 משימה ${tid} נמחקה`)
@@ -5160,6 +5304,7 @@ function openNewTaskModal() {
   const startEl = document.getElementById('nt-start')
   if (startEl) startEl.value = new Date().toISOString().slice(0,10)
   const rte = document.getElementById('nt-desc-rte'); if (rte) rte.innerHTML = ''
+  clearFieldErrors(document.getElementById('new-task-overlay'))
   document.getElementById('new-task-overlay').classList.remove('hidden')
   setTimeout(()=>document.getElementById('nt-subject').focus(),50)
 }
@@ -5170,21 +5315,42 @@ function ntProjectChange(projId) {
 }
 function closeNewTaskModal() { document.getElementById('new-task-overlay').classList.add('hidden') }
 async function createNewTask() {
-  const sub = document.getElementById('nt-subject').value.trim()
-  if (!sub) { showToast('הכנס נושא למשימה'); return }
-  const openSt = Object.values(allStatuses).find(s=>s.Name==='פתיחה') || Object.values(allStatuses).find(s=>s.Classification==='open')
-  const newId  = 'M-' + String(Date.now()).slice(-6)
-  const v = id => document.getElementById(id)?.value
+  const modal = document.getElementById('new-task-overlay')
+  const v = id => document.getElementById(id)?.value || ''
+  const sub = v('nt-subject').trim(), start = v('nt-start'), due = v('nt-due'), owner = v('nt-owner').trim()
+
+  // Client validation (the server and sp_create_task check the same rules again)
+  clearFieldErrors(modal)
+  let bad = false
+  if (!sub)                  { setFieldError('nt-subject', 'נושא הוא שדה חובה'); bad = true }
+  else if (sub.length > 200) { setFieldError('nt-subject', 'נושא ארוך מ-200 תווים'); bad = true }
+  if (!v('nt-project'))      { setFieldError('nt-project', 'יש לבחור פרויקט'); bad = true }
+  if (owner.length > 200)    { setFieldError('nt-owner', 'שם הבעלים ארוך מדי'); bad = true }
+  if (start && due && due < start) { setFieldError('nt-due', 'תאריך היעד לפני תאריך ההתחלה'); bad = true }
+  if (bad) return
+
+  const openSt  = Object.values(allStatuses).find(s=>s.Name==='פתיחה') || Object.values(allStatuses).find(s=>s.Classification==='open')
   const descRte = document.getElementById('nt-desc-rte')
-  const {error} = await db.from('Tasks').insert({
-    ID: newId, Subject:sub, Description: descRte ? descRte.innerHTML : '',
-    Owner:v('nt-owner'), Start_Date:v('nt-start')||null, Due_Date:v('nt-due')||null,
-    Project_ID:v('nt-project')?parseInt(v('nt-project')):null,
-    Priority:v('nt-priority')?parseInt(v('nt-priority')):null,
-    Status_ID:openSt?.ID||null, Source:'manual', type:'NEW_TASK',
-  })
-  if (error) { showToast('שגיאה: '+error.message); return }
-  closeNewTaskModal(); showToast('✅ משימה '+newId+' נוצרה'); await refreshTasks()
+  const btn     = document.getElementById('nt-submit')
+  btn.disabled  = true
+  try {
+    // POST /api/tasks -> sp_create_task (returns the new T-NNN id)
+    const task = await api('/api/tasks', { method: 'POST', body: {
+      subject: sub, description: descRte && descRte.textContent.trim() ? descRte.innerHTML : null,
+      project_id: parseInt(v('nt-project')), priority_id: v('nt-priority') ? parseInt(v('nt-priority')) : null,
+      status_id: openSt?.ID || null, owner: owner || null,
+      start_date: start || null, due_date: due || null,
+    }})
+    closeNewTaskModal(); showToast('✅ משימה ' + task.task_id + ' נוצרה'); await refreshTasks()
+  } catch (e) {
+    const placed = showServerFieldErrors(e, {
+      subject: 'nt-subject', project_id: 'nt-project', priority_id: 'nt-priority',
+      owner: 'nt-owner', start_date: 'nt-start', due_date: 'nt-due',
+    })
+    if (!placed) showToast('שגיאה: ' + e.message)
+  } finally {
+    btn.disabled = false
+  }
 }
 
 // ════════════════════════════════════════════════════════════════════════════════
@@ -5699,20 +5865,44 @@ async function doLogin() {
   const btn      = document.getElementById('login-btn')
 
   errEl.classList.add('hidden')
-  btn.disabled = true
-  btn.textContent = 'מתחבר...'
+  clearFieldErrors(document.getElementById('screen-login'))
 
-  const { error } = await db.auth.signInWithPassword({ email, password })
+  // Client validation
+  let bad = false
+  if (!EMAIL_RE.test(email)) { setFieldError('login-email', 'נא להזין כתובת אימייל תקינה'); bad = true }
+  if (!password)             { setFieldError('login-password', 'נא להזין סיסמה'); bad = true }
+  if (bad) return
 
-  if (error) {
-    errEl.textContent = 'אימייל או סיסמה שגויים'
+  const fail = msg => {
+    errEl.textContent = msg
     errEl.classList.remove('hidden')
     btn.disabled = false
     btn.textContent = 'התחבר'
   }
+  btn.disabled = true
+  btn.textContent = 'מתחבר...'
+
+  // 1) Our API (JWT). Done first so the token exists before Supabase fires SIGNED_IN.
+  try {
+    const r = await api('/api/auth/login', { method: 'POST', body: { email, password }, auth: false })
+    localStorage.setItem(API_TOKEN_KEY, r.token)
+  } catch (e) {
+    if (e.status === 401) return fail('אימייל או סיסמה שגויים')
+    if (e.status === 403) return fail('המשתמש אינו פעיל')
+    if (e.status === 0)   return fail('שרת ה-API לא זמין כרגע. נסה שוב בעוד דקה')
+    return fail('שגיאה בהתחברות: ' + e.message)
+  }
+
+  // 2) Supabase (for the screens that still read it directly)
+  const { error } = await db.auth.signInWithPassword({ email, password })
+  if (error) {
+    localStorage.removeItem(API_TOKEN_KEY)
+    fail('אימייל או סיסמה שגויים')
+  }
 }
 
 async function doLogout() {
+  localStorage.removeItem(API_TOKEN_KEY)
   await db.auth.signOut()
   location.reload()
 }
@@ -5730,7 +5920,10 @@ document.addEventListener('keydown', e => {
 db.auth.onAuthStateChange((event, session) => {
   console.log('[auth]', event, 'session=', !!session)
   if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN') {
-    if (session) {
+    if (session && !apiToken()) {
+      // Supabase session without an API token (expired or never signed in to the API)
+      showLoginScreen()
+    } else if (session) {
       showApp(session.user)
       init()   // fire-and-forget — must NOT await here
     } else if (event === 'INITIAL_SESSION') {
@@ -7721,15 +7914,45 @@ async function whtSaveLogEntry() {
   const endTime   = document.getElementById('wht-log-end').value   || null
   const endDate   = document.getElementById('wht-log-end-date').value || null
   const desc      = document.getElementById('wht-log-desc').value   || null
-  if (!date || !startTime) { showToast('נא למלא תאריך ושעת התחלה'); return }
   const dur = endTime ? whtCalcDuration(date, startTime, endDate || date, endTime) : null
   // Read project and task from dropdowns
   const selProjectId = document.getElementById('wht-log-project').value
   const selTaskId    = document.getElementById('wht-log-task').value || null
   const selProj      = selProjectId ? allProjects[selProjectId] : null
   const selProject   = selProj ? selProj.Code : null
+
+  // Client validation
+  const modal = document.getElementById('wht-log-modal')
+  clearFieldErrors(modal)
+  let bad = false
+  if (!date)      { setFieldError('wht-log-date', 'נא לבחור תאריך'); bad = true }
+  if (!startTime) { setFieldError('wht-log-start', 'נא לבחור שעת התחלה', 'wht-log-start-btn'); bad = true }
+  if (endDate && date && endDate < date) { setFieldError('wht-log-end-date', 'תאריך הסיום לפני תאריך ההתחלה'); bad = true }
+  if (endTime && date && startTime && (dur === null || dur < 0.25 || dur > 24)) {
+    setFieldError('wht-log-end', 'משך הדיווח חייב להיות בין רבע שעה ל-24 שעות', 'wht-log-end-btn'); bad = true
+  }
+  if (desc && desc.length > 1000) { setFieldError('wht-log-desc', 'התיאור ארוך מדי'); bad = true }
+  if (bad) return
+
   let error
-  if (_whtEditId) {
+  if (!_whtEditId && endTime && (_whtLogSubtaskId || selTaskId)) {
+    // New, complete report linked to a task -> POST /api/time-reports (sp_add_time_report)
+    try {
+      await api('/api/time-reports', { method: 'POST', body: {
+        date, start_time: startTime, end_time: endTime, end_date: endDate || null,
+        task_id: _whtLogSubtaskId ? null : selTaskId, subtask_id: _whtLogSubtaskId || null,
+        description: desc,
+      }})
+    } catch (e) {
+      const placed = showServerFieldErrors(e, {
+        date: 'wht-log-date', start_time: ['wht-log-start', 'wht-log-start-btn'],
+        end_time: ['wht-log-end', 'wht-log-end-btn'], end_date: 'wht-log-end-date',
+        task_id: ['wht-log-task', 'wht-log-task-search'], description: 'wht-log-desc',
+      })
+      if (!placed) showToast('שגיאה: ' + e.message)
+      return
+    }
+  } else if (_whtEditId) {
     ;({ error } = await db.from('time_reports').update({
       date, start_time: startTime, end_time: endTime, end_date: endDate,
       duration_hours: dur, mission_description: desc,
@@ -8079,6 +8302,45 @@ function hrSetPreset(preset) {
   hrLoadReports()
 }
 
+// GET /api/reports/hours -> total + hours per project per month
+async function hrLoadApiSummary(from, to, projectFilter) {
+  const box = document.getElementById('hr-api-summary')
+  if (!box) return
+  const proj = Object.values(allProjects).find(p => p.Code === projectFilter)
+  const qs = new URLSearchParams({ from, to })
+  if (proj) qs.set('project', proj.ID)
+  box.innerHTML = '<div class="text-xs text-on-surface-variant">טוען סיכום שעות...</div>'
+  let data
+  try { data = await api('/api/reports/hours?' + qs) }
+  catch (e) { box.innerHTML = `<div class="text-xs text-error" data-testid="hours-summary-error">שגיאה בטעינת סיכום השעות: ${esc(e.message)}</div>`; return }
+  const fmt = h => Number(h || 0).toFixed(2)
+  const rows = data.rows.map(r => `
+    <tr data-testid="hours-summary-row" class="border-t border-slate-100">
+      <td class="px-3 py-1.5">${esc(r.project_code || 'ללא פרויקט')}${r.project_name ? ' · ' + esc(r.project_name) : ''}</td>
+      <td class="px-3 py-1.5" dir="ltr">${esc(r.month_label || '')}</td>
+      <td class="px-3 py-1.5 font-bold">${fmt(r.total_hours)}</td>
+      <td class="px-3 py-1.5">${r.report_count}</td>
+      <td class="px-3 py-1.5">${r.task_count}</td>
+    </tr>`).join('')
+  box.innerHTML = `
+    <div class="bg-white rounded-xl border border-slate-200 shadow-sm">
+      <div class="flex items-center justify-between px-4 py-2">
+        <div class="text-sm font-bold text-on-surface">סיכום לפי פרויקט וחודש</div>
+        <div class="text-sm">סה״כ: <span class="font-bold text-primary" data-testid="hours-summary-total">${fmt(data.total_hours)}</span> שעות</div>
+      </div>
+      ${data.rows.length ? `
+      <div style="max-height:150px" class="overflow-auto">
+        <table class="w-full text-xs text-right" data-testid="hours-summary-table">
+          <thead class="bg-slate-50 text-on-surface-variant sticky top-0"><tr>
+            <th class="px-3 py-1.5 font-bold">פרויקט</th><th class="px-3 py-1.5 font-bold">חודש</th>
+            <th class="px-3 py-1.5 font-bold">שעות</th><th class="px-3 py-1.5 font-bold">דיווחים</th>
+            <th class="px-3 py-1.5 font-bold">משימות</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>` : '<div class="px-4 pb-3 text-xs text-on-surface-variant" data-testid="hours-summary-empty">אין דיווחי שעות בטווח שנבחר</div>'}
+    </div>`
+}
+
 async function hrLoadReports() {
   const from = document.getElementById('hr-from').value || HR.from
   const to   = document.getElementById('hr-to').value   || HR.to
@@ -8087,6 +8349,7 @@ async function hrLoadReports() {
 
   const projectFilter = document.getElementById('hr-project-filter').value
   const today         = whtTodayISO()
+  hrLoadApiSummary(from, to, projectFilter)   // fire-and-forget
 
   // Build ordered days array
   const days = []

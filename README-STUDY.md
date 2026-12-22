@@ -97,3 +97,11 @@ Create a **new** repo from this `study-project/` folder only. Do not add `Script
 material). Sanitizing already done in `index.html`: Supabase URL/key -> placeholders, personal
 display name -> `Demo User`, owner e-mail -> `demo.user@studydemo.example`, company name in the
 header -> `Study Project`.
+
+## Front end and the API
+
+Five screens go through the REST API with a JWT: login, the task list (edit and delete), new task, time report and the hours summary in "דיווחי שעות". Every other screen still reads Supabase directly.
+
+- Login signs in to the API first (JWT kept in `localStorage` as `tasker_jwt`) and then to Supabase with the same e-mail and password. The user must exist in both `app_users` and Supabase Auth.
+- API address: `http://localhost:3000` when the page runs on localhost, otherwise `https://tasker-api-742o.onrender.com`. Override with `?api=<url>` (remembered in the browser); `?api=reset` goes back to the default.
+- Forms validate in the browser and show server validation errors next to the field. Test hooks use `data-testid`.
