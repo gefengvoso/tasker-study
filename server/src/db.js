@@ -24,18 +24,36 @@ function namedArgs(args) {
   };
 }
 
+// Both helpers take an optional `db` (a client inside a transaction); default is the pool.
+
 /** CALL a procedure and return its INOUT values as one object. */
-async function callProc(name, args = {}) {
+async function callProc(name, args = {}, db = pool) {
   const { list, params } = namedArgs(args);
-  const { rows } = await pool.query(`CALL ${name}(${list})`, params);
+  const { rows } = await db.query(`CALL ${name}(${list})`, params);
   return rows[0] || {};
 }
 
 /** SELECT * FROM a query function and return all rows. */
-async function selectFn(name, args = {}) {
+async function selectFn(name, args = {}, db = pool) {
   const { list, params } = namedArgs(args);
-  const { rows } = await pool.query(`SELECT * FROM ${name}(${list})`, params);
+  const { rows } = await db.query(`SELECT * FROM ${name}(${list})`, params);
   return rows;
 }
 
-module.exports = { pool, callProc, selectFn };
+/** Run fn(client) in one transaction: COMMIT if it resolves, ROLLBACK if it throws. */
+async function withTransaction(fn) {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const result = await fn(client);
+    await client.query('COMMIT');
+    return result;
+  } catch (err) {
+    await client.query('ROLLBACK').catch(() => {});
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+module.exports = { pool, callProc, selectFn, withTransaction };

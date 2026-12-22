@@ -139,3 +139,26 @@ test('low-confidence drafts are listed, approved with accuracy, or rejected', as
   await request(app).get(`/api/tasks/${b.body.task_id}`).set(auth).expect(404);
   await request(app).post('/api/drafts/T-999999/reject').set(auth).expect(404);
 });
+
+test('a failure after storing rolls back, so the retry is processed (not a duplicate)', async () => {
+  const realAnswer = { type: 'NEW_TASK', confidence: 'medium', project_id: projectId, subject: `${RUN} retry me` };
+  let calls = 0;
+  ai.setProvider(async () => { calls++; throw Object.assign(new Error('AI down'), { status: 502 }); });
+  await request(app).post('/api/ingest/email').set(KEY).send(mail(7)).expect(500);
+  const { rows } = await pool.query(`SELECT 1 FROM "Email_Metadata" WHERE "Message_ID" = $1`, [mail(7).message_id]);
+  assert.equal(rows.length, 0, 'nothing stored after a failure');
+
+  // the model answers with text that is not JSON once, then with JSON
+  const answers = ['Sorry, I cannot help with that.', JSON.stringify(realAnswer)];
+  ai.setProvider(async () => { calls++; return { text: answers.shift(), inputTokens: 10, outputTokens: 5, model: 'fake' }; });
+  const res = await request(app).post('/api/ingest/email').set(KEY).send(mail(7)).expect(201);
+  assert.equal(res.body.action, 'draft_created');
+  created.push(res.body.task_id);
+  assert.equal(calls, 3);
+
+  // two non-JSON answers -> 502, still nothing stored
+  ai.setProvider(async () => ({ text: 'not json', inputTokens: 1, outputTokens: 1, model: 'fake' }));
+  await request(app).post('/api/ingest/email').set(KEY).send(mail(8)).expect(502);
+  const again = await pool.query(`SELECT 1 FROM "Email_Metadata" WHERE "Message_ID" = $1`, [mail(8).message_id]);
+  assert.equal(again.rows.length, 0);
+});
