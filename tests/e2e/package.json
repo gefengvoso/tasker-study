@@ -1,0 +1,13 @@
+{
+  "name": "tasker-e2e",
+  "private": true,
+  "description": "Playwright end-to-end tests for the 5 course screens (plan step 7)",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "pg": "^8.23.1"
+  }
+}
