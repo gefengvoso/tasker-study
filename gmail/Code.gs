@@ -15,12 +15,16 @@
  *      that runs `processNewEmails` every 5 minutes.
  *   Run `processNewEmails` by hand to test; see View -> Executions for the log.
  *
- * The server ignores duplicates (same Message-ID), so running twice is safe.
+ * The server also ignores duplicates (same Message-ID), so running twice is safe.
  */
 
+// Mails from the last LOOKBACK days in the inbox. Each Gmail message id that went
+// through is remembered (script property PROCESSED_IDS), so nothing is sent twice
+// and a mail that reaches the inbox late (e.g. moved out of Spam) is still picked up.
 const SEARCH = 'in:inbox -in:chats -category:promotions -category:social';
-const MAX_THREADS = 20;          // per run
-const FIRST_RUN_LOOKBACK_H = 24; // on the very first run, look back this far
+const LOOKBACK = '2d';
+const MAX_THREADS = 30;        // per run
+const KEEP_IDS = 400;          // remembered message ids (fits the 9 KB property limit)
 
 function setup() {
   ScriptApp.getProjectTriggers()
@@ -39,51 +43,55 @@ function processNewEmails() {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(1000)) return;   // a previous run is still working
   try {
-    const last = Number(props.getProperty('LAST_RUN_MS')) || Date.now() - FIRST_RUN_LOOKBACK_H * 3600 * 1000;
-    const startedAt = Date.now();
-    const afterSec = Math.floor(last / 1000) - 60;   // 1 minute overlap; the server drops duplicates
-    const threads = GmailApp.search(`${SEARCH} after:${afterSec}`, 0, MAX_THREADS);
+    const done = JSON.parse(props.getProperty('PROCESSED_IDS') || '[]');
+    const doneSet = new Set(done);
+    const me = Session.getEffectiveUser().getEmail().toLowerCase();
+    const threads = GmailApp.search(`${SEARCH} newer_than:${LOOKBACK}`, 0, MAX_THREADS);
+
+    const todo = [];
+    threads.forEach(thread => thread.getMessages().forEach(m => {
+      if (doneSet.has(m.getId())) return;
+      if (me && m.getFrom().toLowerCase().includes(me)) return;   // skip mails I sent
+      if (m.isInTrash()) return;
+      todo.push({ thread, m });
+    }));
+    Logger.log(`${threads.length} threads checked, ${todo.length} new messages`);
+    if (!todo.length) return;
 
     // Wake the free Render instance before the first real call (it sleeps when idle).
     UrlFetchApp.fetch(`${apiUrl}/api/health`, { muteHttpExceptions: true });
 
     let sent = 0, failed = 0;
-    const me = Session.getActiveUser().getEmail().toLowerCase();
-    threads.forEach(thread => {
-      thread.getMessages()
-        .filter(m => m.getDate().getTime() > last - 60000)
-        .filter(m => !m.getFrom().toLowerCase().includes(me))   // skip mails I sent
-        .forEach(m => {
-          const payload = {
-            message_id: m.getHeader('Message-ID') || m.getId(),
-            thread_id: thread.getId(),
-            from: m.getFrom(),
-            to: [m.getTo(), m.getCc()].filter(String).join(', '),
-            subject: m.getSubject(),
-            body: m.getPlainBody().slice(0, 20000),
-            received_at: m.getDate().toISOString(),
-          };
-          const res = UrlFetchApp.fetch(`${apiUrl}/api/ingest/email`, {
-            method: 'post',
-            contentType: 'application/json',
-            headers: { 'X-Ingest-Key': key },
-            payload: JSON.stringify(payload),
-            muteHttpExceptions: true,
-          });
-          const code = res.getResponseCode();
-          if (code >= 200 && code < 300) {
-            sent++;
-            Logger.log(`${code} ${payload.subject} -> ${res.getContentText()}`);
-          } else {
-            failed++;
-            Logger.log(`FAILED ${code} ${payload.subject}: ${res.getContentText()}`);
-          }
-        });
+    todo.forEach(({ thread, m }) => {
+      const payload = {
+        message_id: m.getHeader('Message-ID') || m.getId(),
+        thread_id: thread.getId(),
+        from: m.getFrom(),
+        to: [m.getTo(), m.getCc()].filter(String).join(', '),
+        subject: m.getSubject(),
+        body: m.getPlainBody().slice(0, 20000),
+        received_at: m.getDate().toISOString(),
+      };
+      const res = UrlFetchApp.fetch(`${apiUrl}/api/ingest/email`, {
+        method: 'post',
+        contentType: 'application/json',
+        headers: { 'X-Ingest-Key': key },
+        payload: JSON.stringify(payload),
+        muteHttpExceptions: true,
+      });
+      const code = res.getResponseCode();
+      if (code >= 200 && code < 300) {
+        sent++;
+        done.push(m.getId());
+        Logger.log(`${code} ${payload.subject} -> ${res.getContentText()}`);
+      } else {
+        failed++;   // not remembered, so the next run retries it
+        Logger.log(`FAILED ${code} ${payload.subject}: ${res.getContentText()}`);
+      }
     });
 
-    // Move the bookmark forward only when every message went through, so failures are retried.
-    if (!failed) props.setProperty('LAST_RUN_MS', String(startedAt));
-    Logger.log(`Done: ${sent} sent, ${failed} failed, ${threads.length} threads checked`);
+    props.setProperty('PROCESSED_IDS', JSON.stringify(done.slice(-KEEP_IDS)));
+    Logger.log(`Done: ${sent} sent, ${failed} failed`);
   } finally {
     lock.releaseLock();
   }
