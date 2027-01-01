@@ -161,6 +161,8 @@ body { background:#f8fafc; }
 #sidebar .nav-link:hover { background:#f1f5f9; color:#0f172a; }
 #sidebar .nav-link.active { background:#149986; color:#fff; box-shadow:0 4px 14px rgba(20,153,134,.35); }
 #sidebar .nav-link .material-symbols-outlined { font-size:20px; }
+#sidebar .sync-refresh { display:none; }
+#sidebar.hover-open .sync-refresh, #sidebar.pinned .sync-refresh { display:block; }
 #sidebar .nav-group { height:30px; padding:10px 24px 0; font-size:11px; font-weight:700; color:#149986; white-space:nowrap; overflow:hidden; }
 #sidebar:not(.hover-open):not(.pinned) .nav-group { height:9px; padding:0; margin:4px 16px; font-size:0; border-bottom:1px solid #e2e8f0; }
 header.app-header { background:#fff; border-bottom:1px solid #e2e8f0; }
@@ -283,16 +285,39 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
     </button>
   </div>
   <nav class="flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar py-1">
-    <a data-screen="g-tasks" class="nav-link active" onclick="showScreen('g-tasks')">
+    <div class="nav-group">תמונת מצב</div>
+    <a data-screen="tasks" class="nav-link active" onclick="showScreen('tasks')" title="כל המשימות">
       <span class="material-symbols-outlined shrink-0">assignment_turned_in</span>
-      <span class="nav-text">משימות</span>
+      <span class="nav-text">כל המשימות</span>
     </a>
-    <a data-screen="g-reports" class="nav-link" onclick="showScreen('g-reports')">
-      <span class="material-symbols-outlined shrink-0">assessment</span>
-      <span class="nav-text">דוחות</span>
+    <a data-screen="review" class="nav-link" onclick="showScreen('review')" title="מיון ואישור">
+      <span class="material-symbols-outlined shrink-0">check_circle</span>
+      <span class="nav-text">מיון ואישור</span>
+    </a>
+    <div class="nav-group">לוחות זמנים</div>
+    <a data-screen="hour-reports" class="nav-link" onclick="showScreen('hour-reports')" title="דיווחי שעות">
+      <span class="material-symbols-outlined shrink-0">timer</span>
+      <span class="nav-text">דיווחי שעות</span>
+    </a>
+    <a data-screen="gantt" class="nav-link" onclick="showScreen('gantt')" title="גאנט">
+      <span class="material-symbols-outlined shrink-0">view_timeline</span>
+      <span class="nav-text">גאנט</span>
+    </a>
+    <a class="nav-link" onclick="openHolidaysPopup()" title="חגים ואירועים">
+      <span class="material-symbols-outlined shrink-0">event</span>
+      <span class="nav-text">חגים ואירועים</span>
+    </a>
+    <div class="nav-group">דוחות הנהלה</div>
+    <a data-screen="summary" class="nav-link" onclick="showScreen('summary')" title="תקציר מנהלים">
+      <span class="material-symbols-outlined shrink-0">summarize</span>
+      <span class="nav-text">תקציר מנהלים</span>
+    </a>
+    <a data-screen="my-hours" class="nav-link" onclick="showScreen('my-hours')" title="שעות שלי">
+      <span class="material-symbols-outlined shrink-0">schedule</span>
+      <span class="nav-text">שעות שלי</span>
     </a>
     <div class="mx-4 my-2 border-t border-slate-200"></div>
-    <a data-screen="settings" class="nav-link" onclick="showScreen('settings')">
+    <a data-screen="settings" class="nav-link" onclick="showScreen('settings')" title="הגדרות">
       <span class="material-symbols-outlined shrink-0">settings</span>
       <span class="nav-text">הגדרות</span>
     </a>
@@ -300,7 +325,10 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
   <div class="mt-auto shrink-0 bg-slate-50 border-t border-slate-200 px-2">
     <div class="w-full flex items-center gap-3 text-slate-500 pr-4 py-3">
       <span class="material-symbols-outlined shrink-0 text-lg text-secondary">sync</span>
-      <span class="nav-text text-xs" id="last-sync-label">טוען...</span>
+      <span class="nav-text text-xs flex-1" id="last-sync-label">טוען...</span>
+      <button type="button" class="nav-text sync-refresh text-slate-400 hover:text-primary transition-colors" title="רענן את המסך הנוכחי" onclick="refreshCurrentScreen()">
+        <span class="material-symbols-outlined text-lg">refresh</span>
+      </button>
     </div>
   </div>
 </aside>
@@ -342,7 +370,7 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
     <!-- Page Header -->
     <div class="pg-top flex justify-between items-end mb-8">
       <div>
-        <h2 class="page-title">טיוטות</h2>
+        <h2 class="page-title">מיון ואישור</h2>
         <p class="text-on-surface-variant" id="draft-subtitle">טוען...</p>
       </div>
       <div class="flex gap-3">
@@ -2943,10 +2971,8 @@ function toggleSidebarPin() {
 })()
 
 // Sidebar menus that hold several screens as tabs. Clicking the menu opens its first (default) tab.
-const NAV_GROUPS = {
-  'g-tasks':   [['tasks','assignment_turned_in','כל המשימות'], ['review','check_circle','טיוטות'], ['my-hours','schedule','שעות שלי']],
-  'g-reports': [['summary','summarize','תקציר מנהלים'], ['gantt','view_timeline','גאנט'], ['hour-reports','timer','דיווחי שעות']],
-}
+// Every screen has its own link in the sidebar (Figma menu, Jan 2027), so no menu groups with header sub-tabs.
+const NAV_GROUPS = {}
 const groupOf = screen => Object.keys(NAV_GROUPS).find(g => NAV_GROUPS[g].some(t => t[0] === screen))
 // Sub-tabs of the active menu are shown in the top header, in place of page titles.
 function renderHeaderTabs(screen) {
@@ -2991,13 +3017,23 @@ TOP_TOGGLE_SCREENS.forEach(s => {
   el.prepend(t)
 })
 try { applyTopCollapsed(localStorage.getItem('tasker_top_collapsed') === '1') } catch(e) { applyTopCollapsed(false) }
+// Footer refresh button: reloads the data of the screen that is open now.
+async function refreshCurrentScreen() {
+  const el = document.querySelector('.screen-content:not(.hidden)')
+  const name = el ? el.id.replace('screen-', '') : ''
+  const loaders = { tasks: refreshTasks, review: refresh, summary: loadSummaryScreen, 'my-hours': loadMyHoursScreen,
+    'hour-reports': loadHourReportsScreen, gantt: loadGanttScreen, settings: loadSettingsScreen }
+  if (loaders[name]) await loaders[name]()
+  updateSyncTime()
+}
 function showScreen(name) {
   if (NAV_GROUPS[name]) name = NAV_GROUPS[name][0][0]
   if (name === 'projects') { _settingsTab = 'projects'; name = 'settings' }   // projects now live as a tab in settings
   document.querySelectorAll('.screen-content').forEach(el => el.classList.add('hidden'))
   document.getElementById('screen-' + name).classList.remove('hidden')
   document.querySelectorAll('.nav-link').forEach(el => {
-    const active = el.dataset.screen === name || el.dataset.screen === groupOf(name)
+    const g = groupOf(name)
+    const active = el.dataset.screen === name || (!!g && el.dataset.screen === g)
     el.classList.toggle('active', active)
   })
   renderHeaderTabs(name)
