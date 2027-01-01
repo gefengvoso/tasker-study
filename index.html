@@ -221,11 +221,45 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
 #mh-balance-cards > div:nth-child(3) { border-right-color:#0b1528; }
 /* settings tabs & cards */
 .settings-tabs { display:flex; flex-wrap:wrap; gap:6px; padding:8px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; margin-bottom:20px; }
-.settings-tabs button { display:flex; align-items:center; gap:6px; padding:7px 14px; border-radius:8px; font-size:13px; font-weight:600; color:#475569; }
+.settings-tabs button { display:flex; align-items:center; gap:6px; padding:7px 11px; white-space:nowrap; border-radius:8px; font-size:13px; font-weight:600; color:#475569; }
+#screen-settings .settings-tabs { flex-wrap:nowrap; overflow-x:auto; gap:2px; scrollbar-width:thin; }
 .settings-tabs button:hover { background:#f1f5f9; }
 .settings-tabs button.active { background:#e8efff; color:#004dbd; }
 .settings-tabs .material-symbols-outlined { font-size:18px; }
 @media print { .group-tabs { display:none !important; } }
+.set-badge { font-size:11px; font-weight:700; color:#004dbd; background:#e8efff; padding:3px 10px; border-radius:999px; letter-spacing:.02em; }
+.set-user-card { display:flex; align-items:center; gap:12px; background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:10px 14px; box-shadow:0 1px 2px rgba(0,0,0,.05); max-width:100%; }
+.set-avatar { position:relative; width:44px; height:44px; border-radius:10px; background:linear-gradient(135deg,#2072d0,#004dbd); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.set-avatar::after { content:''; position:absolute; bottom:-3px; left:-3px; width:12px; height:12px; border-radius:50%; background:#10b981; border:2px solid #fff; }
+.set-panel-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding-bottom:16px; border-bottom:1px solid #e2e8f0; }
+.set-ico-teal { background:#ccfbf1 !important; color:#0f766e !important; }
+.set-chip { font-size:11px; font-weight:600; color:#475569; background:#f1f5f9; padding:3px 10px; border-radius:999px; white-space:nowrap; }
+.set-chip-blue { font-size:11px; font-weight:700; color:#fff; background:#2072d0; padding:3px 8px; border-radius:6px; }
+.set-field { display:flex; flex-direction:column; gap:6px; font-size:13px; font-weight:700; color:#0f172a; }
+.set-input { width:100%; border:1px solid #cbd5e1; border-radius:10px; padding:9px 12px; font-size:14px; font-weight:400; background:#fff; color:#0f172a; }
+.set-input:focus { outline:none; border-color:#149986; box-shadow:0 0 0 3px rgba(20,153,134,.15); }
+.set-input-ro { background:#f1f5f9; color:#475569; font-family:'JetBrains Mono',monospace; }
+.set-actions { display:flex; align-items:center; gap:16px; margin-top:20px; padding-top:16px; border-top:1px solid #e2e8f0; }
+.set-btn-primary { display:inline-flex; align-items:center; gap:6px; background:#149986; color:#fff; font-weight:700; font-size:14px; padding:9px 18px; border-radius:10px; box-shadow:0 4px 14px rgba(20,153,134,.3); }
+.set-btn-primary:hover { background:#11806f; }
+.set-btn-primary .material-symbols-outlined, .set-btn-danger .material-symbols-outlined { font-size:18px; }
+.set-btn-ghost { font-size:14px; color:#475569; }
+.set-btn-outline { font-size:13px; font-weight:600; border:1px solid #cbd5e1; border-radius:10px; padding:7px 14px; background:#fff; }
+.set-btn-danger { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:#b91c1c; border:1px solid #fecaca; border-radius:10px; padding:7px 14px; background:#fff; }
+.set-integration { border:1px solid #99f6e4; border-radius:14px; padding:18px; background:#f0fdfa55; }
+.set-int-logo { width:48px; height:48px; border-radius:12px; background:#fff7ed; color:#d97706; display:flex !important; align-items:center; justify-content:center; font-size:28px !important; border:1px solid #fed7aa; }
+.set-status-on { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; color:#047857; background:#d1fae5; padding:2px 9px; border-radius:999px; white-space:nowrap; }
+.set-status-on i { width:7px; height:7px; border-radius:50%; background:#10b981; }
+.set-subcard { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:12px 14px; }
+.set-check, .set-check-row { display:flex; align-items:center; gap:10px; cursor:pointer; }
+.set-check input, .set-check-row input { width:18px; height:18px; accent-color:#2563eb; flex-shrink:0; }
+.set-check-row { padding:14px 4px; border-bottom:1px solid #f1f5f9; }
+.set-check-row:last-child { border-bottom:none; }
+.set-check-row span, .set-row div { display:flex; flex-direction:column; }
+.set-check-row small, .set-row small { font-size:12px; color:#64748b; font-weight:400; margin-top:2px; }
+.set-note { display:flex; gap:10px; align-items:flex-start; background:#f1f5f9; border-right:3px solid #10b981; border-radius:10px; padding:12px 14px; font-size:13px; color:#334155; }
+.set-note .material-symbols-outlined { color:#0f766e; font-size:20px; }
+.set-row { display:flex; align-items:center; gap:12px; background:#f1f5f9; border:1px solid #e2e8f0; border-radius:12px; padding:14px 16px; margin-top:10px; font-size:14px; }
 .settings-card { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:22px; box-shadow:0 1px 2px rgba(0,0,0,.05); }
 .settings-ico { display:inline-flex !important; align-items:center; justify-content:center; width:40px; height:40px; border-radius:10px; background:#e8efff; color:#004dbd; font-size:20px !important; }
 /* hour reports (RTL): keep signed numbers left-to-right */
@@ -1060,18 +1094,41 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
 
   <!-- ── SCREEN: SETTINGS ──────────────────────────────────────────────────── -->
   <div id="screen-settings" class="screen-content hidden" style="height:calc(100vh - 64px);overflow-y:auto">
-    <div id="settings-wrap" class="px-8 py-6 max-w-5xl mx-auto">
-      <h1 class="pg-top page-title">ההגדרות האישיות שלי</h1>
-      <p class="pg-top page-sub mb-5">כללי סינון המיילים, נתוני השימוש במערכת ופרויקטים</p>
+    <div id="settings-wrap" class="px-8 py-6 max-w-7xl mx-auto">
+      <div class="pg-top flex flex-wrap items-center justify-between gap-4 mb-5 pb-5 border-b border-slate-200">
+        <div class="flex-1 min-w-[320px]">
+          <div class="flex items-center gap-3 flex-wrap">
+            <h1 class="page-title">ההגדרות האישיות שלי</h1>
+            <span class="set-badge" dir="ltr">WORKSPACE // V2.4</span>
+          </div>
+          <p class="page-sub">התאימו את Tasker לצורת העבודה שלכם, נהלו חיבורים והגדירו איך סביבת העבודה החכמה תפעל.</p>
+        </div>
+        <div class="set-user-card" data-testid="settings-user-card">
+          <div class="set-avatar" id="set-user-initials">?</div>
+          <div class="min-w-0">
+            <div class="font-bold text-sm text-on-surface truncate" id="set-user-name">...</div>
+            <div class="flex items-center gap-2 text-xs text-on-surface-variant mt-0.5">
+              <span class="truncate" dir="ltr" id="set-user-email"></span><span>·</span>
+              <span class="font-semibold text-primary">Study Project</span>
+              <span class="px-1.5 py-0.5 rounded bg-slate-100 text-[10px] font-semibold text-slate-600">Owner</span>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="settings-tabs" role="tablist">
-        <button id="set-tab-ignore" class="active" onclick="switchSettingsTab('ignore')"><span class="material-symbols-outlined">block</span>כתובות וכללי התעלמות</button>
+        <button id="set-tab-profile" class="active" onclick="switchSettingsTab('profile')"><span class="material-symbols-outlined">person</span>הפרופיל שלי</button>
+        <button id="set-tab-integrations" onclick="switchSettingsTab('integrations')"><span class="material-symbols-outlined">hub</span>חיבורים ואינטגרציות</button>
+        <button id="set-tab-projects" onclick="switchSettingsTab('projects')"><span class="material-symbols-outlined">folder_special</span>הפרויקטים שלי</button>
+        <button id="set-tab-ignore" onclick="switchSettingsTab('ignore')"><span class="material-symbols-outlined">block</span>כתובות חסומות</button>
+        <button id="set-tab-ai" onclick="switchSettingsTab('ai')"><span class="material-symbols-outlined">auto_awesome</span>הוראות אישיות ל-AI</button>
+        <button id="set-tab-notifications" onclick="switchSettingsTab('notifications')"><span class="material-symbols-outlined">tune</span>התראות והעדפות</button>
+        <button id="set-tab-security" onclick="switchSettingsTab('security')"><span class="material-symbols-outlined">shield</span>אבטחה וחשבון</button>
         <button id="set-tab-stats" onclick="switchSettingsTab('stats')"><span class="material-symbols-outlined">bar_chart</span>סטטיסטיקות</button>
-        <button id="set-tab-projects" onclick="switchSettingsTab('projects')"><span class="material-symbols-outlined">account_tree</span>פרויקטים</button>
       </div>
       <div class="settings-card">
       <div id="set-panel-ignore">
       <div class="flex items-center justify-between mb-1">
-        <div class="flex items-center gap-3"><span class="settings-ico material-symbols-outlined">block</span><h2 class="text-lg font-bold text-on-surface">כללי התעלמות ממיילים</h2></div>
+        <div class="flex items-center gap-3"><span class="settings-ico material-symbols-outlined">block</span><h2 class="text-lg font-bold text-on-surface">4. כתובות ודומיינים חסומים</h2></div>
         <button onclick="ignAddGroup()"
           class="flex items-center gap-1.5 px-3 py-1.5 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90">
           <span class="material-symbols-outlined text-[16px]">add</span>הוסף קבוצת תנאים
@@ -1082,6 +1139,93 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
         <div class="p-8 text-center text-on-surface-variant text-sm bg-white rounded-xl border border-outline-variant/20">טוען...</div>
       </div>
       </div><!-- /set-panel-ignore -->
+      <div id="set-panel-profile" data-testid="settings-panel-profile">
+      <div class="set-panel-head">
+        <div class="flex items-start gap-3">
+          <span class="settings-ico material-symbols-outlined ">person</span>
+          <div><h2 class="text-lg font-bold text-on-surface">1. פרטי פרופיל אישי</h2><p class="text-sm text-on-surface-variant mt-0.5">מידע בסיסי המזהה אותך בצוות ומשמש לתקשורת פנימית.</p></div>
+        </div>
+        <span class="set-chip" dir="ltr">#USR-0001</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+        <label class="set-field"><span>שם מלא</span><input class="set-input" id="set-profile-name" value="" /></label>
+        <label class="set-field "><span>כתובת דוא"ל</span><input class="set-input set-input-ro" dir="ltr" value="" readonly id="set-profile-email" /></label>
+        <label class="set-field "><span>ארגון / סביבת עבודה</span><input class="set-input" value="Study Project" /></label>
+        <label class="set-field "><span>תפקיד בארגון</span><input class="set-input" value="מנהל/ת פרויקטים" /></label>
+        <label class="set-field "><span>שפת ממשק מועדפת</span><select class="set-input"><option>עברית (Hebrew) - ברירת מחדל</option><option>English</option></select></label>
+        <label class="set-field "><span>אזור זמן פעיל</span><select class="set-input"><option>(GMT+02:00) ירושלים, תל אביב</option><option>(GMT+00:00) London</option></select></label>
+      </div>
+      <div class="set-actions"><button class="set-btn-primary" onclick="showToast('שמירת ההגדרות עדיין לא זמינה בגרסת הלימודים')"><span class="material-symbols-outlined">check</span>שמור שינויים</button><button class="set-btn-ghost" onclick="loadSettingsProfile()">ביטול</button></div>
+      </div><!-- /set-panel-profile -->
+      <div id="set-panel-integrations" class="hidden" data-testid="settings-panel-integrations">
+      <div class="set-panel-head">
+        <div class="flex items-start gap-3">
+          <span class="settings-ico material-symbols-outlined set-ico-teal">hub</span>
+          <div><h2 class="text-lg font-bold text-on-surface">2. חיבורים ואינטגרציות</h2><p class="text-sm text-on-surface-variant mt-0.5">חברו את Claude ל-Tasker לעבודה חכמה עם המשימות, הפקת סיכומים אוטומטיים ותעדוף.</p></div>
+        </div>
+      </div>
+      <div class="set-integration mt-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="set-int-logo material-symbols-outlined">asterisk</span>
+            <div>
+              <div class="flex items-center gap-2"><span class="font-bold text-on-surface" dir="ltr">Claude by Anthropic</span><span class="set-status-on"><i></i>מחובר</span></div>
+              <div class="text-xs text-on-surface-variant mt-0.5">חשבון מקושר: <span dir="ltr" class="font-mono" id="set-int-email"></span> · סנכרון אחרון: לפני 4 דקות</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3"><button class="set-btn-outline" onclick="showToast('שמירת ההגדרות עדיין לא זמינה בגרסת הלימודים')">ניהול חיבור</button><button class="text-sm text-on-surface-variant hover:text-error" onclick="showToast('שמירת ההגדרות עדיין לא זמינה בגרסת הלימודים')">ניתוק</button></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+          <div class="set-subcard"><div class="font-bold text-sm flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>הרשאות מאושרות לפעולה:</div><p class="text-xs text-on-surface-variant mt-1">קריאה ויצירת משימות, סנכרון תובנות מפרויקטים מורשים, תמיכה בניסוח חכם, וניתוח זמני ביצוע ללא שיתוף מידע חיצוני.</p></div>
+          <div class="set-subcard"><div class="font-bold text-sm flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">sync_alt</span>גישה לפרויקטים וסנכרון:</div><p class="text-xs text-on-surface-variant mt-1">אפשר ל-Claude לגשת לפרויקטים פתוחים לשם תעדוף אוטומטי.</p>
+            <label class="set-check mt-2 pt-2 border-t border-slate-100"><input type="checkbox" checked /><span class="font-bold text-sm">סנכרון אוטומטי של לוח המשימות</span></label></div>
+        </div>
+      </div>
+      </div><!-- /set-panel-integrations -->
+      <div id="set-panel-ai" class="hidden" data-testid="settings-panel-ai">
+      <div class="set-panel-head">
+        <div class="flex items-start gap-3">
+          <span class="settings-ico material-symbols-outlined set-ico-teal">auto_awesome</span>
+          <div><h2 class="text-lg font-bold text-on-surface">5. ההוראות האישיות שלי ל-AI</h2><p class="text-sm text-on-surface-variant mt-0.5">הגדירו כיצד העוזר החכם של Tasker יבין אתכם ויציג מידע בהתאמה אישית מדויקת.</p></div>
+        </div>
+        <span class="set-chip">סוכן פעיל</span>
+      </div>
+      <div class="set-note mt-5"><span class="material-symbols-outlined">tips_and_updates</span><span><b>שימו לב:</b> הנחיות אלו מוזרקות לפרומפט הליבה של סוכן ה-AI בעת ניתוח משימות ותעדוף אוטומטי. הן משפיעות ישירות על האופן שבו מוצגים סיכומים והצעות פעולה.</span></div>
+      <label class="set-field mt-4"><span class="flex justify-between w-full">קצת עליי ותפקידי<em class="not-italic font-normal text-on-surface-variant" id="set-ai-count">0 / 500</em></span><textarea class="set-input" rows="3" maxlength="500" id="set-ai-about" oninput="document.getElementById('set-ai-count').textContent=this.value.length+' / 500'">מוביל מוצר וארכיטקט מערכות ב-Tasker, עובד בסביבה היברידית עתירת נתונים מול צוותי פיתוח, עיצוב והנהלה.</textarea></label>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+        <label class="set-field "><span>סגנון תשובה מועדף של ה-AI</span><input class="set-input" value="תמציתי וממוקד פעולה (Action-oriented bullet points)" /></label>
+        <label class="set-field "><span>אופן ניהול משימות והצעות עבודה</span><input class="set-input" value="הצע תמיד פירוק לתתי-משימות והערכת זמנים" /></label>
+      </div>
+      <label class="set-field mt-4"><span>הנחיות חופשיות נוספות</span><textarea class="set-input" rows="2">אין לייצר משימות דמה בסופי שבוע. כל סיכום שבועי יכלול רשימת חסמים מודגשת.</textarea></label>
+      <div class="set-actions"><button class="set-btn-primary" onclick="showToast('שמירת ההגדרות עדיין לא זמינה בגרסת הלימודים')"><span class="material-symbols-outlined">save</span>שמור הנחיות</button></div>
+      </div><!-- /set-panel-ai -->
+      <div id="set-panel-notifications" class="hidden" data-testid="settings-panel-notifications">
+      <div class="set-panel-head">
+        <div class="flex items-start gap-3">
+          <span class="settings-ico material-symbols-outlined ">tune</span>
+          <div><h2 class="text-lg font-bold text-on-surface">6. התראות והעדפות מערכת</h2><p class="text-sm text-on-surface-variant mt-0.5">קבעו אילו עדכונים יגיעו לדוא"ל ומתי ה-AI יציע תובנות.</p></div>
+        </div>
+      </div>
+      <div class="mt-4">
+        <label class="set-check-row"><input type="checkbox" checked /><span><b>התראות בדוא"ל שוטף</b><small>קבלת עדכונים חשובים ישירות לתיבת הדואר</small></span></label>
+        <label class="set-check-row"><input type="checkbox" checked /><span><b>הקצאת משימות חדשות</b><small>הודעה מיידית כאשר משימה חדשה משויכת לאחריותך</small></span></label>
+        <label class="set-check-row"><input type="checkbox" checked /><span><b>סיכום שבועי חכם מה-AI</b><small>סקירה שבועית מרוכזת של הישגים וקצב התקדמות בימי ראשון</small></span></label>
+      </div>
+      </div><!-- /set-panel-notifications -->
+      <div id="set-panel-security" class="hidden" data-testid="settings-panel-security">
+      <div class="set-panel-head">
+        <div class="flex items-start gap-3">
+          <span class="settings-ico material-symbols-outlined ">shield</span>
+          <div><h2 class="text-lg font-bold text-on-surface">7. אבטחה וחשבון</h2><p class="text-sm text-on-surface-variant mt-0.5">ניהול אופן ההתחברות, ספק זהות וסשנים פתוחים.</p></div>
+        </div>
+      </div>
+      <div class="set-row mt-5"><span class="material-symbols-outlined text-primary">verified_user</span><div class="flex-1"><b>ספק זהות מקושר (SSO)</b><small>חיבור באמצעות Supabase Auth ו-JWT של שרת ה-API</small></div><span class="set-status-on">פעיל ומאובטח</span></div>
+      <div class="set-row"><span class="material-symbols-outlined text-primary">laptop_windows</span><div class="flex-1"><b>הדפדפן הנוכחי</b><small>פעיל כעת</small></div><span class="set-chip-blue">סשן נוכחי</span><button class="text-sm font-semibold text-error hover:underline" onclick="doLogout()">התנתק</button></div>
+      <div class="flex flex-wrap items-center justify-between gap-3 mt-5 pt-4 border-t border-slate-200">
+        <span class="text-xs text-on-surface-variant">גרסת אבטחה מותקנת: TLS 1.3 / JWT 8h</span>
+        <button class="set-btn-danger" onclick="showToast('שמירת ההגדרות עדיין לא זמינה בגרסת הלימודים')"><span class="material-symbols-outlined">logout</span>התנתק מכל המכשירים</button>
+      </div>
+      </div><!-- /set-panel-security -->
 <div id="screen-stats" class="hidden">
   <div>
 
@@ -2978,10 +3122,8 @@ const groupOf = screen => Object.keys(NAV_GROUPS).find(g => NAV_GROUPS[g].some(t
 function renderHeaderTabs(screen) {
   const slot = document.getElementById('hdr-tabs')
   if (!slot) return
-  const setTabs = document.querySelector('#screen-settings .settings-tabs, #hdr-tabs .settings-tabs:not(.group-tabs)')
-  if (setTabs && setTabs.parentElement !== slot) slot.appendChild(setTabs)   // settings tabs live in the header too
+  // Settings tabs stay inside the settings page, under its title (Figma, Jan 2027).
   slot.querySelectorAll('.group-tabs, .hdr-label').forEach(el => el.remove())
-  if (setTabs) setTabs.classList.toggle('hidden', screen !== 'settings')
   const g = groupOf(screen)
   if (g) {
     const bar = document.createElement('div')
@@ -5888,6 +6030,7 @@ function showLoginScreen() {
 function showApp(user) {
   document.getElementById('screen-login').classList.add('hidden')
   if (user) {
+    window._userEmail = user.email
     const name = user.email.split('@')[0]
     document.getElementById('header-user-name').textContent =
       name.charAt(0).toUpperCase() + name.slice(1)
@@ -8961,23 +9104,40 @@ const IGN = { rows: [], loaded: false }
 const IGN_FIELD_LABELS = { sender: 'שולח', subject: 'נושא', recipients: 'נמענים' }
 const IGN_MATCH_LABELS = { exact: 'שווה בדיוק ל', contains: 'מכיל', starts_with: 'מתחיל ב', ends_with: 'מסתיים ב' }
 
-let _settingsTab = 'ignore'
+let _settingsTab = 'profile'
+// Tabs of the settings screen (Figma, Jan 2027). profile/integrations/ai/notifications/security are design-only for now.
+const SETTINGS_TABS = ['profile', 'integrations', 'projects', 'ignore', 'ai', 'notifications', 'security', 'stats']
 function switchSettingsTab(tab) {
+  if (!SETTINGS_TABS.includes(tab)) tab = 'profile'
   _settingsTab = tab
-  document.getElementById('set-panel-ignore').classList.toggle('hidden', tab !== 'ignore')
-  document.getElementById('screen-stats').classList.toggle('hidden', tab !== 'stats')
-  document.getElementById('set-tab-ignore').classList.toggle('active', tab === 'ignore')
-  document.getElementById('set-tab-stats').classList.toggle('active', tab === 'stats')
-  document.getElementById('set-tab-projects').classList.toggle('active', tab === 'projects')
+  SETTINGS_TABS.forEach(t => {
+    document.getElementById('set-tab-' + t).classList.toggle('active', t === tab)
+    const panel = t === 'stats' ? 'screen-stats' : t === 'projects' ? 'screen-projects' : 'set-panel-' + t
+    document.getElementById(panel).classList.toggle('hidden', t !== tab)
+  })
   document.querySelector('#screen-settings .settings-card').classList.toggle('hidden', tab === 'projects')
-  document.getElementById('screen-projects').classList.toggle('hidden', tab !== 'projects')
-  document.getElementById('settings-wrap').classList.toggle('max-w-5xl', tab !== 'projects')
-  document.getElementById('settings-wrap').classList.toggle('max-w-7xl', tab === 'projects')
   if (tab === 'projects') loadProjectsScreen()
   if (tab === 'stats' && !STATS.loaded) loadStatsScreen()   // charts need a visible container
 }
 
+// Profile card + profile form are filled from the signed-in user (no save yet).
+function loadSettingsProfile() {
+  const email = window._userEmail || ''
+  const raw = email.split('@')[0] || 'משתמש'
+  const name = raw.split(/[._-]/).filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+  const initials = name.split(' ').map(w => w.charAt(0)).join('').slice(0, 2).toUpperCase()
+  document.getElementById('set-user-name').textContent = name
+  document.getElementById('set-user-email').textContent = email
+  document.getElementById('set-user-initials').textContent = initials || '?'
+  document.getElementById('set-profile-name').value = name
+  document.getElementById('set-profile-email').value = email
+  document.getElementById('set-int-email').textContent = email
+  const about = document.getElementById('set-ai-about')
+  document.getElementById('set-ai-count').textContent = about.value.length + ' / 500'
+}
+
 async function loadSettingsScreen() {
+  loadSettingsProfile()
   switchSettingsTab(_settingsTab)
   await loadIgnoredEmailRules()
 }
