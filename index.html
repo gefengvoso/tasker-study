@@ -248,6 +248,8 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
 .set-btn-danger { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:#b91c1c; border:1px solid #fecaca; border-radius:10px; padding:7px 14px; background:#fff; }
 .set-integration { border:1px solid #99f6e4; border-radius:14px; padding:18px; background:#f0fdfa55; }
 .set-int-logo { width:48px; height:48px; border-radius:12px; background:#fff7ed; color:#d97706; display:flex !important; align-items:center; justify-content:center; font-size:28px !important; border:1px solid #fed7aa; }
+.set-int-gemini { background:#eff6ff !important; color:#2563eb !important; border-color:#bfdbfe !important; }
+.set-int-gmail { background:#fef2f2 !important; color:#dc2626 !important; border-color:#fecaca !important; }
 .set-status-on { display:inline-flex; align-items:center; gap:5px; font-size:11px; font-weight:700; color:#047857; background:#d1fae5; padding:2px 9px; border-radius:999px; white-space:nowrap; }
 .set-status-on i { width:7px; height:7px; border-radius:50%; background:#10b981; }
 .set-subcard { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:12px 14px; }
@@ -1161,24 +1163,41 @@ button.bg-surface-container-high:hover { background:#f1f5f9; }
       <div class="set-panel-head">
         <div class="flex items-start gap-3">
           <span class="settings-ico material-symbols-outlined set-ico-teal">hub</span>
-          <div><h2 class="text-lg font-bold text-on-surface">2. חיבורים ואינטגרציות</h2><p class="text-sm text-on-surface-variant mt-0.5">חברו את Claude ל-Tasker לעבודה חכמה עם המשימות, הפקת סיכומים אוטומטיים ותעדוף.</p></div>
+          <div><h2 class="text-lg font-bold text-on-surface">2. חיבורים ואינטגרציות</h2><p class="text-sm text-on-surface-variant mt-0.5">החיבורים שמזינים את Tasker: תיבת Gmail שממנה נקלטים המיילים, ו-Gemini שמסווג אותם למשימות.</p></div>
         </div>
       </div>
       <div class="set-integration mt-5">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div class="flex items-center gap-3">
-            <span class="set-int-logo material-symbols-outlined">asterisk</span>
+            <span class="set-int-logo set-int-gemini material-symbols-outlined">auto_awesome</span>
             <div>
-              <div class="flex items-center gap-2"><span class="font-bold text-on-surface" dir="ltr">Claude by Anthropic</span><span class="set-status-on"><i></i>מחובר</span></div>
-              <div class="text-xs text-on-surface-variant mt-0.5">חשבון מקושר: <span dir="ltr" class="font-mono" id="set-int-email"></span> · סנכרון אחרון: לפני 4 דקות</div>
+              <div class="flex items-center gap-2"><span class="font-bold text-on-surface" dir="ltr">Google Gemini</span><span class="set-status-on"><i></i>מחובר</span></div>
+              <div class="text-xs text-on-surface-variant mt-0.5">מודל: <span dir="ltr" class="font-mono">gemini-3.5-flash-lite</span> · המפתח שמור בשרת ה-API · סיווג אחרון: לפני 4 דקות</div>
             </div>
           </div>
           <div class="flex items-center gap-3"><button class="set-btn-outline" onclick="showToast('שמירת ההגדרות עדיין לא זמינה בגרסת הלימודים')">ניהול חיבור</button><button class="text-sm text-on-surface-variant hover:text-error" onclick="showToast('שמירת ההגדרות עדיין לא זמינה בגרסת הלימודים')">ניתוק</button></div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
-          <div class="set-subcard"><div class="font-bold text-sm flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>הרשאות מאושרות לפעולה:</div><p class="text-xs text-on-surface-variant mt-1">קריאה ויצירת משימות, סנכרון תובנות מפרויקטים מורשים, תמיכה בניסוח חכם, וניתוח זמני ביצוע ללא שיתוף מידע חיצוני.</p></div>
-          <div class="set-subcard"><div class="font-bold text-sm flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">sync_alt</span>גישה לפרויקטים וסנכרון:</div><p class="text-xs text-on-surface-variant mt-1">אפשר ל-Claude לגשת לפרויקטים פתוחים לשם תעדוף אוטומטי.</p>
-            <label class="set-check mt-2 pt-2 border-t border-slate-100"><input type="checkbox" checked /><span class="font-bold text-sm">סנכרון אוטומטי של לוח המשימות</span></label></div>
+          <div class="set-subcard"><div class="font-bold text-sm flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>הרשאות מאושרות לפעולה:</div><p class="text-xs text-on-surface-variant mt-1">סיווג מיילים נכנסים למשימה חדשה, תת-משימה, עדכון סטטוס, הערה או התעלמות. רק סיווג בביטחון גבוה נכתב ישירות, והשאר עוברים למיון ואישור.</p></div>
+          <div class="set-subcard"><div class="font-bold text-sm flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">sync_alt</span>גישה לפרויקטים וסנכרון:</div><p class="text-xs text-on-surface-variant mt-1">Gemini מקבל את רשימת הפרויקטים והמשימות הפתוחות כדי לשייך כל מייל למקום הנכון.</p>
+            <label class="set-check mt-2 pt-2 border-t border-slate-100"><input type="checkbox" checked /><span class="font-bold text-sm">שימוש ב-Gemini לסיווג מיילים</span></label></div>
+        </div>
+      </div>
+      <div class="set-integration mt-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="set-int-logo set-int-gmail material-symbols-outlined">mail</span>
+            <div>
+              <div class="flex items-center gap-2"><span class="font-bold text-on-surface" dir="ltr">Gmail</span><span class="set-status-on"><i></i>מחובר</span></div>
+              <div class="text-xs text-on-surface-variant mt-0.5">חשבון מקושר: <span dir="ltr" class="font-mono">taskerstudy@gmail.com</span> · סריקה אחרונה: לפני 2 דקות</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3"><button class="set-btn-outline" onclick="showToast('שמירת ההגדרות עדיין לא זמינה בגרסת הלימודים')">ניהול חיבור</button><button class="text-sm text-on-surface-variant hover:text-error" onclick="showToast('שמירת ההגדרות עדיין לא זמינה בגרסת הלימודים')">ניתוק</button></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+          <div class="set-subcard"><div class="font-bold text-sm flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>הרשאות מאושרות לפעולה:</div><p class="text-xs text-on-surface-variant mt-1">קריאת מיילים נכנסים בתיבה בלבד, דרך Google Apps Script. Tasker לא שולח ולא מוחק מיילים.</p></div>
+          <div class="set-subcard"><div class="font-bold text-sm flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px] text-primary">sync_alt</span>תדירות סנכרון:</div><p class="text-xs text-on-surface-variant mt-1">סקריפט Apps Script סורק את התיבה כל 5 דקות ושולח כל מייל חדש לשרת ה-API.</p>
+            <label class="set-check mt-2 pt-2 border-t border-slate-100"><input type="checkbox" checked /><span class="font-bold text-sm">סריקה אוטומטית כל 5 דקות</span></label></div>
         </div>
       </div>
       </div><!-- /set-panel-integrations -->
@@ -9131,7 +9150,6 @@ function loadSettingsProfile() {
   document.getElementById('set-user-initials').textContent = initials || '?'
   document.getElementById('set-profile-name').value = name
   document.getElementById('set-profile-email').value = email
-  document.getElementById('set-int-email').textContent = email
   const about = document.getElementById('set-ai-about')
   document.getElementById('set-ai-count').textContent = about.value.length + ' / 500'
 }
